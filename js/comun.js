@@ -8,10 +8,16 @@
     if (t) return t === "dark";
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
-  function syncThemeColor() {
-    if (themeMeta) themeMeta.setAttribute("content", isDark() ? "#0A1160" : "#0A1472");
-  }
   var themeBtn = document.getElementById("th");
+  function syncThemeColor() {
+    var dark = isDark();
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0A1160" : "#0A1472");
+    if (themeBtn) {
+      var label = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+    }
+  }
   if (themeBtn) {
     themeBtn.addEventListener("click", function() {
       var next = isDark() ? "light" : "dark";
@@ -21,6 +27,12 @@
     });
   }
   syncThemeColor();
+  // Si cambia el tema del sistema, actualizar la etiqueta del botón
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", syncThemeColor);
+    else if (mq.addListener) mq.addListener(syncThemeColor);
+  }
 
   var toast = document.getElementById("ts");
   var toastTimer = null;

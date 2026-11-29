@@ -39,14 +39,14 @@
   .src.of { border-color: var(--code); }
   .src b { font-family: var(--display); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; display: block; }
   .src span { font-size: 14px; line-height: 1.45; color: var(--ink-2); display: block; margin-top: 3px; }
-  .src i { font-style: normal; font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; display: inline-block; margin-bottom: 6px; }
+  .src i { font-style: normal; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; display: inline-block; margin-bottom: 6px; }
   .src.of i { background: var(--code); color: var(--sheet); }
   .src.st i { background: var(--rule); color: var(--ink-2); }
 
   .mtoc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 16px 18px; margin-bottom: 20px; }
   .mtoc h3, .toc h3 { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
   .mtoc ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 2px 18px; }
-  .mtoc a, .toc a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+  .mtoc a, .toc a { display: flex; gap: 10px; align-items: center; padding: 6px 0; min-height: 44px; color: var(--ink-2); text-decoration: none; font-size: 15px; }
   .mtoc a b, .toc a b { font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--red); min-width: 22px; font-variant-numeric: tabular-nums; }
   .mtoc a:hover, .toc a:hover { color: var(--ink); }
 
@@ -110,7 +110,7 @@
   .anat > span { display: flex; flex-direction: column; align-items: flex-start; }
   .anat > span > b { font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--ink); padding: 4px 10px; border-radius: 4px; background: var(--hover); border-bottom: 3px solid var(--code); line-height: 1.15; }
   .anat > span:nth-child(2n) > b { border-bottom-color: var(--red); }
-  .anat > span > small { font-size: 12.5px; line-height: 1.35; color: var(--ink-3); margin-top: 5px; max-width: 150px; padding-left: 2px; }
+  .anat > span > small { font-size: 13.5px; line-height: 1.35; color: var(--ink-3); margin-top: 5px; max-width: 150px; padding-left: 2px; }
 
   /* Se dice / no se dice */
   .dd { display: grid; gap: 10px; margin-top: 12px; }
@@ -118,7 +118,7 @@
   .dd > div > span { padding: 10px 12px; font-size: 15px; line-height: 1.4; }
   .dd .no { background: var(--red-soft); color: var(--ink); }
   .dd .si { background: var(--ok-soft); color: var(--ink); }
-  .dd .no::before, .dd .si::before { display: block; font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .dd .no::before, .dd .si::before { display: block; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
   .dd .no::before { content: "No se dice"; color: var(--red); }
   .dd .si::before { content: "Se dice"; color: var(--ok); }
   .dd small { display: block; grid-column: 1 / -1; padding: 8px 12px; font-size: 13.5px; color: var(--ink-3); border-top: 1px solid var(--rule); background: var(--sheet); }
@@ -141,15 +141,15 @@
   .prog i.on { background: var(--red); }
   .disp-body { padding: 14px 16px 16px; min-height: 260px; }
   .disp-body h4 { font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; line-height: 1.1; }
-  .disp-body .freqtag { display: inline-block; margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--code); border: 1.5px solid var(--code); border-radius: 3px; padding: 1px 7px; }
+  .disp-body .freqtag { display: inline-block; margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--code); border: 1.5px solid var(--code); border-radius: 3px; padding: 1px 7px; }
   .why { margin-top: 14px; padding: 10px 12px; background: var(--gold-soft); border-left: 3px solid var(--gold); font-size: 15px; line-height: 1.5; color: var(--ink); }
   .disp-nav { display: flex; gap: 10px; padding: 0 16px 16px; }
   .btn {
-    padding: 11px 18px; border-radius: 4px; border: 1.5px solid var(--rule-2); background: var(--sheet); color: var(--ink);
+    padding: 11px 18px; min-height: 46px; border-radius: 4px; border: 1.5px solid var(--rule-2); background: var(--sheet); color: var(--ink);
     font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
   }
   .btn:hover { border-color: var(--code); }
-  .btn.pri { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.pri { background: var(--btn-red); border-color: var(--btn-red); color: #fff; }
   .btn.pri:hover { filter: brightness(1.08); }
   .btn:disabled { opacity: 0.4; cursor: default; }
   .btn.ghost { margin-left: auto; }
@@ -157,7 +157,7 @@
   /* Alarmas escalonadas */
   .ladder { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .ladder span { font-family: var(--display); font-weight: 700; font-size: 17px; padding: 8px 12px; border-radius: 3px; background: var(--hover); border: 1.5px solid var(--rule-2); color: var(--ink); }
-  .ladder span:first-child { background: var(--red); border-color: var(--red); color: #fff; }
+  .ladder span:first-child { background: var(--btn-red); border-color: var(--btn-red); color: #fff; }
 
   /* LIP y LUNAR */
   .acr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 12px; }
@@ -194,7 +194,7 @@
 
   .cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
   .cmp th, .cmp td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.4; }
-  .cmp th { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .cmp th { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
   .cmp td:first-child { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--code); white-space: nowrap; }
   .tblw { overflow-x: auto; }
 
@@ -224,6 +224,8 @@
 </head>
 <body>
 
+<a class="skip" href="#contenido">Ir al contenido</a>
+
 <header class="top">
   <div class="wrap">
     <div class="top-row">
@@ -250,7 +252,7 @@
 
 <div class="wrap layout">
   <nav class="toc" id="toc" aria-label="Lecciones"></nav>
-  <main class="main">
+  <main class="main" id="contenido" tabindex="-1">
 
     <section class="intro">
       <div class="eyebrow">Guía de estudio</div>

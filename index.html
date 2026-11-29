@@ -35,17 +35,17 @@
   .srch { position: relative; }
   .srch svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
   .srch input {
-    width: 100%; height: 48px; padding: 0 86px 0 42px;
+    width: 100%; height: 52px; padding: 0 90px 0 42px;
     border: 2px solid var(--rule-2); border-radius: 6px; background: var(--sheet); color: var(--ink);
     font-family: var(--text); font-size: 17px; outline: none; -webkit-appearance: none; appearance: none;
   }
   .srch input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
   .srch input::placeholder { color: var(--ink-3); }
-  .srch input:focus { border-color: var(--code); }
+  .srch input:focus { border-color: var(--code); outline: 3px solid var(--focus); outline-offset: 1px; }
   .clr {
     position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-    height: 36px; padding: 0 12px; border: none; border-radius: 4px; cursor: pointer;
-    background: var(--hover); color: var(--ink-2); font-size: 14px; font-weight: 600;
+    height: 44px; min-width: 76px; padding: 0 12px; border: none; border-radius: 4px; cursor: pointer;
+    background: var(--hover); color: var(--ink); font-size: 15px; font-weight: 600;
   }
   .tabs {
     display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -55,8 +55,8 @@
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     flex-shrink: 0; display: flex; align-items: baseline; gap: 6px; cursor: pointer; white-space: nowrap;
-    padding: 10px 12px 9px; background: none; border: none; border-bottom: 3px solid transparent;
-    font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+    padding: 12px 12px 10px; min-height: 46px; background: none; border: none; border-bottom: 3px solid transparent;
+    font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
     color: var(--ink-3);
   }
   .tab b { font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
@@ -74,7 +74,7 @@
     font-size: 14px; line-height: 1.45; color: var(--ink-2);
   }
   .note b { color: var(--ink); }
-  .note button { margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; border: none; border-radius: 4px; background: var(--hover); color: var(--ink-2); cursor: pointer; font-size: 15px; }
+  .note button { margin-left: auto; flex-shrink: 0; width: 44px; height: 44px; border: none; border-radius: 4px; background: var(--hover); color: var(--ink-2); cursor: pointer; font-size: 15px; }
   .learn {
     display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 12px 16px; text-decoration: none;
     background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; color: var(--ink);
@@ -104,7 +104,7 @@
   .item { border-bottom: 1px solid var(--rule); }
   .rows .item:last-child { border-bottom: none; }
   .row {
-    display: grid; grid-template-columns: 84px 1fr 22px; gap: 12px; align-items: baseline; width: 100%;
+    display: grid; grid-template-columns: 84px 1fr 22px; gap: 12px; align-items: baseline; width: 100%; min-height: 46px;
     padding: 11px 6px; border: none; background: none; text-align: left; cursor: pointer;
   }
   .row:hover { background: var(--hover); }
@@ -126,7 +126,7 @@
   .item.sub .det { padding-left: 118px; }
   .det p { font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
   .det .cp {
-    margin-top: 10px; padding: 7px 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
+    margin-top: 10px; padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
     font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
   }
   .det .cp:hover { border-color: var(--code); }
@@ -140,7 +140,7 @@
   .qk-h { display: flex; align-items: flex-end; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
   .qk-h h2 { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; flex: 1; min-width: 0; }
   .qk-sub { font-size: 14px; color: var(--ink-3); line-height: 1.4; margin: 10px 0 12px; }
-  .qk-h .tag { align-self: center; font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--head); background: var(--gold); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .qk-h .tag { align-self: center; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--head); background: var(--gold); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
   .qk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
   .qk-t {
     display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; cursor: pointer;
@@ -150,7 +150,7 @@
   .qk-t:hover { border-color: var(--code); }
   .qk-t b { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--code); font-variant-numeric: tabular-nums; }
   .qk-t span { font-size: 14px; line-height: 1.3; color: var(--ink); font-weight: 500; }
-  .qk-t small { font-size: 12px; color: var(--ink-3); margin-top: auto; padding-top: 2px; }
+  .qk-t small { font-size: 13px; color: var(--ink-3); margin-top: auto; padding-top: 2px; }
   .qk-t.on { background: var(--head); border-color: var(--head); border-bottom-color: var(--red); }
   .qk-t.on b { color: var(--gold); }
   .qk-t.on span { color: #fff; }
@@ -162,9 +162,9 @@
   .qk-ph h3 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.05; text-transform: uppercase; grid-column: 2; grid-row: 1; }
   .qk-ph p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; max-width: 62ch; grid-column: 1 / -1; }
   .qk-ph .acts { grid-column: 1 / -1; }
-  .qk-ph .x { grid-column: 3; grid-row: 1; height: 34px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .qk-ph .x { grid-column: 3; grid-row: 1; height: 44px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
   .qk-ph .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .qk-ph .acts button { padding: 7px 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .qk-ph .acts button { padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
   .qk-ph .acts button:hover, .qk-ph .x:hover { border-color: var(--code); }
   .qk-p .rows { margin-top: 10px; border-top: 1px solid var(--rule); }
   .qk-p .item.sub .row { padding-left: 6px; }
@@ -222,6 +222,8 @@
 </head>
 <body>
 
+<a class="skip" href="#si">Ir al buscador</a>
+
 <header class="top">
   <div class="wrap">
     <div class="top-row">
@@ -270,7 +272,7 @@
       <div><b>¿Recién empiezas con la radio?</b><span>Aprende cómo se usan las claves en un despacho, paso a paso.</span></div>
       <i aria-hidden="true">→</i>
     </a>
-    <div class="count" id="cn" hidden></div>
+    <div class="count" id="cn" role="status" aria-live="polite" hidden></div>
     <div class="sheet" id="ct"></div>
     <footer class="foot">
       <img src="img/logo.png" alt="" width="40" height="40">
@@ -378,6 +380,7 @@
 
   // ===== CARTILLA =====
   var open = {};
+  var idSeq = 0;
 
   function itemHTML(item, next, q, kind, forceOpen) {
     var code = item[0], desc = item[1], uso = kind === "claves" ? usos[code] : null;
@@ -387,12 +390,13 @@
       else if (next && isSub(next[0])) cls += " par";
     }
     var isOpen = !!uso && (open[code] || forceOpen);
+    var detId = "u-" + (idSeq++);
     var h = '<div class="' + cls + '">';
-    h += '<button type="button" class="row" data-code="' + esc(code) + '"' + (uso ? ' data-uso="1" aria-expanded="' + (isOpen ? "true" : "false") + '"' : "") + ">";
+    h += '<button type="button" class="row" data-code="' + esc(code) + '"' + (uso ? ' data-uso="1" aria-controls="' + detId + '" aria-expanded="' + (isOpen ? "true" : "false") + '"' : "") + ">";
     h += '<span class="cd">' + mark(code, q) + '</span><span class="ds">' + mark(desc, q) + "</span>";
     h += '<span class="ch" aria-hidden="true">' + (uso ? "+" : "") + "</span></button>";
     if (uso) {
-      h += '<div class="det"' + (isOpen ? "" : " hidden") + "><p>" + mark(uso, q) + '</p><button type="button" class="cp" data-code="' + esc(code) + '">Copiar clave ' + esc(code) + "</button></div>";
+      h += '<div class="det" id="' + detId + '"' + (isOpen ? "" : " hidden") + "><p>" + mark(uso, q) + '</p><button type="button" class="cp" data-code="' + esc(code) + '">Copiar clave ' + esc(code) + "</button></div>";
     }
     return h + "</div>";
   }
@@ -408,7 +412,7 @@
       '<p class="qk-sub">La clave con que se despacha cada emergencia. Toca un tipo para ver sus subtipos.</p><div class="qk-grid" id="qkg">';
     for (var i = 0; i < families.length; i++) {
       var f = families[i], on = qSel === f.code;
-      h += '<button type="button" class="qk-t' + (on ? " on" : "") + '" data-q="' + esc(f.code) + '" aria-expanded="' + (on ? "true" : "false") + '">' +
+      h += '<button type="button" class="qk-t' + (on ? " on" : "") + '" data-q="' + esc(f.code) + '" aria-expanded="' + (on ? "true" : "false") + '"' + (on ? ' aria-controls="qkp"' : "") + ">" +
         "<b>" + esc(f.code) + "</b><span>" + esc(f.desc) + "</span>" +
         (f.subs.length ? "<small>" + f.subs.length + (f.subs.length === 1 ? " subtipo" : " subtipos") + "</small>" : "") + "</button>";
     }
