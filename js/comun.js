@@ -11,7 +11,7 @@
   var themeBtn = document.getElementById("th");
   function syncThemeColor() {
     var dark = isDark();
-    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0A1160" : "#0A1472");
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#4A0B0F" : "#7F0F15");
     if (themeBtn) {
       var label = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
       themeBtn.setAttribute("aria-label", label);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0A1472">
+<meta name="theme-color" content="#7F0F15">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-title" content="Claves CBPM">
 <meta name="description" content="Guía de estudio para aprender a usar las claves radiales del Cuerpo de Bomberos de Puerto Montt en un despacho.">
@@ -23,7 +23,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261129">
+<link rel="stylesheet" href="css/base.css?v=20261129b">
 <style>
   /* Guía de estudio: lecciones numeradas en orden de aprendizaje, índice lateral en pantallas anchas. */
   .layout { padding-top: 22px; padding-bottom: 56px; }
@@ -74,11 +74,24 @@
   figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
   figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; line-height: 1.4; }
   .fig-narrow { max-width: 420px; }
+  /* Fotografías con su crédito */
+  .photo { margin: 18px 0 8px; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--rule); }
+  .photo.medium { max-width: 560px; }
+  .photo.narrow { max-width: 380px; }
+  .photo figcaption { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 8px; }
+  .photo .cred { display: block; font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+  .photo .cred a { color: inherit; text-underline-offset: 2px; }
+  .credits { margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+  .credits h3 { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+  .credits ul { padding-left: 18px; }
+  .credits li + li { margin-top: 4px; }
+  .credits a { color: var(--ink-2); text-underline-offset: 2px; }
 
   /* Clases de color para ilustraciones SVG */
   .f-sheet { fill: var(--sheet); } .f-hover { fill: var(--hover); } .f-ink { fill: var(--ink); } .f-ink2 { fill: var(--ink-2); }
   .f-ink3 { fill: var(--ink-3); } .f-code { fill: var(--code); } .f-red { fill: var(--red); } .f-gold { fill: var(--gold); } .f-none { fill: none; }
-  .f-rule { fill: var(--rule); }
+  .f-rule { fill: var(--rule); } .f-btnred { fill: var(--btn-red); }
   .s-ink { stroke: var(--ink); } .s-ink3 { stroke: var(--ink-3); } .s-code { stroke: var(--code); } .s-red { stroke: var(--red); } .s-rule { stroke: var(--rule-2); }
   .t-lb { font-family: var(--display); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; }
   .t-sm { font-family: var(--text); font-size: 13px; }
@@ -258,6 +271,10 @@
       <div class="eyebrow">Guía de estudio</div>
       <h2>Cómo se habla por radio en un despacho</h2>
       <p>Esta guía explica, paso a paso, cómo se usan las claves radiales desde que la Central despacha una emergencia hasta que la máquina vuelve al cuartel. Está pensada para quien recién se integra a una compañía y para quien quiera repasar.</p>
+      <figure class="photo">
+        <picture><source srcset="img/aprende/oficina-cbpm.webp" type="image/webp"><img src="img/aprende/oficina-cbpm.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Edificio del Cuerpo de Bomberos de Puerto Montt en una esquina del centro, con portones rojos y un edificio de ladrillo detrás"></picture>
+        <figcaption>Oficinas del Cuerpo de Bomberos de Puerto Montt, diciembre de 2012.<span class="cred">Foto: Rodolfo Ditzel Lacoa, CC BY-SA 3.0, vía <a href="https://commons.wikimedia.org/wiki/File:The_Fire_Station.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
       <div class="srcs">
         <div class="src of"><i>Norma oficial</i><b>POE-C01</b><span>Manual de Comunicaciones del Cuerpo de Bomberos de Puerto Montt, versión 1.0 (25-05-2020). Las claves y procedimientos de esta guía salen de aquí.</span></div>
         <div class="src st"><i>Material de estudio</i><b>Academia Nacional de Bomberos</b><span>Manual del participante «Comunicaciones para Bomberos» (2019). Aporta los conceptos generales: comunicación, equipos y MAYDAY.</span></div>
@@ -277,7 +294,7 @@
           <title id="f1t">Proceso de comunicación por radio: la Central emite un mensaje en clave por el canal 5-1, la máquina lo recibe y responde con retroalimentación.</title>
           <rect x="6" y="6" width="328" height="318" rx="6" class="f-none s-rule" stroke-width="1.5" stroke-dasharray="6 5"/>
           <text x="20" y="28" class="t-sm f-ink3">Contexto: la emergencia y su entorno</text>
-          <rect x="70" y="44" width="200" height="58" rx="4" class="f-code"/>
+          <rect x="70" y="44" width="200" height="58" rx="4" class="f-btnred"/>
           <text x="170" y="68" text-anchor="middle" class="t-lb" fill="#fff">Emisor</text>
           <text x="170" y="89" text-anchor="middle" class="t-sm" fill="#fff">Central de Alarmas</text>
           <line x1="150" y1="104" x2="150" y2="218" class="s-red" stroke-width="3"/>
@@ -354,6 +371,10 @@
         </svg>
         <figcaption>Ilustración referencial: cada modelo es distinto. Lee el manual del fabricante del equipo de tu compañía.</figcaption>
       </figure>
+      <figure class="photo narrow">
+        <picture><source srcset="img/aprende/radios-portatiles.webp" type="image/webp"><img src="img/aprende/radios-portatiles.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Radio portátil digital de bomberos en primer plano, con antena, perilla, pantalla y teclado, y otras radios detrás en sus cargadores"></picture>
+        <figcaption>Radios portátiles digitales de bomberos en sus cargadores (Francia). Se distinguen la antena, la perilla y la pantalla del equipo.<span class="cred">Foto: EmmaKitty, CC0, vía <a href="https://commons.wikimedia.org/wiki/File:Radio_Portatif_Sapeur-Pompier.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
 
       <h3>Cómo usarla</h3>
       <div class="steps3">
@@ -380,6 +401,10 @@
         <p class="c"><span>Central</span><span class="act">(entrega el mensaje)</span></p>
       </div>
       <p style="margin-top:14px">En sus primeros intentos de contacto, la Central repite dos veces el llamado: <span class="q">«Central a 2, Central a 2»</span>.</p>
+      <figure class="photo medium">
+        <picture><source srcset="img/aprende/bombero-radio.webp" type="image/webp"><img src="img/aprende/bombero-radio.jpg" width="960" height="639" loading="lazy" decoding="async" alt="Bombero con casco y uniforme de protección hablando por una radio portátil que sostiene cerca de la boca"></picture>
+        <figcaption>Bombero transmitiendo con su portátil durante un entrenamiento: el equipo cerca de la boca y el mensaje breve.<span class="cred">Foto: Holly Leonard, Fuerza Aérea de EE. UU., dominio público, vía <a href="https://commons.wikimedia.org/wiki/File:Air_Force_Firefighters_Fire_Response_Training_in_CENTCOM_(10082579).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
 
       <h3>Los números se dicen completos</h3>
       <p>Las claves de oficiales y bomberos se dicen como un número entero.</p>
@@ -420,6 +445,10 @@
     <section class="lesson" id="l-despacho" data-t="Un despacho paso a paso">
       <div class="lh"><span class="ln">5</span><h2>Un despacho paso a paso<small>Ejemplo de estudio armado con los ejemplos del POE-C01</small></h2></div>
       <p>Según el manual de la ANB, toda llamada de emergencia sigue cuatro pasos: <strong>recepción, clasificación, despacho y retroalimentación</strong>. A continuación se ve cómo suenan esos pasos en la radio de Puerto Montt, en un llamado estructural en casa habitación (<span class="k">10-0-2</span>) atendido por la bomba <span class="k">B-2</span>.</p>
+      <figure class="photo medium">
+        <picture><source srcset="img/aprende/carro-bomba.webp" type="image/webp"><img src="img/aprende/carro-bomba.jpg" width="500" height="397" loading="lazy" decoding="async" alt="Carro bomba rojo de la Tercera Compañía del Cuerpo de Bomberos de Ñuñoa estacionado frente a su cuartel"></picture>
+        <figcaption>Una «B» es una bomba de primera intervención, como la B-2 de este ejemplo. En la foto, el carro bomba de la Tercera Compañía del Cuerpo de Bomberos de Ñuñoa (2006).<span class="cred">Foto: Valo, dominio público, vía <a href="https://commons.wikimedia.org/wiki/File:B-3nunoa.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
       <div class="disp" id="disp">
         <div class="disp-top"><b>B-2 · Llamado estructural · 10-0-2</b><span id="dcount">1 / 10</span></div>
         <div class="prog" id="dprog"></div>
@@ -431,6 +460,10 @@
         </div>
       </div>
       <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">El preinforme sigue el ejemplo que da el POE-C01 para un 10-0-2, con la clave del OBAC de este caso. Las demás frases siguen los formatos y ejemplos del POE. La secuencia los ordena para estudiar; el despacho real depende de la pauta de despacho y de la Central.</p>
+      <figure class="photo narrow">
+        <picture><source srcset="img/aprende/grifo.webp" type="image/webp"><img src="img/aprende/grifo.jpg" width="600" height="956" loading="lazy" decoding="async" alt="Grifo amarillo en una vereda de una plaza, con su boca de conexión lateral"></picture>
+        <figcaption>Un grifo como los que informa la Central cuando se pide el 6-5. Plaza Elvira Matte, Puente Alto, 2022.<span class="cred">Foto: Pdassori, CC BY-SA 4.0, vía <a href="https://commons.wikimedia.org/wiki/File:GrifoElviraMatte.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
     </section>
 
     <!-- 6 -->
@@ -439,13 +472,12 @@
       <h3>El 6-0, pieza por pieza</h3>
       <p>Se da solo cuando la Central lo pide, por <span class="k">5-1</span>, y cuando el bombero a cargo ya sabe a qué va y dónde va.</p>
       <div class="anat">
-        <span><b>R-4</b><small>Unidad despachada</small></span>
+        <span><b>B-2</b><small>Unidad despachada</small></span>
         <span><b>conforme,</b><small>Recibió el despacho</small></span>
-        <span><b>402,</b><small>Clave del OBAC: Teniente 2° de la 4ª Compañía</small></span>
-        <span><b>6,</b><small>Total de bomberos, contando al OBAC y no al conductor</small></span>
-        <span><b>4 operadores</b><small>Personal especializado (rescate vehicular)</small></span>
+        <span><b>202,</b><small>Clave del OBAC: Teniente 2° de la 2ª Compañía</small></span>
+        <span><b>6</b><small>Total de bomberos, contando al OBAC y no al conductor</small></span>
       </div>
-      <p style="margin-top:14px">Por radio suena así: <span class="q">«Erre cuatro conforme, cuatrocientos dos, seis, cuatro operadores»</span>.</p>
+      <p style="margin-top:14px">Por radio suena así: <span class="q">«Be dos conforme, doscientos dos, seis»</span>. Si concurre personal especializado (operadores de rescate vehicular, matpel, mecánica o cascada), se agrega al final: <span class="q">«B-2 conforme, 202, 6, 2 operadores»</span>.</p>
       <ul style="margin-top:10px">
         <li>Si va a cargo un bombero, dice su clave, luego su primer nombre y su primer apellido, en ese orden.</li>
         <li>Si va a cargo un oficial, basta con su clave.</li>
@@ -454,31 +486,35 @@
         <li>El conductor no puede salir al mando de la unidad, porque debe cumplir la tarea de maquinista. Si falta conductor, el OBAC indica <span class="k">12-10</span>.</li>
       </ul>
       <div class="dd">
-        <div><span class="no">«R-6 a cargo del Teniente Segundo más 6 Bomberos»</span><span class="si">«R-6 conforme, 602, 6»</span><small>Sobran «a cargo», «más… bomberos» y el cargo dicho en palabras. La segunda frase sigue el formato del ejemplo del POE.</small></div>
+        <div><span class="no">«B-2 a cargo del Teniente Segundo más 6 Bomberos»</span><span class="si">«B-2 conforme, 202, 6»</span><small>Sobran «a cargo», «más… bomberos» y el cargo dicho en palabras. La segunda frase sigue el formato del ejemplo del POE.</small></div>
       </div>
 
       <h3>El preinforme</h3>
       <p>Lo da el OBAC al llegar, por la <strong>frecuencia de trabajo</strong> de la emergencia. Antes del preinforme no se pueden dar instrucciones a las máquinas que aún no llegan. Debe contener tres cosas:</p>
       <div class="anat">
-        <span><b>Quién lo entrega</b><small>«Preinforme del 10-0-2, a cargo 42…»</small></span>
+        <span><b>Quién lo entrega</b><small>«Preinforme del 10-0-2, a cargo 202…»</small></span>
         <span><b>De qué se trata</b><small>«…se trata de fuego compartimental en fase de libre combustión en casa habitación de 1 piso…»</small></span>
         <span><b>Recursos</b><small>«…con peligro de propagación» y, si hace falta, el material adicional o 12-6</small></span>
       </div>
       <div class="dd" style="margin-top:16px">
-        <div><span class="no">«Central 0-1, se confirma clave 10-2, se trataría de pastizales de mediana extensión, personal de 5ª compañía trabaja en el lugar, con la unidad en el lugar sería suficiente»</span><span class="si">«Preinforme del 10-2, a cargo 45, se trata de pastizales de mediana extensión que arden, se trabaja, 12-6»</span><small>Ejemplo del POE-C01. No se dice «se confirma clave»: se dice lo que sucede. Si el OBAC lo da mal, la Central lo retransmite en la forma correcta.</small></div>
+        <div><span class="no">«Central 0-1, se confirma clave 10-2, se trataría de pastizales de mediana extensión, personal de 2ª compañía trabaja en el lugar, con la unidad en el lugar sería suficiente»</span><span class="si">«Preinforme del 10-2, a cargo 202, se trata de pastizales de mediana extensión que arden, se trabaja, 12-6»</span><small>Basado en el ejemplo del POE-C01. No se dice «se confirma clave»: se dice lo que sucede. Si el OBAC lo da mal, la Central lo retransmite en la forma correcta.</small></div>
       </div>
     </section>
 
     <!-- 7 -->
     <section class="lesson" id="l-escala" data-t="Cuando la emergencia crece">
       <div class="lh"><span class="ln">7</span><h2>Cuando la emergencia crece<small>Cambio de clave, alarmas, CIC y mando</small></h2></div>
+      <figure class="photo">
+        <picture><source srcset="img/aprende/incendio-hotel-colina.webp" type="image/webp"><img src="img/aprende/incendio-hotel-colina.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Escala mecánica extendida de noche lanzando agua sobre un edificio en llamas en el centro de Puerto Montt"></picture>
+        <figcaption>Incendio del Hotel Colina, Puerto Montt, noviembre de 2012. En todo incendio, el POE indica establecer el CIC desde la primera alarma, porque el tráfico radial crece.<span class="cred">Foto: Rodolfo Ditzel Lacoa, CC BY-SA 3.0, vía <a href="https://commons.wikimedia.org/wiki/File:Fire_Colina_Hotel,_Puerto_Montt,_Chile_10.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
       <h3>Cambio de clave</h3>
-      <p>Si al llegar la emergencia es distinta a la despachada, se informa a la Central: <span class="q">«Por orden de 605 cambie a clave 10-…»</span>. Si se despachó un <span class="k">10-8</span>, el OBAC debe reclasificarlo: <span class="q">«605 a Central, se trata de…»</span>. Si no necesita más material, indica <span class="k">12-6</span>; si no lo hace, la Central despacha la nueva clave en forma normal.</p>
+      <p>Si al llegar la emergencia es distinta a la despachada, se informa a la Central: <span class="q">«Por orden de 202 cambie a clave 10-…»</span>. Si se despachó un <span class="k">10-8</span>, el OBAC debe reclasificarlo: <span class="q">«202 a Central, se trata de…»</span>. Si no necesita más material, indica <span class="k">12-6</span>; si no lo hace, la Central despacha la nueva clave en forma normal.</p>
 
       <h3>Alarmas de incendio escalonadas</h3>
       <p>El <span class="k">10-10</span> es la primera alarma de incendio que decreta el OBAC. Cada alarma siguiente suma material según la tabla de despacho. Si es forestal, el operador dice «10-10 Forestal».</p>
       <div class="ladder"><span>10-10 · 1ª alarma</span><span>2ª alarma</span><span>3ª alarma</span><span>4ª alarma</span><span>5ª alarma</span><span>…</span></div>
-      <p style="margin-top:12px">Así se pide en el preinforme: <span class="q">«Preinforme del 10-0-2, a cargo de 168, se trata de fuego en fase de libre combustión en casa habitación de 2 pisos con peligro de propagación, proceda con 1ª alarma de incendio»</span>.</p>
+      <p style="margin-top:12px">Así se pide en el preinforme: <span class="q">«Preinforme del 10-0-2, a cargo de 202, se trata de fuego en fase de libre combustión en casa habitación de 2 pisos con peligro de propagación, proceda con 1ª alarma de incendio»</span>.</p>
 
       <h3>CIC: Centro de Información y Comunicaciones</h3>
       <p>Se establece en todos los incendios desde la primera alarma, y en emergencias con mucho tráfico radial. Coordina las comunicaciones entre el OBAC y la Central para descongestionar la radio. Funciona en el carro de comando y comunicaciones (<span class="k">X-1</span>) o en otro vehículo con radio, cerca del puesto de mando.</p>
@@ -489,8 +525,8 @@
       <h3>Traspaso del mando</h3>
       <p>Lo comunica el OBAC saliente por la frecuencia de trabajo. Conviene evitar muchos traspasos en emergencias simples.</p>
       <div class="talk">
-        <p><span>OBAC</span><span>48 a Central</span></p>
-        <p class="c"><span>Central</span><span>Central a 48</span></p>
+        <p><span>OBAC</span><span>202 a Central</span></p>
+        <p class="c"><span>Central</span><span>Central a 202</span></p>
         <p><span>OBAC</span><span>Asume el mando de la emergencia 2</span></p>
       </div>
 
@@ -502,6 +538,10 @@
       <div class="lh"><span class="ln">8</span><h2>MAYDAY<small>Material de estudio de la ANB, lección 5</small></h2></div>
       <div class="callout poe" style="margin-top:0"><b>Ojo:</b> el POE-C01 no incluye un procedimiento de MAYDAY. Esta lección resume el manual de la ANB como material de estudio. En servicio, sigue el procedimiento que establezca tu Cuerpo y las órdenes del mando.</div>
       <p style="margin-top:14px">MAYDAY viene del francés <em>m'aider</em>, «ayúdenme». Quien escuche <span class="q">«MAYDAY, MAYDAY, MAYDAY»</span> debe entender que hay una vida en peligro y se necesita ayuda inmediata.</p>
+      <figure class="photo medium">
+        <picture><source srcset="img/aprende/equipo-respiracion.webp" type="image/webp"><img src="img/aprende/equipo-respiracion.jpg" width="509" height="360" loading="lazy" decoding="async" alt="Bomberos con máscaras y equipos de respiración autónoma revisando sus equipos junto a un carro de bomberos"></picture>
+        <figcaption>Bomberos con equipo de respiración autónoma. Según la ANB, estar perdido o desorientado, o que suene la alarma de término del cilindro sin encontrar la salida, son motivos para activar el MAYDAY.<span class="cred">Foto: Staffsfire, CC BY-SA 4.0, vía <a href="https://commons.wikimedia.org/wiki/File:Firefighters_wearing_breathing_apparatus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
       <h3>Cuándo activarlo</h3>
       <ul>
         <li>Colapso o caída de algo sobre el bombero.</li>
@@ -589,13 +629,26 @@
       <img src="img/logo.png" alt="" width="40" height="40">
       <div><b>Fuentes</b><br>Cuerpo de Bomberos de Puerto Montt (2020). <i>Manual de Comunicaciones del Cuerpo de Bomberos de Puerto Montt</i> (POE-C01, versión 1.0). Norma oficial.<br>Academia Nacional de Bomberos de Chile (2019). <i>Comunicaciones para Bomberos: manual del participante</i> (1ª ed.). ISBN 978-956-9682-51-3. Material de estudio, citado y resumido; no se reproducen sus imágenes.</div>
     </footer>
+    <section class="credits" aria-labelledby="cred-t">
+      <h3 id="cred-t">Créditos de las fotografías</h3>
+      <ul>
+        <li>Oficinas del Cuerpo de Bomberos de Puerto Montt: Rodolfo Ditzel Lacoa, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+        <li>Radios portátiles de bomberos: EmmaKitty, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0</a>.</li>
+        <li>Bombero transmitiendo por radio: Holly Leonard, Fuerza Aérea de EE. UU., dominio público.</li>
+        <li>Carro bomba de la Tercera Compañía de Ñuñoa: Valo, dominio público.</li>
+        <li>Grifo en Plaza Elvira Matte, Puente Alto: Pdassori, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+        <li>Incendio del Hotel Colina, Puerto Montt: Rodolfo Ditzel Lacoa, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+        <li>Bomberos con equipo de respiración: Staffsfire, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      </ul>
+      <p>Todas las fotos provienen de Wikimedia Commons y fueron reducidas de tamaño para la web. Las ilustraciones son propias. Las fotos de otros países muestran equipos y situaciones generales, no procedimientos del CBPM.</p>
+    </section>
   </main>
 </div>
 
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
 
-<script src="js/claves.js?v=20261129"></script>
-<script src="js/comun.js?v=20261129"></script>
+<script src="js/claves.js?v=20261129b"></script>
+<script src="js/comun.js?v=20261129b"></script>
 <script>
 (function(){
   var C = window.CBPM, esc = window.CBPMUI.esc;
