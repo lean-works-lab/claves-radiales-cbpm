@@ -1,27 +1,29 @@
 /* Estilos compartidos: identidad del Cuerpo de Bomberos de Puerto Montt.
-   Azul y rojo del escudo, dorado de los laureles, hoja blanca. */
+   Paleta «rojo bombero»: cabecera carmín como los carros, franja ámbar como la
+   cinta reflectante, textos en grafito cálido y claves en carmín. */
 :root {
-  --bg: #ECEEF4;
+  --bg: #F1EFED;
   --sheet: #FFFFFF;
-  --ink: #0B1238;
-  --ink-2: #394066;
-  --ink-3: #4F5579;
-  --rule: #DCDFE8;
-  --rule-2: #B9BED0;
-  --hover: #F3F5FA;
-  --code: #0A1472;
-  --head: #0A1472;
-  --red: #D3141C;
-  --red-soft: #FCE8E9;
-  --gold: #E8B20C;
-  --gold-soft: #FFF6D6;
+  --ink: #1F1A1A;
+  --ink-2: #463F3F;
+  --ink-3: #5B5353;
+  --rule: #E3DEDC;
+  --rule-2: #C2BAB8;
+  --hover: #F8F4F2;
+  --code: #9E1219;
+  --head: #7F0F15;
+  --red: #C4161F;
+  --red-soft: #FBE9E9;
+  --gold: #F2B705;
+  --gold-soft: #FFF5D9;
   --ok: #157A3C;
   --ok-soft: #E3F4E9;
   --mark: #FFE27A;
-  --toast-bg: #0B1238;
+  --toast-bg: #1F1A1A;
   --toast-fg: #FFFFFF;
-  --focus: #0A1472;
-  --btn-red: #C8121A;
+  --focus: #1F1A1A;
+  --btn-red: #B3141C;
+  --shadow-ink: rgba(31,26,26,0.5);
   --display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --text: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --ico-sun: none;
@@ -30,52 +32,54 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #060A22;
-    --sheet: #0C1333;
-    --ink: #EEF0F8;
-    --ink-2: #C4C8DE;
-    --ink-3: #959CBD;
-    --rule: #1E2753;
-    --rule-2: #36407A;
-    --hover: #111A42;
-    --code: #B7C4FF;
-    --head: #0A1160;
-    --red: #FF4B50;
-    --red-soft: #3A1020;
-    --gold: #F2C230;
-    --gold-soft: #2E2810;
+    --bg: #121010;
+    --sheet: #1C1818;
+    --ink: #F4EFEE;
+    --ink-2: #D6CDCC;
+    --ink-3: #A99F9E;
+    --rule: #332C2B;
+    --rule-2: #4E4544;
+    --hover: #251F1F;
+    --code: #FF9A8F;
+    --head: #4A0B0F;
+    --red: #FF6159;
+    --red-soft: #3A1517;
+    --gold: #F5C02E;
+    --gold-soft: #2E2610;
     --ok: #5BD68A;
     --ok-soft: #0E2E22;
-    --mark: rgba(242,194,48,0.40);
-    --toast-bg: #EEF0F8;
-    --toast-fg: #0B1238;
-    --focus: #F2C230;
+    --mark: rgba(245,192,46,0.40);
+    --toast-bg: #F4EFEE;
+    --toast-fg: #1F1A1A;
+    --focus: #F5C02E;
+    --shadow-ink: rgba(0,0,0,0.7);
     --ico-sun: block;
     --ico-moon: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #060A22;
-  --sheet: #0C1333;
-  --ink: #EEF0F8;
-  --ink-2: #C4C8DE;
-  --ink-3: #959CBD;
-  --rule: #1E2753;
-  --rule-2: #36407A;
-  --hover: #111A42;
-  --code: #B7C4FF;
-  --head: #0A1160;
-  --red: #FF4B50;
-  --red-soft: #3A1020;
-  --gold: #F2C230;
-  --gold-soft: #2E2810;
+  --bg: #121010;
+  --sheet: #1C1818;
+  --ink: #F4EFEE;
+  --ink-2: #D6CDCC;
+  --ink-3: #A99F9E;
+  --rule: #332C2B;
+  --rule-2: #4E4544;
+  --hover: #251F1F;
+  --code: #FF9A8F;
+  --head: #4A0B0F;
+  --red: #FF6159;
+  --red-soft: #3A1517;
+  --gold: #F5C02E;
+  --gold-soft: #2E2610;
   --ok: #5BD68A;
   --ok-soft: #0E2E22;
-  --mark: rgba(242,194,48,0.40);
-  --toast-bg: #EEF0F8;
-  --toast-fg: #0B1238;
-  --focus: #F2C230;
+  --mark: rgba(245,192,46,0.40);
+  --toast-bg: #F4EFEE;
+  --toast-fg: #1F1A1A;
+  --focus: #F5C02E;
+  --shadow-ink: rgba(0,0,0,0.7);
   --ico-sun: block;
   --ico-moon: none;
   color-scheme: dark;
@@ -91,10 +95,10 @@ button { font-family: inherit; color: inherit; }
 /* Enlace para saltar directo al contenido con teclado o lector de pantalla */
 .skip {
   position: absolute; left: 8px; top: -100px; z-index: 200;
-  background: var(--gold); color: #0A1472; font-weight: 700; font-size: 16px;
+  background: var(--gold); color: #1F1A1A; font-weight: 700; font-size: 16px;
   padding: 12px 16px; min-height: 44px; border-radius: 6px; text-decoration: none;
 }
-.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); outline: 3px solid #0A1472; }
+.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); outline: 3px solid #1F1A1A; }
 [hidden] { display: none !important; }
 
 .wrap {
@@ -107,7 +111,7 @@ button { font-family: inherit; color: inherit; }
 .top {
   background: var(--head); color: #fff;
   padding-top: env(safe-area-inset-top, 0px);
-  border-bottom: 6px solid var(--red);
+  border-bottom: 6px solid var(--gold);
 }
 .top-row { display: flex; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 14px; }
 .logo { width: 68px; height: 68px; flex-shrink: 0; display: block; }
