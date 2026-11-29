@@ -419,9 +419,9 @@
     <!-- 5 -->
     <section class="lesson" id="l-despacho" data-t="Un despacho paso a paso">
       <div class="lh"><span class="ln">5</span><h2>Un despacho paso a paso<small>Ejemplo de estudio armado con los ejemplos del POE-C01</small></h2></div>
-      <p>Según el manual de la ANB, toda llamada de emergencia sigue cuatro pasos: <strong>recepción, clasificación, despacho y retroalimentación</strong>. A continuación se ve cómo suenan esos pasos en la radio de Puerto Montt, en un rescate vehicular liviano (<span class="k">10-4-1</span>).</p>
+      <p>Según el manual de la ANB, toda llamada de emergencia sigue cuatro pasos: <strong>recepción, clasificación, despacho y retroalimentación</strong>. A continuación se ve cómo suenan esos pasos en la radio de Puerto Montt, en un llamado estructural en casa habitación (<span class="k">10-0-2</span>) atendido por la bomba <span class="k">B-2</span>.</p>
       <div class="disp" id="disp">
-        <div class="disp-top"><b>Rescate vehicular · 10-4-1</b><span id="dcount">1 / 9</span></div>
+        <div class="disp-top"><b>B-2 · Llamado estructural · 10-0-2</b><span id="dcount">1 / 10</span></div>
         <div class="prog" id="dprog"></div>
         <div class="disp-body" id="dbody" aria-live="polite"></div>
         <div class="disp-nav">
@@ -430,7 +430,7 @@
           <button class="btn ghost" id="dall" type="button">Ver todo</button>
         </div>
       </div>
-      <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">Las frases citadas son ejemplos del POE-C01. La secuencia los ordena para estudiar; el despacho real depende de la pauta de despacho y de la Central.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">El preinforme sigue el ejemplo que da el POE-C01 para un 10-0-2, con la clave del OBAC de este caso. Las demás frases siguen los formatos y ejemplos del POE. La secuencia los ordena para estudiar; el despacho real depende de la pauta de despacho y de la Central.</p>
     </section>
 
     <!-- 6 -->
@@ -631,29 +631,32 @@
   // Cada paso usa frases de ejemplo del POE-C01 (secciones 5.6, 5.10 y 5.7).
   var steps = [
     { t: "La Central recibe la llamada", f: "Teléfono",
-      lines: [["act", "Un vecino llama: un auto chocó contra un árbol y hay personas lesionadas."]],
-      why: "Recepción y clasificación. La Central reúne la información y elige la clave del servicio: rescate vehicular liviano, 10-4-1. Despacha el material según la pauta de despacho." },
+      lines: [["act", "Un vecino llama: sale humo y fuego de una casa de un piso."]],
+      why: "Recepción y clasificación. La Central reúne la información y elige la clave del servicio: llamado estructural en casa habitación, 10-0-2. Despacha el material según la pauta de despacho; en este ejemplo, la bomba B-2." },
     { t: "Se pide el 6-0", f: "5-1",
-      lines: [["c", "Central", "6-0 R-4"], ["m", "R-4", "R-4 conforme, 402, 6, 4 operadores"]],
-      why: "La Central consulta los 6-0 empezando por la máquina más cercana. R-4 va a cargo del 402 (Teniente 2° de la 4ª), con 6 bomberos, de los cuales 4 son operadores de rescate vehicular." },
+      lines: [["c", "Central", "6-0 B-2"], ["m", "B-2", "B-2 conforme, 202, 6"]],
+      why: "B-2 es una bomba de primera intervención (B). Va a cargo del 202, Teniente 2° de la 2ª Compañía, con 6 bomberos: se cuenta al OBAC y no al conductor. Como el OBAC es oficial, basta con su clave." },
     { t: "Dirección y de qué se trata", f: "5-1",
-      lines: [["c", "Central", "6-2, Avenida Colón 983, entre Los Álamos y Los Ulmos"], ["c", "Central", "0-4, choque de vehículo menor contra árbol, 2 personas lesionadas al interior, una de ellas atrapada"]],
-      why: "Conocido el 6-0 de cada máquina, la Central informa el 6-2 (dirección exacta) y el 0-4 (de qué se trata). Si no responde una máquina tras dos intentos, despacha la siguiente." },
+      lines: [["c", "Central", "6-2, Avenida Colón 983, entre Los Álamos y Los Ulmos"], ["c", "Central", "0-4, fuego en casa habitación de un piso"]],
+      why: "Conocido el 6-0 de cada máquina, la Central informa el 6-2 (dirección exacta) y el 0-4 (de qué se trata). Si una máquina no responde el 6-0 tras dos intentos, despacha la siguiente." },
+    { t: "Grifos cercanos", f: "5-1",
+      lines: [["m", "B-2", "B-2 a Central"], ["c", "Central", "Central a B-2"], ["m", "B-2", "6-5"], ["act", "La Central informa la ubicación de los grifos más cercanos al lugar."]],
+      why: "Para una bomba, saber dónde están los grifos antes de llegar ahorra tiempo. Se pide con 6-5 y la Central responde con los grifos próximos." },
     { t: "Llegada al lugar", f: "5-1",
-      lines: [["m", "R-4", "R-4 a Central"], ["c", "Central", "Central a R-4"], ["m", "R-4", "R-4, 6-3"]],
-      why: "La primera máquina que llega informa su 6-3 y se asegura de que la Central lo escuchó. Si la ubicación real no coincide, lo informa." },
+      lines: [["m", "B-2", "B-2 a Central"], ["c", "Central", "Central a B-2"], ["m", "B-2", "B-2, 6-3"]],
+      why: "La primera máquina que llega informa su 6-3 y se asegura de que la Central lo escuchó. Si la ubicación real no coincide con la entregada, lo informa." },
     { t: "Preinforme", f: "Frecuencia de trabajo",
-      lines: [["m", "Portátil R-4", "Preinforme del 10-4-1, a cargo 402, se trata de choque de vehículo menor contra árbol, dos personas lesionadas, una atrapada, 12-6"]],
-      why: "El preinforme dice quién lo entrega, de qué se trata y si hacen falta recursos. Aquí el OBAC indica 12-6: el material en el lugar es suficiente. La Central luego retransmite el preinforme. Frase armada con la estructura que pide el POE." },
+      lines: [["m", "Portátil B-2", "Preinforme del 10-0-2, a cargo 202, se trata de fuego compartimental en fase de libre combustión en casa habitación de 1 piso, con peligro de propagación"]],
+      why: "Sigue el ejemplo del POE para un 10-0-2, con la clave del OBAC de este caso: quién lo entrega, de qué se trata y el riesgo. Si hace falta más material, el OBAC lo pide en el preinforme, por ejemplo la 1ª alarma de incendio (10-10); si basta con lo despachado, indica 12-6. La Central luego retransmite el preinforme." },
     { t: "Situación controlada", f: "Frecuencia de trabajo",
-      lines: [["m", "Portátil R-4", "6-7 del 10-4-1"]],
-      why: "En accidentes, el 6-7 se da cuando los pacientes fueron rescatados, liberados o están con la ambulancia. Sin agregar «se dejan recomendaciones» ni «se recoge material»." },
+      lines: [["m", "Portátil B-2", "6-7 del 10-0-2"]],
+      why: "Basta con «6-7 del 10-0-2». Se evita «Situación 6-7» y se omiten frases como «se dejan recomendaciones», «se toman datos» o «se recoge material»." },
     { t: "Retirada", f: "5-1",
-      lines: [["m", "R-4", "R-4, 6-9"]],
+      lines: [["m", "B-2", "B-2, 6-9"]],
       why: "La máquina informa su 6-9 al retirarse del lugar, en lo posible con el estanque lleno." },
     { t: "Disponible", f: "5-1",
-      lines: [["m", "R-4", "R-4, 6-8"]],
-      why: "6-8 significa que la unidad puede responder a cualquier emergencia. Un carro bomba no puede darlo si su estanque no tiene capacidad óptima de agua." },
+      lines: [["m", "B-2", "B-2, 6-8"]],
+      why: "6-8 significa que la unidad puede responder a cualquier emergencia. Como B-2 es un carro bomba, no puede darla si su estanque no tiene capacidad óptima de agua: el OBAC dispone el llenado antes de dar el 6-8." },
     { t: "Llegada al cuartel", f: "Teléfono",
       lines: [["act", "El conductor llama por teléfono a la Central para informar el 6-10."]],
       why: "El 6-10 se informa por teléfono, no por radio. La Central registra la hora de llegada y la radio de la máquina queda en 5-1 digital." }
