@@ -5,7 +5,7 @@
   --sheet: #FFFFFF;
   --ink: #0B1238;
   --ink-2: #394066;
-  --ink-3: #5C6286;
+  --ink-3: #4F5579;
   --rule: #DCDFE8;
   --rule-2: #B9BED0;
   --hover: #F3F5FA;
@@ -20,6 +20,8 @@
   --mark: #FFE27A;
   --toast-bg: #0B1238;
   --toast-fg: #FFFFFF;
+  --focus: #0A1472;
+  --btn-red: #C8121A;
   --display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --text: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --ico-sun: none;
@@ -47,6 +49,7 @@
     --mark: rgba(242,194,48,0.40);
     --toast-bg: #EEF0F8;
     --toast-fg: #0B1238;
+    --focus: #F2C230;
     --ico-sun: block;
     --ico-moon: none;
     color-scheme: dark;
@@ -72,6 +75,7 @@
   --mark: rgba(242,194,48,0.40);
   --toast-bg: #EEF0F8;
   --toast-fg: #0B1238;
+  --focus: #F2C230;
   --ico-sun: block;
   --ico-moon: none;
   color-scheme: dark;
@@ -81,7 +85,16 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: var(--text); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 button { font-family: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.top :focus-visible { outline-color: var(--gold); }
+
+/* Enlace para saltar directo al contenido con teclado o lector de pantalla */
+.skip {
+  position: absolute; left: 8px; top: -100px; z-index: 200;
+  background: var(--gold); color: #0A1472; font-weight: 700; font-size: 16px;
+  padding: 12px 16px; min-height: 44px; border-radius: 6px; text-decoration: none;
+}
+.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); outline: 3px solid #0A1472; }
 [hidden] { display: none !important; }
 
 .wrap {
@@ -109,7 +122,7 @@ button { font-family: inherit; color: inherit; }
 }
 .ttl .ref { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 6px; font-variant-numeric: tabular-nums; }
 .tbtn {
-  width: 40px; height: 40px; flex-shrink: 0; align-self: flex-start; cursor: pointer;
+  width: 44px; height: 44px; flex-shrink: 0; align-self: flex-start; cursor: pointer;
   border: 1.5px solid rgba(255,255,255,0.35); border-radius: 6px; background: transparent; color: #fff;
   display: flex; align-items: center; justify-content: center;
 }
@@ -121,7 +134,7 @@ button { font-family: inherit; color: inherit; }
 .pnav { display: flex; gap: 4px; }
 .pnav a {
   font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase;
-  color: rgba(255,255,255,0.72); text-decoration: none; padding: 10px 14px 9px;
+  color: rgba(255,255,255,0.78); text-decoration: none; padding: 10px 14px 9px; min-height: 46px;
   border-bottom: 4px solid transparent; display: flex; align-items: center; gap: 8px;
 }
 .pnav a:hover { color: #fff; }
@@ -150,7 +163,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 @media (max-width: 420px) {
   .logo { width: 56px; height: 56px; }
   .top-row { gap: 12px; }
-  .ttl .org { font-size: 11px; }
+  .ttl .org { font-size: 13px; letter-spacing: 0.06em; }
   .pnav a { padding-left: 10px; padding-right: 10px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }

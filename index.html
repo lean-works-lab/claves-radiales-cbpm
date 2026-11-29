@@ -23,29 +23,30 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/base.css?v=20261129">
 <style>
   /* Cartilla: índice de series a la izquierda en pantallas anchas, pestañas en móvil. */
   .bar {
     position: sticky; top: 0; z-index: 50;
     background: var(--sheet); border-bottom: 1px solid var(--rule-2);
     padding-top: env(safe-area-inset-top, 0px);
+    box-shadow: 0 10px 18px -16px rgba(11,18,56,0.55);
   }
   .bar .wrap { padding-top: 10px; }
   .srch { position: relative; }
   .srch svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
   .srch input {
-    width: 100%; height: 48px; padding: 0 86px 0 42px;
+    width: 100%; height: 52px; padding: 0 90px 0 42px;
     border: 2px solid var(--rule-2); border-radius: 6px; background: var(--sheet); color: var(--ink);
     font-family: var(--text); font-size: 17px; outline: none; -webkit-appearance: none; appearance: none;
   }
   .srch input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
   .srch input::placeholder { color: var(--ink-3); }
-  .srch input:focus { border-color: var(--code); }
+  .srch input:focus { border-color: var(--code); outline: 3px solid var(--focus); outline-offset: 1px; }
   .clr {
     position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-    height: 36px; padding: 0 12px; border: none; border-radius: 4px; cursor: pointer;
-    background: var(--hover); color: var(--ink-2); font-size: 14px; font-weight: 600;
+    height: 44px; min-width: 76px; padding: 0 12px; border: none; border-radius: 4px; cursor: pointer;
+    background: var(--hover); color: var(--ink); font-size: 15px; font-weight: 600;
   }
   .tabs {
     display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -53,10 +54,16 @@
     padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
   }
   .tabs::-webkit-scrollbar { display: none; }
+  /* Degradado en el borde derecho: indica que hay más series hacia el lado */
+  .tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .tabs.end { -webkit-mask-image: none; mask-image: none; }
   .tab {
     flex-shrink: 0; display: flex; align-items: baseline; gap: 6px; cursor: pointer; white-space: nowrap;
-    padding: 10px 12px 9px; background: none; border: none; border-bottom: 3px solid transparent;
-    font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+    padding: 12px 12px 10px; min-height: 46px; background: none; border: none; border-bottom: 3px solid transparent;
+    font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
     color: var(--ink-3);
   }
   .tab b { font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
@@ -74,7 +81,7 @@
     font-size: 14px; line-height: 1.45; color: var(--ink-2);
   }
   .note b { color: var(--ink); }
-  .note button { margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; border: none; border-radius: 4px; background: var(--hover); color: var(--ink-2); cursor: pointer; font-size: 15px; }
+  .note button { margin-left: auto; flex-shrink: 0; width: 44px; height: 44px; border: none; border-radius: 4px; background: var(--hover); color: var(--ink-2); cursor: pointer; font-size: 15px; }
   .learn {
     display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 12px 16px; text-decoration: none;
     background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; color: var(--ink);
@@ -104,7 +111,7 @@
   .item { border-bottom: 1px solid var(--rule); }
   .rows .item:last-child { border-bottom: none; }
   .row {
-    display: grid; grid-template-columns: 84px 1fr 22px; gap: 12px; align-items: baseline; width: 100%;
+    display: grid; grid-template-columns: 84px 1fr 28px; gap: 12px; align-items: baseline; width: 100%; min-height: 46px;
     padding: 11px 6px; border: none; background: none; text-align: left; cursor: pointer;
   }
   .row:hover { background: var(--hover); }
@@ -114,19 +121,29 @@
   }
   .ds { font-size: 16px; line-height: 1.4; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
   .ch { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--red); line-height: 1; text-align: center; }
-  .row[aria-expanded="true"] .ch { transform: rotate(45deg); }
+  /* Indicador de despliegue: círculo con «+» que se vuelve «×» al abrir */
+  .row[data-uso] .ch {
+    width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--rule-2); align-self: center;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 23px; padding-bottom: 1px;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .row[data-uso]:hover .ch { border-color: var(--red); }
+  .row[aria-expanded="true"] .ch { transform: rotate(45deg); background: var(--btn-red); border-color: var(--btn-red); color: #fff; }
+  /* La clave abierta y su detalle se leen como un solo bloque */
+  .item:has(> .row[aria-expanded="true"]) { background: var(--hover); }
+  .item:has(> .row[aria-expanded="true"]) > .row:hover { background: transparent; }
   .item.par .ds { font-weight: 600; }
   .item.sub .row { padding-left: 22px; }
   .item.sub .cd { font-size: 18px; font-weight: 600; color: var(--ink-2); }
   .item.sub .ds { font-size: 15px; color: var(--ink-2); }
-  .rows.wide .row { grid-template-columns: 116px 1fr 22px; }
+  .rows.wide .row { grid-template-columns: 116px 1fr 28px; }
   .rows.wide .cd { font-size: 19px; }
 
   .det { padding: 2px 6px 14px 102px; }
   .item.sub .det { padding-left: 118px; }
   .det p { font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
   .det .cp {
-    margin-top: 10px; padding: 7px 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
+    margin-top: 10px; padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
     font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
   }
   .det .cp:hover { border-color: var(--code); }
@@ -140,17 +157,17 @@
   .qk-h { display: flex; align-items: flex-end; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
   .qk-h h2 { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; flex: 1; min-width: 0; }
   .qk-sub { font-size: 14px; color: var(--ink-3); line-height: 1.4; margin: 10px 0 12px; }
-  .qk-h .tag { align-self: center; font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--head); background: var(--gold); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .qk-h .tag { align-self: center; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--head); background: var(--gold); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
   .qk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
   .qk-t {
     display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; cursor: pointer;
     padding: 10px 12px 11px; min-height: 84px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
-    border-bottom-width: 4px; transition: border-color 0.15s, background 0.15s;
+    border-bottom-width: 3px; transition: border-color 0.15s, background 0.15s;
   }
-  .qk-t:hover { border-color: var(--code); }
+  .qk-t:hover { border-color: var(--code); background: var(--hover); }
   .qk-t b { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--code); font-variant-numeric: tabular-nums; }
   .qk-t span { font-size: 14px; line-height: 1.3; color: var(--ink); font-weight: 500; }
-  .qk-t small { font-size: 12px; color: var(--ink-3); margin-top: auto; padding-top: 2px; }
+  .qk-t small { font-size: 13px; color: var(--ink-3); margin-top: auto; padding-top: 2px; }
   .qk-t.on { background: var(--head); border-color: var(--head); border-bottom-color: var(--red); }
   .qk-t.on b { color: var(--gold); }
   .qk-t.on span { color: #fff; }
@@ -162,13 +179,28 @@
   .qk-ph h3 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.05; text-transform: uppercase; grid-column: 2; grid-row: 1; }
   .qk-ph p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; max-width: 62ch; grid-column: 1 / -1; }
   .qk-ph .acts { grid-column: 1 / -1; }
-  .qk-ph .x { grid-column: 3; grid-row: 1; height: 34px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .qk-ph .x { grid-column: 3; grid-row: 1; height: 44px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
   .qk-ph .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .qk-ph .acts button { padding: 7px 12px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .qk-ph .acts button { padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet); font-size: 14px; font-weight: 600; cursor: pointer; }
   .qk-ph .acts button:hover, .qk-ph .x:hover { border-color: var(--code); }
   .qk-p .rows { margin-top: 10px; border-top: 1px solid var(--rule); }
   .qk-p .item.sub .row { padding-left: 6px; }
   .qk-p .item.sub .det { padding-left: 102px; }
+
+  /* Clave exacta: aparece arriba cuando la búsqueda coincide con una clave */
+  .best { border: 2px solid var(--head); border-top: 6px solid var(--red); border-radius: 4px; padding: 14px 16px 16px; margin: 16px 16px 4px; background: var(--sheet); }
+  .best-l { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+  .best-l span { color: var(--ink-3); }
+  .best-r { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+  .best-r b { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--code); font-variant-numeric: tabular-nums; }
+  .best-r span { font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ink); flex: 1; min-width: 12ch; }
+  .best p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 8px; max-width: 62ch; }
+  .best .cp {
+    margin-top: 12px; padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--rule-2); border-radius: 4px; background: var(--sheet);
+    font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  }
+  .best .cp:hover { border-color: var(--code); }
+  .best + .best { margin-top: 10px; }
 
   .empty { padding: 48px 18px; text-align: center; }
   .empty p { font-size: 17px; font-weight: 600; }
@@ -191,13 +223,15 @@
     .side a.dim { opacity: 0.4; }
     .sec { padding: 26px 26px 12px; }
     .qk { padding: 24px 26px 22px; }
-    .row { grid-template-columns: 96px 1fr 22px; }
+    .row { grid-template-columns: 96px 1fr 28px; }
     .det { padding-left: 114px; }
     .item.sub .det { padding-left: 130px; }
   }
   @media (max-width: 420px) {
-    .row { grid-template-columns: 70px 1fr 18px; gap: 10px; }
-    .rows.wide .row { grid-template-columns: 100px 1fr 18px; }
+    .row { grid-template-columns: 70px 1fr 28px; gap: 10px; }
+    .rows.wide .row { grid-template-columns: 100px 1fr 28px; }
+    .best { margin: 12px 10px 4px; padding: 12px 12px 14px; }
+    .best-r b { font-size: 34px; }
     .item.sub .row { padding-left: 14px; }
     .det, .item.sub .det { padding-left: 6px; }
     .sec { padding-left: 12px; padding-right: 12px; }
@@ -211,6 +245,7 @@
     .qk-ph h3 { font-size: 19px; }
     .qk-h h2 { font-size: 21px; }
   }
+  @media (prefers-reduced-motion: reduce) { .row[data-uso] .ch, .qk-t { transition: none; } }
   @media print {
     :root { --bg: #fff; --sheet: #fff; --ink: #000; --ink-2: #222; --ink-3: #444; --rule: #ccc; --code: #0A1472; }
     .bar, .side, .note, .learn, .count, .ch { display: none !important; }
@@ -221,6 +256,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip" href="#si">Ir al buscador</a>
 
 <header class="top">
   <div class="wrap">
@@ -270,7 +307,7 @@
       <div><b>¿Recién empiezas con la radio?</b><span>Aprende cómo se usan las claves en un despacho, paso a paso.</span></div>
       <i aria-hidden="true">→</i>
     </a>
-    <div class="count" id="cn" hidden></div>
+    <div class="count" id="cn" role="status" aria-live="polite" hidden></div>
     <div class="sheet" id="ct"></div>
     <footer class="foot">
       <img src="img/logo.png" alt="" width="40" height="40">
@@ -281,8 +318,8 @@
 
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
 
-<script src="js/claves.js"></script>
-<script src="js/comun.js"></script>
+<script src="js/claves.js?v=20261129"></script>
+<script src="js/comun.js?v=20261129"></script>
 <script>
 (function(){
   var C = window.CBPM, UI = window.CBPMUI, esc = UI.esc;
@@ -378,8 +415,9 @@
 
   // ===== CARTILLA =====
   var open = {};
+  var idSeq = 0;
 
-  function itemHTML(item, next, q, kind, forceOpen) {
+  function itemHTML(item, next, q, kind, forceOpen, qc) {
     var code = item[0], desc = item[1], uso = kind === "claves" ? usos[code] : null;
     var cls = "item";
     if (kind === "claves") {
@@ -387,12 +425,14 @@
       else if (next && isSub(next[0])) cls += " par";
     }
     var isOpen = !!uso && (open[code] || forceOpen);
+    var detId = "u-" + (idSeq++);
     var h = '<div class="' + cls + '">';
-    h += '<button type="button" class="row" data-code="' + esc(code) + '"' + (uso ? ' data-uso="1" aria-expanded="' + (isOpen ? "true" : "false") + '"' : "") + ">";
-    h += '<span class="cd">' + mark(code, q) + '</span><span class="ds">' + mark(desc, q) + "</span>";
+    h += '<button type="button" class="row" data-code="' + esc(code) + '"' + (uso ? ' data-uso="1" aria-controls="' + detId + '" aria-expanded="' + (isOpen ? "true" : "false") + '"' : "") + ">";
+    var qCode = qc && qc !== q && norm(code).indexOf(qc) !== -1 ? qc : q;
+    h += '<span class="cd">' + mark(code, qCode) + '</span><span class="ds">' + mark(desc, q) + "</span>";
     h += '<span class="ch" aria-hidden="true">' + (uso ? "+" : "") + "</span></button>";
     if (uso) {
-      h += '<div class="det"' + (isOpen ? "" : " hidden") + "><p>" + mark(uso, q) + '</p><button type="button" class="cp" data-code="' + esc(code) + '">Copiar clave ' + esc(code) + "</button></div>";
+      h += '<div class="det" id="' + detId + '"' + (isOpen ? "" : " hidden") + "><p>" + mark(uso, q) + '</p><button type="button" class="cp" data-code="' + esc(code) + '">Copiar clave ' + esc(code) + "</button></div>";
     }
     return h + "</div>";
   }
@@ -408,7 +448,7 @@
       '<p class="qk-sub">La clave con que se despacha cada emergencia. Toca un tipo para ver sus subtipos.</p><div class="qk-grid" id="qkg">';
     for (var i = 0; i < families.length; i++) {
       var f = families[i], on = qSel === f.code;
-      h += '<button type="button" class="qk-t' + (on ? " on" : "") + '" data-q="' + esc(f.code) + '" aria-expanded="' + (on ? "true" : "false") + '">' +
+      h += '<button type="button" class="qk-t' + (on ? " on" : "") + '" data-q="' + esc(f.code) + '" aria-expanded="' + (on ? "true" : "false") + '"' + (on ? ' aria-controls="qkp"' : "") + ">" +
         "<b>" + esc(f.code) + "</b><span>" + esc(f.desc) + "</span>" +
         (f.subs.length ? "<small>" + f.subs.length + (f.subs.length === 1 ? " subtipo" : " subtipos") + "</small>" : "") + "</button>";
     }
@@ -458,9 +498,12 @@
   });
 
   function render() {
-    var q = norm(searchInput.value.trim());
+    var raw = searchInput.value.trim();
+    var q = norm(raw);
+    // «10 4 1», «10.4.1» o «10/4/1» se buscan como «10-4-1»
+    var qc = /^\d+([\s.,\/_-]+\d+)+$/.test(raw) ? q.replace(/[\s.,\/_-]+/g, "-") : q;
     var searching = q.length > 0;
-    var html = "", found = 0, i, j;
+    var html = "", found = 0, i, j, exact = [];
     visibleIds = [];
 
     for (i = 0; i < sections.length; i++) {
@@ -468,10 +511,12 @@
       for (j = 0; j < sec.items.length; j++) {
         var it = sec.items[j];
         var uso = sec.kind === "claves" ? usos[it[0]] : null;
-        var inMain = norm(it[0]).indexOf(q) !== -1 || norm(it[1]).indexOf(q) !== -1;
+        var nc = norm(it[0]);
+        var inMain = nc.indexOf(q) !== -1 || nc.indexOf(qc) !== -1 || norm(it[1]).indexOf(q) !== -1;
+        if (searching && (nc === q || nc === qc)) exact.push({ it: it, uso: uso, lb: sec.lb });
         var inUso = !!uso && norm(uso).indexOf(q) !== -1;
         if (searching && !inMain && !inUso) continue;
-        rows += itemHTML(it, sec.items[j + 1], q, sec.kind, searching && inUso && !inMain);
+        rows += itemHTML(it, sec.items[j + 1], q, sec.kind, searching && inUso && !inMain, qc);
         n++;
       }
       if (!n) continue;
@@ -487,6 +532,17 @@
 
     if (searching && !found) {
       html = '<div class="empty"><p>No hay claves que coincidan</p><p>Prueba con el número de la clave o con otra palabra</p></div>';
+    }
+    if (exact.length) {
+      var best = "";
+      for (i = 0; i < exact.length; i++) {
+        var ex = exact[i];
+        best += '<div class="best"><div class="best-l">Clave exacta · <span>' + esc(ex.lb) + "</span></div>" +
+          '<div class="best-r"><b>' + esc(ex.it[0]) + "</b><span>" + esc(ex.it[1]) + "</span></div>" +
+          (ex.uso ? "<p>" + esc(ex.uso) + "</p>" : "") +
+          '<button type="button" class="cp" data-code="' + esc(ex.it[0]) + '">Copiar clave ' + esc(ex.it[0]) + "</button></div>";
+      }
+      html = best + html;
     }
     content.innerHTML = html;
 
@@ -526,7 +582,9 @@
     navLock = true;
     clearTimeout(unlockTimer);
     unlockTimer = setTimeout(function() { navLock = false; }, 1500);
-    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? "auto" : "smooth" });
+    // Saltos largos inmediatos: llegar rápido importa más que la animación
+    var far = Math.abs(y - window.pageYOffset) > window.innerHeight * 2.5;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion || far ? "auto" : "smooth" });
   }
 
   function setActive(id) {
@@ -572,6 +630,13 @@
   }, { passive: true });
   window.addEventListener("resize", function() { measureBar(); spy(); });
 
+  function syncTabsEdge() {
+    tabsEl.classList.toggle("end", tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 4);
+  }
+  tabsEl.addEventListener("scroll", syncTabsEdge, { passive: true });
+  window.addEventListener("resize", syncTabsEdge);
+  syncTabsEdge();
+
   tabsEl.addEventListener("click", function(e) {
     var b = e.target.closest(".tab");
     if (b) goTo(b.getAttribute("data-id"));
@@ -587,6 +652,9 @@
   searchInput.addEventListener("input", function() {
     render();
     window.scrollTo(0, Math.min(window.pageYOffset, document.querySelector(".top").offsetHeight));
+  });
+  searchInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); }
   });
   searchClear.addEventListener("click", function() {
     searchInput.value = "";
@@ -647,6 +715,17 @@
 
   render();
   renderQuick(false);
+  // Abrir directo la sección de un enlace guardado, por ejemplo #s-servicios
+  function openHash() {
+    var m = /^#s-([a-z]+)$/.exec(location.hash);
+    if (m && document.getElementById("s-" + m[1])) {
+      var el = document.getElementById("s-" + m[1]);
+      window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - barH - 6));
+      setActive(m[1]);
+    }
+  }
+  if (location.hash) setTimeout(openHash, 0);
+  window.addEventListener("hashchange", openHash);
   window.addEventListener("resize", function() { if (qSel) renderQuick(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { measureBar(); spy(); });
 })();
