@@ -1,4 +1,5 @@
-/* Datos de la cartilla. Fuente: POE-C01, Manual de Comunicaciones del CBPM, versión 1.0 (25-05-2020). */
+/* Datos de la cartilla. Fuentes: POE-C01, Manual de Comunicaciones del CBPM, versión 1.0 (25-05-2020),
+   y Órdenes del Día de la Comandancia N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). */
 (function(){
   var cats = [
     {id:"general",lb:"General",ic:"📻",cl:"#E63946",ds:[
@@ -20,7 +21,7 @@
     {id:"guardia",lb:"Guardia",ic:"🛡️",cl:"#606C38",ds:[
       ["9-0","Guardia preventiva grado..."],["9-0 G1","Guardia de X bomberos por Compañías"],["9-0 G2","Guardia Nocturna desde las... Hrs"],["9-0 G3","Acuartelamiento General Inmediato"]]},
     {id:"servicios",lb:"Tipo Servicio",ic:"🔥",cl:"#BC4749",ds:[
-      ["10-0","Llamado Estructural"],["10-0-1","Inflamación Ducto Evacuación de Gases"],["10-0-2","Llamado Estructural (casa, local comercial)"],["10-0-3","Estructural en Altura (sobre 3 pisos)"],["10-0-4","Estructural Industrial"],["10-0-5","Estructura Menor"],["10-0-6","Embarcación"],["10-1","Llamado de Vehículos"],["10-1-1","Incendio Vehículo Menor"],["10-1-2","Incendio Vehículo con Pasajeros"],["10-1-3","Incendio Vehículo Transporte de Carga"],["10-2","Llamado Pastizales y/o Basurero"],["10-2-1","Fuego en basurero"],["10-2-2","Fuego en vegetación"],["10-3","Rescate de Emergencia"],["10-3-1","Rescate Persona Encerrada"],["10-3-2","Rescate de Persona"],["10-3-3","Rescate Persona en Alturas o Desnivel"],["10-3-4","Rescate Persona en Aguas"],["10-3-5","Rescate Persona Estructura Colapsada"],["10-3-6","Rescate Persona Espacios Confinados"],["10-4","Rescate Vehicular"],["10-4-1","Rescate Vehicular Liviano"],["10-4-2","Rescate Vehicular Pesado / muchas víctimas"],["10-4-3","Rescate Vehicular Camión Mat. Peligrosos"],["10-4-4","Rescate Vehicular Desnivel / Agua / Quebrada"],["10-5","Llamado Haz-Mat"],["10-5-1","Derrame de Hidrocarburo"],["10-5-2","Incidente con Materiales Peligrosos"],["10-6","Emanación de Gases"],["10-6-1","Verificar Olor a Combustible"],["10-6-2","Verificar Fuga/Olor Gas Licuado o Natural"],["10-6-3","Explosión de Gas"],["10-6-4","Explosión de Gas con fuego"],["10-7","Llamado Eléctrico"],["10-8","Llamado No Clasificado"],["10-9","Llamado a Otros Servicios"],["10-10","Incendio declarado (1ª Alarma)"],["10-11","Accidente Aéreo"],["10-12","Apoyo a otros Cuerpos de Bomberos"],["10-13","Bomba, Atentados Terroristas, etc."],["10-14","Simulacro"],["10-61","Anular clave anterior"]]},
+      ["10-0","Llamado Estructural"],["10-0-1","Inflamación Ducto Evacuación de Gases"],["10-0-2","Llamado Estructural (casa, local comercial)"],["10-0-3","Estructural en Altura (sobre 3 pisos)"],["10-0-4","Estructural Industrial"],["10-0-5","Estructura Menor"],["10-0-6","Embarcación"],["10-0-7","Emergencias en Centros Comerciales Grandes"],["10-0-8","Emergencias en Hospitales y Clínicas"],["10-1","Llamado de Vehículos"],["10-1-1","Incendio Vehículo Menor"],["10-1-2","Incendio Vehículo con Pasajeros"],["10-1-3","Incendio Vehículo Transporte de Carga"],["10-2","Llamado Pastizales y/o Basurero"],["10-2-1","Fuego en basurero"],["10-2-2","Fuego en vegetación"],["10-3","Rescate de Emergencia"],["10-3-1","Rescate Persona Encerrada"],["10-3-2","Rescate de Persona"],["10-3-3","Rescate Persona en Alturas o Desnivel"],["10-3-4","Rescate Persona en Aguas"],["10-3-5","Rescate Persona Estructura Colapsada"],["10-3-6","Rescate Persona Espacios Confinados"],["10-3-10","Atropello o persona atrapada bajo Ferrocarril"],["10-4","Rescate Vehicular"],["10-4-1","Rescate Vehicular Liviano"],["10-4-2","Rescate Vehicular Pesado / muchas víctimas"],["10-4-3","Rescate Vehicular Camión Mat. Peligrosos"],["10-4-4","Rescate Vehicular Desnivel / Agua / Quebrada"],["10-4-5","Colisión Automóvil con Ferrocarril"],["10-4-6","Colisión de microbús o camión (con o sin carga) con Ferrocarril"],["10-5","Llamado Haz-Mat"],["10-5-1","Derrame de Hidrocarburo"],["10-5-2","Incidente con Materiales Peligrosos"],["10-6","Emanación de Gases"],["10-6-1","Verificar Olor a Combustible"],["10-6-2","Verificar Fuga/Olor Gas Licuado o Natural"],["10-6-3","Explosión de Gas"],["10-6-4","Explosión de Gas con fuego"],["10-7","Llamado Eléctrico"],["10-8","Llamado No Clasificado"],["10-9","Llamado a Otros Servicios"],["10-10","Incendio declarado (1ª Alarma)"],["10-11","Accidente Aéreo"],["10-12","Apoyo a otros Cuerpos de Bomberos"],["10-13","Bomba, Atentados Terroristas, etc."],["10-14","Simulacro"],["10-61","Anular clave anterior"]]},
     {id:"radio",lb:"Radio / Varios",ic:"🔧",cl:"#6D6875",ds:[
       ["11-0","Indique cómo recibe"],["11-1","Fuerte y claro"],["11-2","Se recibe con interferencias"],["11-3","Central solo por frecuencia principal"],["11-4","Indique operador en servicio"],["11-5","Central en transmisión de pruebas"],["11-6","Central transmisión abierta accidentalmente"],["12-1","Asigna cuartel de reemplazo"],["12-2","Retira cuartel de reemplazo"],["12-3","Diríjase al lugar con máxima precaución"],["12-4","Toque sirena del Cuartel"],["12-5","Active inversor de voz"],["12-6","Material Mayor suficiente en el lugar"],["12-7","No armar"],["12-8","Capitán... asume el mando del Cuerpo"],["12-9","Citación a... Compañía"],["12-10","Solicita conductor para..."]]}
   ];
@@ -77,6 +78,8 @@
     "10-0-4": "Principio de incendio en depósitos de combustible, hazmat o gas, o en un establecimiento de sector o proceso industrial.",
     "10-0-5": "Fuego en estructura menor sin propagación: kiosco, mediagua, leñera, paradero, etc. También el rebrote de incendio.",
     "10-0-6": "Fuego que afecta a una embarcación, en el agua o en tierra.",
+    "10-0-7": "Clave creada por la Orden del Día N° 27 de la Comandancia, del 03-07-2023.",
+    "10-0-8": "Clave creada por la Orden del Día N° 27 de la Comandancia, del 03-07-2023.",
     "10-1": "Fuego o emanación de humo cuyo origen está en un vehículo motorizado.",
     "10-1-1": "Automóvil, camioneta, furgón particular, motocicleta, etc.",
     "10-1-2": "Bus, minibús, furgón escolar o de transporte de pasajeros, etc.",
@@ -91,11 +94,14 @@
     "10-3-4": "Persona en el caudal de un río, canal, laguna, mar, pozo o lago.",
     "10-3-5": "Persona atrapada por derrumbe de un inmueble de gran envergadura o parte de él, derrumbe de tierra o losas, o bajo un vehículo.",
     "10-3-6": "Tuberías, shaft, ductos, estanques, alcantarillados; caídas en pozos o zanjas de más de 3 m.",
+    "10-3-10": "Clave creada por la Orden del Día N° 43/2026 de la Comandancia, del 09-10-2026.",
     "10-4": "Personas atrapadas, encerradas o lesionadas dentro de vehículos motorizados tras un accidente de tránsito.",
     "10-4-1": "Choque, colisión o volcamiento de vehículos menores: automóvil, camioneta, furgón, camión ¾.",
     "10-4-2": "Vehículos mayores (buses, camiones, maquinaria pesada), gran cantidad de lesionados o más de 2 personas atrapadas.",
     "10-4-3": "Accidente de tránsito que involucra un vehículo con algún material peligroso.",
     "10-4-4": "Vehículo en desnivel, ladera, quebrada, pozo, lecho de río o en el mar.",
+    "10-4-5": "Clave creada por la Orden del Día N° 43/2026 de la Comandancia, del 09-10-2026.",
+    "10-4-6": "Clave creada por la Orden del Día N° 43/2026 de la Comandancia, del 09-10-2026.",
     "10-5": "Derrame, fuga o emanación de materiales peligrosos cuyo origen la Central conoce como tal.",
     "10-5-1": "Derrame de líquidos derivados del petróleo en la vía pública o en un recinto particular.",
     "10-5-2": "Derrame o emanación de sólidos, líquidos o gases, conocidos o desconocidos, en la vía pública o un recinto privado.",
