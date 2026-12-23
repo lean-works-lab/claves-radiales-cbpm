@@ -75,6 +75,10 @@
   .qk-p .item.sub .row { padding-left: 0; }
 
   /* ===== Cartilla ===== */
+  .hero-img img { height: 300px; object-position: 50% 32%; }
+  .hero-img::after { top: 180px; height: 121px; }
+  .hero-t { margin-top: -60px; }
+  @media (min-width: 760px) { .hero-t { margin-top: 0; } .hero-img img { height: 100%; width: 46vw; object-position: 50% 34%; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); } }
   .layout { padding-top: 26px; padding-bottom: 60px; }
   .side { display: none; } .main { min-width: 0; }
   .note { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 18px; background: var(--gold-soft); font-size: 15px; line-height: 1.45; }
@@ -170,7 +174,7 @@
       </button>
   </div>
   <div class="hero">
-    <picture class="hero-img"><source srcset="img/portada-b2.webp" type="image/webp"><img src="img/portada-b2.jpg" width="1400" height="933" fetchpriority="high" alt="Carro bomba B-2 de la 2ª Compañía Germania del Cuerpo de Bomberos de Puerto Montt"></picture>
+    <picture class="hero-img"><source srcset="img/portada-bombero.webp" type="image/webp"><img src="img/portada-bombero.jpg" width="900" height="1130" fetchpriority="high" alt="Bombero con casco, máscara y equipo de respiración autónoma frente a una estructura en llamas"></picture>
     <div class="wrap hero-t">
       <h1><span>Claves</span> <span>radiales</span></h1>
       <div class="ref" id="ref">Cartilla POE-C01</div>
