@@ -119,6 +119,34 @@
     each($("e-q").children, function(b) { b.onclick = function() { q = +b.value; draw(); }; }); each($("e-p").children, function(b) { b.onclick = function() { p = +b.value; draw(); }; }); draw();
   })();
 
+  /* Tipos de premezcladores: un esquema a la vez */
+  each(document.querySelectorAll("[data-sis]"), function(w) {
+    var b = w.querySelectorAll(".sis-b button"), p = w.querySelectorAll(".sis-p");
+    each(b, function(x, i) { x.onclick = function() {
+      each(b, function(y, k) { y.setAttribute("aria-pressed", k === i ? "true" : "false"); p[k].hidden = k !== i; });
+      var v = w.querySelector(".sis-v"), t = v.getBoundingClientRect().top; if (t > innerHeight * .55 || t < 0) v.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }; });
+  });
+
+  /* Relación de expansión: de 2 a 1000 veces, en escala logarítmica */
+  if ($("xp")) (function() {
+    var r = $("x-r"), c = $("x-c"), g = c.getContext("2d"), pt = [], i, sd = 7, rnd = function() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    for (i = 0; i < 2600; i++) pt.push([rnd(), rnd(), .7 + rnd() * .6]);
+    function draw() {
+      var n = Math.round(2 * Math.pow(500, r.value / 100)), t = n <= 20 ? 0 : n <= 200 ? 1 : 2, f = r.value / 100, R = 5 + 34 * f * f, W = c.width, H = c.height, d = 1.55 * R, k = 0, x, y, q;
+      n = n > 100 ? Math.round(n / 10) * 10 : n;
+      $("x-o").querySelector("b").textContent = n + " a 1"; $("x-o").querySelector("span").textContent = ["Baja expansión", "Media expansión", "Alta expansión"][t] + ". Con 400 L/min de premezcla salen " + (n * 400).toLocaleString("es-CL") + " litros de espuma por minuto.";
+      $("x-t").textContent = ["Burbujas chicas y mojadas: la espuma pesa, llega lejos y enfría.", "Burbujas medianas: más volumen y poco alcance. Tapa vapores y llena zanjas.", "Burbujas grandes y secas: casi puro aire. Llena recintos cerrados y el viento se la lleva."][t];
+      g.fillStyle = "#1FAD9E"; g.fillRect(0, 0, W, H);
+      for (y = 0; y < H + R * 1.5; y += d * .86) for (x = (Math.round(y / (d * .86)) % 2) * d / 2; x < W + R; x += d) {
+        q = pt[k++ % pt.length]; var px = x + (q[0] - .5) * R * .5, py = y + (q[1] - .5) * R * .5, z = R * q[2] * (.8 + .22 * f);
+        g.beginPath(); g.arc(px, py, z, 0, 7); g.fillStyle = "rgba(255,255,255," + (.86 - .3 * f) + ")"; g.fill(); g.lineWidth = 1 + (1 - f); g.strokeStyle = "rgba(21,95,88," + (.55 - .2 * f) + ")"; g.stroke();
+        g.beginPath(); g.arc(px - z * .3, py - z * .32, z * .22, 0, 7); g.fillStyle = "rgba(255,255,255,.95)"; g.fill();
+      }
+    }
+    r.oninput = draw; draw();
+  })();
+
   /* Ordenar pasos */
   var O = data("d-orden");
   if (O) (function() {
