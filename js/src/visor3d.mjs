@@ -1,0 +1,163 @@
+/* Visor 3D de los equipos (grifo, pitones, equipo de respiración y puntal). Se compila a js/visor3d.js con:
+   npx esbuild js/src/visor3d.mjs --bundle --minify --format=esm --outfile=js/visor3d.js   (requiere three@0.170.0) */
+import {
+  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, EquirectangularReflectionMapping, ACESFilmicToneMapping,
+  MeshPhysicalMaterial, DirectionalLight, PCFSoftShadowMap, Raycaster, Vector2, Vector3, Color, DoubleSide, Box3, Plane, Points, BufferGeometry, BufferAttribute, ShaderMaterial
+} from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
+
+// Un registro por equipo. sep: cuánto se mueve cada pieza; at: a dónde va su centro al desarmar (x derecha, y arriba, z hacia quien mira).
+// big: las piezas chicas se ven más grandes al desarmar. tag: lado del número (1 derecha, -1 izquierda) y altura respecto del centro.
+// fit: alto, ancho y centro del encuadre [armado, desarmado].
+const CFG = {
+  grifo: { n: 21, fit: { h: [13.6, 14.2], w: [5, 11.6], y: [2.45, 6.1], x: [0, 0] }, yaw: .62, pitch: .16, sep: {
+  1: [0, 2.75, 0], 2: [2.7, 2.3, 0], 3: [2.7, 3.9, 0], 4: [2.7, 3.45, 0], 5: [0, 1.95, 0], 6: [0, 1.95, 2.9], 7: [1.0, 1.95, .5],
+  8: [0, 1.95, 1.5], 9: [0, 1.4, 0], 10: [.7, .75, 1.1], 11: [0, .1, 1.5], 12: [0, .95, 0], 13: [0, 0, 0], 14: [0, .62, 0], 15: [-3.2, 3.92, 0],
+  16: [0, .55, 0], 17: [4.7, .1, 0], 18: [4.7, 1.5, 0], 19: [4.7, 2.7, 0], 20: [4.7, 3.95, 0], 21: [4.7, 5.3, 0]
+},
+    big: { 3: 2, 4: 2, 7: 3, 17: 1.9, 18: 1.7, 19: 3, 20: 1.5, 21: 1.5 }, tag: { 5: [1, .95], 7: [1, 0], 10: [-1, .25], 11: [-1, -.3], 12: [1, -.7], 16: [1, .1], 6: [-1, 0], 8: [-1, .75], 15: [-1, 0] } },
+  turbojet: { n: 21, mov: 19, dx: .5, fit: { h: [13.4, 28], w: [14.2, 28], y: [-1.2, .1], x: [5.6, 0] }, yaw: .5, pitch: .2, axis: 1,
+    at: { 1: [-10.6, 10], 2: [-7, 10], 3: [-3, 10], 4: [.6, 10], 5: [4.6, 10], 6: [9.4, 10], 7: [-9.6, 3.6], 8: [-3.2, 3.6], 9: [2.2, 2.6], 10: [6.2, 4], 11: [10, 4],
+      12: [-9.2, -3.4], 13: [-4.4, -3.4], 14: [0, -3.4], 15: [4, -3.4], 16: [9, -3.4], 17: [-9.8, -9.2], 18: [-5.4, -9.2], 19: [-.4, -9.2], 20: [4.8, -9.2], 21: [9.6, -9.2] },
+    big: { 1: 1.15, 3: 1.15, 5: 1.35, 6: 1.15, 10: 1.1, 15: 2.4, 17: 1.6, 4: 1.15 }, tag: { 9: [1, .6], 7: [1, -1.4] } },
+  espuma: { n: 12, fit: { h: [9, 33], w: [38, 33], y: [0, .8], x: [15.5, 0] }, yaw: .45, pitch: .18, axis: 1,
+    at: { 1: [-11.4, 12], 2: [-5.6, 12], 3: [-.4, 12], 4: [8.6, 12], 5: [-4.4, 5], 8: [10.4, 5], 6: [-8, -1.4], 7: [1.2, -1.4], 12: [9.4, -1.4], 9: [-9.6, -9], 10: [.4, -9], 11: [9.6, -9] },
+    big: { 1: 1.35, 2: 1.35, 3: 1.7, 8: 1.4, 7: 1.7, 12: .85, 10: 1.1 }, tag: {} },
+  era: { n: 24, fit: { h: [15, 32], w: [10.4, 27.5], y: [6.9, 8.1], x: [0, 0] }, yaw: .55, pitch: .1,
+    at: { 24: [-10.6, 20.6], 20: [-5, 20.6], 21: [.4, 20.6], 22: [5.4, 20.6], 23: [10.6, 20.6], 16: [-11, 15.6], 17: [-7.4, 15.6], 18: [-4.4, 15.6], 19: [-.7, 15.6], 4: [3, 15.6], 3: [6.2, 15.6], 2: [10.6, 15.6],
+      1: [-10.8, 8], 6: [-5.4, 8], 7: [1, 8], 14: [7, 8], 13: [11.4, 8], 10: [-9.8, -.2], 11: [-5, -.2], 12: [-1, -.2], 15: [2.6, -.2], 8: [6.4, -.2], 5: [10.8, -.2], 9: [0, -5] },
+    big: { 22: 1.5, 16: 1.5, 17: 2.4, 18: 3.4, 19: 1.9, 4: 3.6, 3: 1.8, 2: 1.4, 11: 1.4, 12: 2, 15: 1.8, 8: 1.4, 10: 1.05 }, tag: { 7: [1, 3.4], 6: [1, 3], 9: [1, 0], 14: [1, 3], 13: [1, 3] } },
+  puntal: { n: 12, fit: { h: [22.5, 26.5], w: [19.5, 25.5], y: [10.2, 9], x: [4, 0] }, yaw: .5, pitch: .14,
+    at: { 2: [-10, 15], 3: [-7, 15], 4: [-3.6, 15], 5: [0, 15], 11: [3.4, 15], 1: [8, 18.4], 6: [8, 12], 7: [-8.6, 5.4], 8: [-1, 5.4], 10: [6, 5.4], 9: [-3.6, 0], 12: [7, 0] },
+    big: { 5: 1.2, 7: 1.5, 8: 1.35, 10: 1.8, 12: 1.6, 1: 1.3, 6: 1.2 }, tag: { 2: [1, 0], 3: [1, 0], 4: [1, 0], 11: [1, 0] } }
+};
+const MAT = {
+  y: { color: "#F3AF00", roughness: .42, clearcoat: .45, clearcoatRoughness: .35 },
+  br: { color: "#C08A3A", roughness: .3, metalness: 1 }, ss: { color: "#C3C7CA", roughness: .26, metalness: 1 },
+  ru: { color: "#1E1E20", roughness: .75 }, kk: { color: "#101010", roughness: .6 }, pr: { color: "#C4120F", roughness: .3, clearcoat: .7, clearcoatRoughness: .2 }, po: { color: "#B5121B", roughness: .28, metalness: .8 },
+  cf: { color: "#5B6059", roughness: .32, clearcoat: 1, clearcoatRoughness: .12, fibra: 1 }, gl: { color: "#DDE8EA", roughness: .04, clearcoat: 1, clearcoatRoughness: .03, vidrio: .24 }, ga: { color: "#8F969B", roughness: .5, metalness: .85 }
+};
+// Desgaste sutil: variación de brillo y suciedad calculada en el propio material
+const cut = { value: 0 };
+function wear(m, k, fibra) {
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uCut = cut;
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vOp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvOp=(modelMatrix*vec4(position,1.)).xyz*.0+position*" + k.toFixed(3) + ";");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec3 vOp; uniform float uCut;
+      float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+      float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+      float fb(vec3 p){return n3(p)*.5+n3(p*2.1)*.27+n3(p*4.3)*.15+n3(p*9.)*.08;}`)
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat wn=fb(vOp*1.6);roughnessFactor=clamp(roughnessFactor+(fb(vOp*6.)-.5)*.5,.08,1.);diffuseColor.rgb*=1.-.38*smoothstep(.52,.8,wn);" + (fibra ? "{float an=atan(vOp.z+1.96,vOp.x);float f1=n3(vec3(an*7.+vOp.y*2.6,vOp.y*.5-an,1.)*3.),f2=n3(vec3(an*7.-vOp.y*2.6,vOp.y*.5+an,7.)*3.);diffuseColor.rgb*=.55+.8*max(f1,f2);}" : ""))
+      .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nif(uCut>.5&&!gl_FrontFacing){float ln=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.09));gl_FragColor=vec4(mix(vec3(.93,.36,.12),vec3(.99,.62,.42),ln),1.);}");
+  };
+}
+
+export async function start(box, names, onPick, id = "grifo") {
+  const C = CFG[id], N = C.n, BIG = C.big, TAG = C.tag;
+  const canvas = box.querySelector("canvas"), tags = box.querySelector(".g3-tags"), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const r = new WebGLRenderer({ canvas, antialias: true, alpha: true }); r.localClippingEnabled = true;
+  r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+  const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .5, 200);
+  const base = new URL("../modelos/", import.meta.url).href;
+  const [env, gl] = await Promise.all([new RGBELoader().loadAsync(base + "entorno.hdr"), new GLTFLoader().loadAsync(base + id + ".glb")]);
+  env.mapping = EquirectangularReflectionMapping;
+  const pm = new PMREMGenerator(r); scene.environment = pm.fromEquirectangular(env).texture; env.dispose(); pm.dispose();
+  const sun = new DirectionalLight("#FFF1DC", 2.6); sun.position.set(-9, 16, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 12, bottom: -10, near: 1, far: 50 }); scene.add(sun); sun.target.position.y = 4; scene.add(sun.target);
+
+  const parts = {}, meshes = [], knife = new Plane(new Vector3(0, 0, -1), 0);
+  gl.scene.updateMatrixWorld(true);
+  for (let n = 1; n <= N; n++) {
+    const o = gl.scene.getObjectByName("p" + String(n).padStart(2, "0")), bx = new Box3().setFromObject(o), c = bx.getCenter(new Vector3()), sz = bx.getSize(new Vector3());
+    const p = parts[n] = { o, home: o.position.clone(), hs: o.scale.clone(), c, half: Math.max(sz.x, sz.z) / 2, len: sz.length(), hy: sz.y / 2, sep: C.sep ? new Vector3(...C.sep[n]) : new Vector3(C.at[n][0], C.at[n][1], C.at[n][2] || 0).sub(c), mats: [], a: 1, w: C.sep ? 0 : (n - 1) / (N - 1) };
+    const k = o.scale.x;
+    o.traverse((m) => {
+      if (!m.isMesh) return;
+      const g = m.material, { fibra, vidrio, ...q } = MAT[g.name.split(".")[0]] || { color: g.color, roughness: g.roughness, metalness: g.metalness, emissive: g.emissive };
+      const d = new MeshPhysicalMaterial({ side: DoubleSide, envMapIntensity: 1.15, ...q }); d.userData.o = vidrio || 1; if (g.emissiveIntensity && g.emissive && g.emissive.getHex()) d.userData.e = g.emissive.clone();
+      wear(d, k, fibra); if (fibra) d.customProgramCacheKey = () => "fibra"; m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
+    });
+    const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => onPick(n); tags.appendChild(b); p.tag = b;
+  }
+  scene.add(gl.scene);
+  if (C.mov) parts[C.mov].hx = parts[C.mov].home.x;
+  const water = C.axis ? agua(id) : null; if (water) { water.visible = false; scene.add(water); }
+
+  const s = { t: 0, tt: 0, yaw: C.yaw, pitch: C.pitch, zoom: 1, zt: 1, sel: 0, spin: false, plain: false, cut: false, flow: 0, ft: 0, fog: 0 };
+  let W = 0, H = 0, dirty = true, raf = 0, last = 0; const v = new Vector3(), right = new Vector3(), hot = new Color("#FF4713");
+  const ease = (x) => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
+  function size() { W = box.clientWidth; H = box.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(W, H, false); cam.aspect = W / H; ask(); }
+  function ask() { dirty = true; if (!raf) raf = requestAnimationFrame(tick); }
+  function tick(now) {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let more = s.spin;
+    if (Math.abs(s.tt - s.t) > .001) { s.t = quiet ? s.tt : s.t + (s.tt - s.t) * Math.min(1, dt * 5); more = true; } else s.t = s.tt;
+    if (Math.abs(s.zt - s.zoom) > .004) { s.zoom = quiet ? s.zt : s.zoom + (s.zt - s.zoom) * Math.min(1, dt * 5); more = true; } else s.zoom = s.zt;
+    if (s.spin) s.yaw += dt * .5;
+    if (Math.abs(s.flow - s.ft) > .004) { s.flow = quiet ? s.flow = s.ft : s.flow + (s.ft - s.flow) * Math.min(1, dt * 4); more = true; } else s.flow = s.ft;
+    if (water) { water.visible = s.flow > .01; if (water.visible) { water.material.uniforms.t.value += quiet ? 0 : dt; water.material.uniforms.fog.value = s.fog; water.material.uniforms.a.value = s.flow; water.material.uniforms.px.value = H * r.getPixelRatio(); more = more || !quiet; } }
+    const e = ease(s.t);
+    for (let n = 1; n <= N; n++) {
+      const p = parts[n], e = C.sep ? ease(s.t) : ease(Math.max(0, Math.min(1, s.t * 1.5 - .5 * p.w))); p.e = e; const g = 1 + ((BIG[n] || 1) - 1) * e; p.o.scale.copy(p.hs).multiplyScalar(g); p.o.position.copy(p.home).sub(p.c).multiplyScalar(g).add(p.c).addScaledVector(p.sep, e); p.g = g;
+      const want = s.sel && s.sel !== n ? .13 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
+      for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
+      p.o.traverse((m) => { if (m.isMesh) m.castShadow = p.a > .5 && !s.cut && !m.userData.v; });
+    }
+    const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(F.w[0], F.w[1], e) * (1 + .75 * fl), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
+    if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), 0);
+    right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));
+    if (s.zoom > 1.05 && s.sel) v.lerp(parts[s.sel].c.clone().addScaledVector(parts[s.sel].sep, parts[s.sel].e), Math.min(1, (s.zoom - 1) * 1.2));
+    cam.position.set(v.x + d * Math.sin(s.yaw) * Math.cos(s.pitch), v.y + d * Math.sin(s.pitch), v.z + d * Math.cos(s.yaw) * Math.cos(s.pitch)); cam.lookAt(v); cam.updateProjectionMatrix();
+    r.render(scene, cam);
+    const show = !s.plain && s.t > .75;
+    for (let n = 1; n <= N; n++) {
+      const p = parts[n], on = s.sel ? s.sel === n : show, [side, up] = C.sep ? TAG[n] || [1, 0] : [0, 0]; p.tag.style.display = on ? "" : "none"; p.tag.className = s.sel === n ? "on" : "";
+      if (on) { p.tag.textContent = s.sel === n && !s.plain ? n + ". " + names[n - 1] : n; v.copy(p.c).addScaledVector(p.sep, p.e).addScaledVector(right, side * p.half * p.g * .92); v.y += C.sep ? up : -p.hy * p.g; v.project(cam); const half = p.tag.offsetWidth / 2 + 4; p.tag.style.transform = `translate(-50%,-50%) translate(${Math.max(half, Math.min(W - half, (v.x + 1) / 2 * W + side * (half - 2))).toFixed(1)}px,${Math.min(H - 16, (1 - v.y) / 2 * H + (C.sep ? 0 : 15)).toFixed(1)}px)`; }
+    }
+    dirty = false; if (more) ask();
+  }
+  // Girar con un dedo (el desplazamiento vertical sigue moviendo la página) y acercar con dos
+  const pts = new Map(), ray = new Raycaster(); let moved = 0, gap = 0;
+  canvas.addEventListener("pointerdown", (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); moved = 0; s.spin = false; api.onspin && api.onspin(false); });
+  canvas.addEventListener("pointermove", (e) => {
+    const q = pts.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) s.zoom = s.zt = Math.max(.8, Math.min(5, s.zoom * g / gap)); gap = g; }
+    else { s.yaw -= dx * .009; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + dy * .006)); }
+    ask();
+  });
+  const end = (e) => {
+    const was = pts.delete(e.pointerId); gap = 0; if (!was || moved > 8 || e.type !== "pointerup") return;
+    const b = canvas.getBoundingClientRect(); ray.setFromCamera(new Vector2((e.clientX - b.left) / W * 2 - 1, 1 - (e.clientY - b.top) / H * 2), cam);
+    const hit = ray.intersectObjects(meshes)[0]; onPick(hit ? hit.object.userData.n : 0);
+  };
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+  new ResizeObserver(size).observe(box); size();
+  const api = {
+    explode(x) { s.tt = x; ask(); }, select(n) { s.sel = n; s.zt = n ? Math.max(1.15, Math.min(3, (C.sep ? 5 : C.fit.w[1] * .42) / (parts[n].len * (s.tt > .5 ? BIG[n] || 1 : 1)))) : 1; ask(); }, spin(b) { s.spin = b; ask(); }, cut(b) { s.cut = b; cut.value = b ? 1 : 0; if (b) { s.yaw = .18; s.pitch = .12; } ask(); }, flow(b) { s.ft = b ? 1 : 0; ask(); }, fog(x) { s.fog = x; const p = parts[C.mov]; if (p) { p.home.x = p.hx - x * C.dx; } ask(); }, plain(b) { s.plain = b; ask(); },
+    zoom(f) { s.zt = Math.max(.8, Math.min(5, s.zt * f)); ask(); }, turn(a, b) { s.yaw += a; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + b)); ask(); }, get state() { return { ...s }; }
+  };
+  return api;
+}
+
+/* Agua (y aire o espuma) como partículas: cada una recorre el interior del pitón y sale con el ángulo del chorro */
+function agua(id) {
+  const foam = id === "espuma", n = foam ? 4200 : 5200, a = new Float32Array(n * 4), pos = new Float32Array(n * 3), g = new BufferGeometry();
+  for (let i = 0; i < n; i++) a.set([Math.random(), Math.random() * 6.2832, Math.sqrt(Math.random()), foam && i % 5 === 0 ? 1 : 0], i * 4);
+  g.setAttribute("position", new BufferAttribute(pos, 3)); g.setAttribute("q", new BufferAttribute(a, 4));
+  const m = new ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, fog: { value: 0 }, a: { value: 1 }, px: { value: 800 } },
+    vertexShader: `attribute vec4 q; uniform float t,fog,px; varying vec3 c; varying float o;
+      void main(){ float u=fract(q.x+t*${foam ? ".16" : ".34"}),x,r,an=q.y,s=.13; c=vec3(.2,.55,.82); o=.6; ${foam ? `
+        x=-1.5+u*48.; r=1.2*q.z;
+        if(q.w>.5){ float k=clamp(u/.18,0.,1.); an=floor(q.y/1.2566)*1.2566+1.5708+(q.z-.5)*.35; x=u<.18?4.15+(q.z-.5)*1.1+k*1.6:4.95+(u-.18)*52.; r=u<.18?mix(5.2,.9,k):1.05*q.z; c=vec3(.93,.45,.12); if(x>8.){c=vec3(1.);s=.34;} }
+        else { if(x>2.6&&x<5.2) r*=mix(1.,.5,(x-2.6)/2.6); if(x>=5.2&&x<8.) r*=mix(.5,1.05,(x-5.2)/2.8); if(x>7.){ c=mix(c,vec3(.98),smoothstep(7.,12.,x)); s=mix(.16,.36,smoothstep(7.,12.,x)); } }
+        if(x>30.6){ float d=x-30.6; r=mix(1.2*q.z,r,.2)+d*(.03+fog*.42)*(.35+.65*q.z); s=.4+d*.03; o=.85*(1.-smoothstep(9.,16.5,d)); }` : `
+        x=-1.5+u*28.; r=.62*q.z;
+        if(x>4.4) r=mix(.62*q.z,.46+.24*q.z,smoothstep(4.4,6.2,x));
+        if(x>10.1){ float d=x-10.1; float sp=mix(.012,1.15,fog); r=.74+.16*q.z+d*sp*(fog<.05?.5:.55+.45*q.z); s=.13+d*.012+fog*d*.02; c=mix(c,vec3(.62,.82,.95),smoothstep(0.,7.,d)*.7); o=.8*(1.-smoothstep(mix(12.,5.,fog),mix(16.,9.5,fog),d)); if(fog>.5) x=10.1+d*mix(1.,.72,fog); }`}
+        vec4 p=modelViewMatrix*vec4(x,r*cos(an)-max(0.,x-${foam ? "30.6" : "12."})*max(0.,x-${foam ? "30.6" : "12."})*.004,r*sin(an),1.); gl_Position=projectionMatrix*p; gl_PointSize=s*px*2.1/-p.z*${foam ? "1.15" : "1."}; }`,
+    fragmentShader: "uniform float a; varying vec3 c; varying float o; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(c,o*a*.8*smoothstep(.5,.05,d)); }"
+  });
+  const p = new Points(g, m); p.frustumCulled = false; return p;
+}
