@@ -67,7 +67,7 @@
     var d = data(w.getAttribute("data-ver")), btns = w.querySelectorAll("button[data-i]"), out = w.querySelector(".ver-i");
     function set(i) {
       each(btns, function(b) { b.setAttribute("aria-pressed", +b.getAttribute("data-i") === i ? "true" : "false"); });
-      out.textContent = ""; out.appendChild(el("b", d[i].t)); if (d[i].r) out.appendChild(el("span", d[i].r));
+      out.textContent = ""; if (d[i].im) { var g = el("img"); g.src = d[i].im; g.alt = d[i].al || ""; out.appendChild(g); } if (d[i].s) { var v = el("div", "", "esq"); v.innerHTML = d[i].s; out.appendChild(v); } out.appendChild(el("b", d[i].t)); if (d[i].r) out.appendChild(el("span", d[i].r));
       out.appendChild(el("p", d[i].d)); if (d[i].l) { var u = el("ul"); d[i].l.forEach(function(x) { u.appendChild(el("li", x)); }); out.appendChild(u); }
     }
     each(btns, function(b) { b.onclick = function() { set(+b.getAttribute("data-i")); }; }); set(0);
@@ -145,6 +145,18 @@
       }
     }
     r.oninput = draw; draw();
+  })();
+
+  /* Regla 30-30-30: cuántas de las tres condiciones se cumplen */
+  if ($("t30")) (function() {
+    var w = $("t30"), out = w.querySelector("output"), ids = ["t", "h", "v"], un = [" °C", " %", " km/h"];
+    function draw() {
+      var x = ids.map(function(k) { return +$("t-" + k).value; }), ok = [x[0] >= 30, x[1] < 30, x[2] > 30], n = ok.filter(Boolean).length;
+      ids.forEach(function(k, i) { var b = w.querySelector('label[for="t-' + k + '"] b'); b.textContent = x[i] + un[i]; b.className = ok[i] ? "si" : ""; });
+      out.querySelector("b").textContent = n + " de 3";
+      out.querySelector("span").textContent = ["Ninguna condición crítica. Igual puede haber un incendio.", "Una condición crítica. El fuego se propaga con más facilidad.", "Dos condiciones críticas. Atento a cambios de viento.", "Las tres condiciones. El fuego puede avanzar muy rápido y lanzar focos secundarios."][n];
+    }
+    ids.forEach(function(k) { $("t-" + k).oninput = draw; }); draw();
   })();
 
   /* Ordenar pasos */

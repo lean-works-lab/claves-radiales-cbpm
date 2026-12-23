@@ -45,6 +45,12 @@ const CFG = {
     flujo: [...[[1.75, 2.4], [1.75, -2.4], [-1.75, 2.4], [-1.75, -2.4]].map(([y, z]) => ({ n: 420, v: .24, p: [[3.75, -4.4, 9.5, .3, 0], [3.75, -4.4, 6, .3, 2], [3.75, -4.3, 1.4, .3, 2], [3.75, -1.6, 0, .3, 2], [3.4, 0, 0, .5, 2], [4.7, 0, 0, .3, 2], [4.9, y * .3, z * .9, .2, 2], [5, y, z, .15, 2], [8.1, y * 1.5, z * 1.3, 2.2, 2, 1.4], [8.8, y * 1.6, z * 1.4, 2.4, 4, 3], [15, y * 1.7, z * 1.5, 3, 4, 5], [23, y * 1.7 - 2.4, z * 1.6, 3.6, 4, 6]] })),
       { n: 260, v: .26, p: [[8.4, -11.2, 8.4, .3, 1], [6, -10, 7.5, .3, 1], [4.4, -7.4, 6.2, .3, 1], [3.75, -5.9, 5.7, .3, 1], [3.75, -4.6, 5.6, .25, 1]] },
       { n: 700, v: .3, p: [[-9, 0, 0, 7.6, 3, 1.4], [0, 0, 0, 6, 3, 1.4], [8, 0, 0, 6, 3, 1.4], [8.8, 0, 0, 6.2, 4, 3], [15, 0, 0, 6.6, 4, 5], [23, -2.4, 0, 7, 4, 6]] }] },
+  casco: { n: 10, tela: true, fit: { h: [17, 38], w: [20.5, 40], y: [.1, .8], x: [-1, 0] }, yaw: .7, pitch: .12, m: 1.2,
+    at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [6, 4.2], 10: [15.4, 3.6], 6: [-11.4, -5.4], 7: [1.4, -5.6], 9: [14, -6], 8: [-1, -14.4] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
+  bota: { n: 10, tela: true, fit: { h: [22, 40], w: [18.5, 37], y: [9.6, 0], x: [7.4, 0] }, yaw: .5, pitch: .22, m: 1.2,
+    at: { 1: [-9.6, 9.6], 6: [9.2, 9.8], 7: [-9.4, -9.4], 9: [3.6, -3], 10: [12, -3], 2: [4, -7.4], 4: [12.4, -7.4], 8: [8.6, -10.6], 3: [8.6, -13.4], 5: [8.6, -16.6] }, big: { 2: 1.25, 4: 1.25 }, tag: {} },
+  capas: { n: 5, tela: true, fit: { h: [17.4, 35], w: [18, 37], y: [7.2, .4], x: [0, 0] }, yaw: .4, pitch: .12, m: 1.2,
+    at: { 1: [-12.4, 9], 2: [-.8, 9], 3: [11, 9], 4: [-7.4, -8.4], 5: [8, -8.4] }, big: {}, tag: {} },
   dosificador: { n: 13, fit: { h: [24, 31], w: [13.5, 28], y: [5.2, 1.4], x: [-1, 0] }, ff: { w: 17, x: -.4 }, gira: { 2: ["y", 5] }, yaw: .3, pitch: .1,
     at: { 1: [-9.4, 10], 2: [-3.6, 9], 3: [1, 10], 4: [5, 10], 5: [10.6, 10], 9: [-11, .2], 11: [-7, .2], 10: [-2.6, .2], 8: [2, .2], 12: [7, .2], 7: [11.6, .2], 6: [-5, -8.6], 13: [3.4, -8.6] }, big: { 2: .74, 10: 1.8, 8: 1.4, 6: 1.9, 4: 1.2, 5: 1.4 }, tag: {},
     flujo: [{ n: 1500, v: .26, p: [[-9, 11.7, 0, .4, 0], [-2.6, 11.7, 0, .5, 0], [-1, 11.7, 0, 1.4, 0], [1, 11.7, 0, 1.4, 0], [2.6, 11.7, 0, .5, 0], [4, 11.7, 0, .42, 0], [4.4, 11.7, 0, .42, 2], [9, 11.7, 0, .5, 2]] },
@@ -59,7 +65,7 @@ const MAT = {
 };
 // Desgaste sutil: variación de brillo y suciedad calculada en el propio material
 const cut = { value: 0 };
-function wear(m, k, fibra) {
+function wear(m, k, fibra, tela) {
   m.onBeforeCompile = (s) => {
     s.uniforms.uCut = cut;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vOp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvOp=(modelMatrix*vec4(position,1.)).xyz*.0+position*" + k.toFixed(3) + ";");
@@ -68,7 +74,7 @@ function wear(m, k, fibra) {
       float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
       float fb(vec3 p){return n3(p)*.5+n3(p*2.1)*.27+n3(p*4.3)*.15+n3(p*9.)*.08;}`)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat wn=fb(vOp*1.6);roughnessFactor=clamp(roughnessFactor+(fb(vOp*6.)-.5)*.5,.08,1.);diffuseColor.rgb*=1.-.38*smoothstep(.52,.8,wn);" + (fibra ? "{float an=atan(vOp.z+1.96,vOp.x);float f1=n3(vec3(an*7.+vOp.y*2.6,vOp.y*.5-an,1.)*3.),f2=n3(vec3(an*7.-vOp.y*2.6,vOp.y*.5+an,7.)*3.);diffuseColor.rgb*=.55+.8*max(f1,f2);}" : ""))
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat wn=fb(vOp*1.6);roughnessFactor=clamp(roughnessFactor+(fb(vOp*6.)-.5)*.5,.08,1.);diffuseColor.rgb*=1.-" + (tela ? ".05" : ".38") + "*smoothstep(.52,.8,wn);" + (fibra ? "{float an=atan(vOp.z+1.96,vOp.x);float f1=n3(vec3(an*7.+vOp.y*2.6,vOp.y*.5-an,1.)*3.),f2=n3(vec3(an*7.-vOp.y*2.6,vOp.y*.5+an,7.)*3.);diffuseColor.rgb*=.55+.8*max(f1,f2);}" : ""))
       .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nif(uCut>.5&&!gl_FrontFacing){float ln=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.09));gl_FragColor=vec4(mix(vec3(.93,.36,.12),vec3(.99,.62,.42),ln),1.);}");
   };
 }
@@ -96,7 +102,7 @@ export async function start(box, names, onPick, id = "grifo") {
       if (!m.isMesh) return;
       const g = m.material, { fibra, vidrio, ...q } = MAT[g.name.split(".")[0]] || { color: g.color, roughness: g.roughness, metalness: g.metalness, emissive: g.emissive };
       const d = new MeshPhysicalMaterial({ side: DoubleSide, envMapIntensity: 1.15, ...q }); d.userData.o = vidrio || 1; if (g.emissiveIntensity && g.emissive && g.emissive.getHex()) d.userData.e = g.emissive.clone();
-      wear(d, k, fibra); if (fibra) d.customProgramCacheKey = () => "fibra"; m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
+      wear(d, k, fibra, C.tela); if (fibra || C.tela) d.customProgramCacheKey = () => (fibra ? "fibra" : "") + (C.tela ? "tela" : ""); m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
     });
     const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => onPick(n); tags.appendChild(b); p.tag = b;
   }
