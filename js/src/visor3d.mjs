@@ -30,13 +30,32 @@ const CFG = {
     big: { 22: 1.5, 16: 1.5, 17: 2.4, 18: 3.4, 19: 1.9, 4: 3.6, 3: 1.8, 2: 1.4, 11: 1.4, 12: 2, 15: 1.8, 8: 1.4, 10: 1.05 }, tag: { 7: [1, 3.4], 6: [1, 3], 9: [1, 0], 14: [1, 3], 13: [1, 3] } },
   puntal: { n: 12, fit: { h: [22.5, 26.5], w: [19.5, 25.5], y: [10.2, 9], x: [4, 0] }, yaw: .5, pitch: .14,
     at: { 2: [-10, 15], 3: [-7, 15], 4: [-3.6, 15], 5: [0, 15], 11: [3.4, 15], 1: [8, 18.4], 6: [8, 12], 7: [-8.6, 5.4], 8: [-1, 5.4], 10: [6, 5.4], 9: [-3.6, 0], 12: [7, 0] },
-    big: { 5: 1.2, 7: 1.5, 8: 1.35, 10: 1.8, 12: 1.6, 1: 1.3, 6: 1.2 }, tag: { 2: [1, 0], 3: [1, 0], 4: [1, 0], 11: [1, 0] } }
+    big: { 5: 1.2, 7: 1.5, 8: 1.35, 10: 1.8, 12: 1.6, 1: 1.3, 6: 1.2 }, tag: { 2: [1, 0], 3: [1, 0], 4: [1, 0], 11: [1, 0] } },
+  eductor: { n: 14, fit: { h: [24, 31], w: [25, 29], y: [-2.6, -1.4], x: [10.4, 0] }, ff: { w: 32, x: 8.4 }, yaw: .4, pitch: .16,
+    at: { 1: [-10.6, 9.6], 2: [-6, 9.6], 3: [-1.4, 9.6], 4: [4.2, 9.6], 5: [10, 9.6], 6: [-10.6, 2.2], 7: [-5.8, 2.2], 8: [-.4, 2.6], 9: [4.6, 2.2], 10: [9, 2.2], 11: [12.6, 2.2], 12: [-10.8, -4], 13: [-1.4, -6.4], 14: [9, -8] },
+    big: { 1: 1.15, 3: 1.2, 6: 2.6, 7: 1.15, 9: 1.3, 11: 2, 12: 4, 10: 1.1 }, tag: {},
+    flujo: [{ n: 1500, v: .3, p: [[-5, 0, 0, .8, 0], [1.6, 0, 0, .8, 0], [3.9, 0, 0, .28, 0], [5, 0, 0, .34, 2], [7.3, 0, 0, .4, 2], [10, 0, 0, .85, 2], [18, 0, 0, .95, 2]] },
+      { n: 900, v: .2, p: [[21.6, -13, 0, .4, 1], [18.4, -2.3, 0, .5, 1], [17.6, .7, 0, .55, 1], [15.9, 3.3, 0, .55, 1], [13, 4.8, 0, .55, 1], [10, 5.25, 0, .55, 1], [7.9, 5.2, 0, .5, 1], [4.9, 5.2, 0, .3, 1], [4.9, 2.4, 0, .28, 1], [4.9, .4, 0, .25, 1]] }] },
+  media: { n: 10, fit: { h: [15.5, 34], w: [37, 30], y: [.9, 1.2], x: [15.4, 0] }, ff: { w: 50, x: 22 }, yaw: .5, pitch: .18,
+    at: { 1: [-11, 12.4], 2: [-5.6, 12.4], 3: [.4, 12.4], 5: [6, 12.4], 6: [11, 12.4], 4: [-9.4, 3], 7: [.2, 3.4], 10: [9.4, 3], 8: [-4, -8.6], 9: [10, -8.6] }, big: { 5: 1.5, 6: 1.5, 3: 1.05 }, tag: {},
+    flujo: [{ n: 1700, v: .24, p: [[-6, 0, 0, .9, 2], [9, 0, 0, .8, 2], [11, 0, 0, .45, 2], [14, 0, 0, 2.4, 2], [18, 0, 0, 4.4, 4], [29, 0, 0, 4.7, 4, 2.6], [36, -.5, 0, 5, 4, 3.4], [44, -2.6, 0, 6, 4, 4.2]] },
+      { n: 700, v: .22, aro: 1, p: [[5, 0, 0, 7.5, 3], [10.8, 0, 0, 4.7, 3], [14, 0, 0, 4, 3], [18, 0, 0, 4, 4], [29, 0, 0, 4.6, 4, 2.6], [36, -.5, 0, 5, 4, 3.4], [44, -2.6, 0, 6, 4, 4.2]] }] },
+  alta: { n: 11, fit: { h: [23, 46], w: [21, 42], y: [-1.8, .2], x: [4, 0] }, ff: { w: 40, x: 10 }, gira: { 5: ["x", 9] }, yaw: .62, pitch: .14, m: 1.6,
+    at: { 8: [-14, 15.4], 5: [-3.4, 15.4], 4: [6.4, 15.4], 6: [15, 15.4], 9: [-11, .2], 7: [2.4, .2], 10: [13.6, 4.6], 2: [13.6, -3], 11: [-11, -14.6], 1: [3, -13.6], 3: [13, -13.6] }, big: { 10: 1.7, 2: 2.6, 6: 1.2, 1: 1.1 }, tag: {},
+    flujo: [...[[1.75, 2.4], [1.75, -2.4], [-1.75, 2.4], [-1.75, -2.4]].map(([y, z]) => ({ n: 420, v: .24, p: [[3.75, -4.4, 9.5, .3, 0], [3.75, -4.4, 6, .3, 2], [3.75, -4.3, 1.4, .3, 2], [3.75, -1.6, 0, .3, 2], [3.4, 0, 0, .5, 2], [4.7, 0, 0, .3, 2], [4.9, y * .3, z * .9, .2, 2], [5, y, z, .15, 2], [8.1, y * 1.5, z * 1.3, 2.2, 2, 1.4], [8.8, y * 1.6, z * 1.4, 2.4, 4, 3], [15, y * 1.7, z * 1.5, 3, 4, 5], [23, y * 1.7 - 2.4, z * 1.6, 3.6, 4, 6]] })),
+      { n: 260, v: .26, p: [[8.4, -11.2, 8.4, .3, 1], [6, -10, 7.5, .3, 1], [4.4, -7.4, 6.2, .3, 1], [3.75, -5.9, 5.7, .3, 1], [3.75, -4.6, 5.6, .25, 1]] },
+      { n: 700, v: .3, p: [[-9, 0, 0, 7.6, 3, 1.4], [0, 0, 0, 6, 3, 1.4], [8, 0, 0, 6, 3, 1.4], [8.8, 0, 0, 6.2, 4, 3], [15, 0, 0, 6.6, 4, 5], [23, -2.4, 0, 7, 4, 6]] }] },
+  dosificador: { n: 13, fit: { h: [24, 31], w: [13.5, 28], y: [5.2, 1.4], x: [-1, 0] }, ff: { w: 17, x: -.4 }, gira: { 2: ["y", 5] }, yaw: .3, pitch: .1,
+    at: { 1: [-9.4, 10], 2: [-3.6, 9], 3: [1, 10], 4: [5, 10], 5: [10.6, 10], 9: [-11, .2], 11: [-7, .2], 10: [-2.6, .2], 8: [2, .2], 12: [7, .2], 7: [11.6, .2], 6: [-5, -8.6], 13: [3.4, -8.6] }, big: { 2: .74, 10: 1.8, 8: 1.4, 6: 1.9, 4: 1.2, 5: 1.4 }, tag: {},
+    flujo: [{ n: 1500, v: .26, p: [[-9, 11.7, 0, .4, 0], [-2.6, 11.7, 0, .5, 0], [-1, 11.7, 0, 1.4, 0], [1, 11.7, 0, 1.4, 0], [2.6, 11.7, 0, .5, 0], [4, 11.7, 0, .42, 0], [4.4, 11.7, 0, .42, 2], [9, 11.7, 0, .5, 2]] },
+      { n: 1000, v: .13, p: [[-4.4, -5.4, 0, .3, 1], [-4.35, -2.6, 0, .24, 1], [-4.2, .6, 0, .24, 1], [-4.2, 1.56, 0, .2, 1], [-3.24, 1.56, 0, .2, 1], [-2.88, 1.2, 0, .2, 1], [-2.8, .4, 0, .2, 1], [-2.4, -.3, 0, .2, 1], [-1.6, -.44, 0, .2, 1], [-.28, -.28, 0, .2, 1], [0, .3, 0, .3, 1], [0, 3, 0, .8, 1], [0, 5, 0, .8, 1], [1.2, 5, -.8, .16, 1], [2.4, 5, -1.4, .16, 1], [3.9, 5.6, -1.2, .16, 1], [4.1, 7.2, -.6, .16, 1], [4.1, 9.4, 0, .16, 1], [4.1, 11.4, 0, .16, 1]] }] }
 };
+const TINTE = [[.16, .5, .82], [.95, .62, .1], [.12, .68, .62], [.93, .45, .12], [1, 1, 1]]; // agua, concentrado, premezcla, aire y espuma
 const MAT = {
   y: { color: "#F3AF00", roughness: .42, clearcoat: .45, clearcoatRoughness: .35 },
   br: { color: "#C08A3A", roughness: .3, metalness: 1 }, ss: { color: "#C3C7CA", roughness: .26, metalness: 1 },
   ru: { color: "#1E1E20", roughness: .75 }, kk: { color: "#101010", roughness: .6 }, pr: { color: "#C4120F", roughness: .3, clearcoat: .7, clearcoatRoughness: .2 }, po: { color: "#B5121B", roughness: .28, metalness: .8 },
-  cf: { color: "#5B6059", roughness: .32, clearcoat: 1, clearcoatRoughness: .12, fibra: 1 }, gl: { color: "#DDE8EA", roughness: .04, clearcoat: 1, clearcoatRoughness: .03, vidrio: .24 }, ga: { color: "#8F969B", roughness: .5, metalness: .85 }
+  cf: { color: "#5B6059", roughness: .32, clearcoat: 1, clearcoatRoughness: .12, fibra: 1 }, gl: { color: "#DDE8EA", roughness: .04, clearcoat: 1, clearcoatRoughness: .03, vidrio: .24 }, jg: { color: "#E4E9EB", roughness: .35, vidrio: .55 }, ga: { color: "#8F969B", roughness: .5, metalness: .85 }
 };
 // Desgaste sutil: variación de brillo y suciedad calculada en el propio material
 const cut = { value: 0 };
@@ -83,7 +102,7 @@ export async function start(box, names, onPick, id = "grifo") {
   }
   scene.add(gl.scene);
   if (C.mov) parts[C.mov].hx = parts[C.mov].home.x;
-  const water = C.axis ? agua(id) : null; if (water) { water.visible = false; scene.add(water); }
+  const water = C.flujo ? caudal(C.flujo, C.m || 1) : C.axis ? agua(id) : null; if (water) { water.visible = false; scene.add(water); }
 
   const s = { t: 0, tt: 0, yaw: C.yaw, pitch: C.pitch, zoom: 1, zt: 1, sel: 0, spin: false, plain: false, cut: false, flow: 0, ft: 0, fog: 0 };
   let W = 0, H = 0, dirty = true, raf = 0, last = 0; const v = new Vector3(), right = new Vector3(), hot = new Color("#FF4713");
@@ -96,16 +115,16 @@ export async function start(box, names, onPick, id = "grifo") {
     if (Math.abs(s.zt - s.zoom) > .004) { s.zoom = quiet ? s.zt : s.zoom + (s.zt - s.zoom) * Math.min(1, dt * 5); more = true; } else s.zoom = s.zt;
     if (s.spin) s.yaw += dt * .5;
     if (Math.abs(s.flow - s.ft) > .004) { s.flow = quiet ? s.flow = s.ft : s.flow + (s.ft - s.flow) * Math.min(1, dt * 4); more = true; } else s.flow = s.ft;
-    if (water) { water.visible = s.flow > .01; if (water.visible) { water.material.uniforms.t.value += quiet ? 0 : dt; water.material.uniforms.fog.value = s.fog; water.material.uniforms.a.value = s.flow; water.material.uniforms.px.value = H * r.getPixelRatio(); more = more || !quiet; } }
+    if (water) { water.visible = s.flow > .01; if (water.visible) { water.material.uniforms.t.value += quiet ? 0 : dt; water.material.uniforms.fog.value = s.fog; water.material.uniforms.a.value = s.flow; water.material.uniforms.px.value = H * r.getPixelRatio(); if (water.userData.paso) water.userData.paso(water.material.uniforms.t.value); for (const k in C.gira) parts[k].o.rotation[C.gira[k][0]] += quiet ? 0 : dt * C.gira[k][1] * s.flow; more = more || !quiet; } }
     const e = ease(s.t);
     for (let n = 1; n <= N; n++) {
       const p = parts[n], e = C.sep ? ease(s.t) : ease(Math.max(0, Math.min(1, s.t * 1.5 - .5 * p.w))); p.e = e; const g = 1 + ((BIG[n] || 1) - 1) * e; p.o.scale.copy(p.hs).multiplyScalar(g); p.o.position.copy(p.home).sub(p.c).multiplyScalar(g).add(p.c).addScaledVector(p.sep, e); p.g = g;
-      const want = s.sel && s.sel !== n ? .13 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
+      const want = s.sel && s.sel !== n ? .13 : C.flujo && s.ft && !s.cut ? .24 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
       for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
       p.o.traverse((m) => { if (m.isMesh) m.castShadow = p.a > .5 && !s.cut && !m.userData.v; });
     }
-    const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(F.w[0], F.w[1], e) * (1 + .75 * fl), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
-    if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), 0);
+    const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(C.ff ? mix(F.w[0], C.ff.w, fl) : F.w[0] * (1 + .75 * fl), F.w[1], e), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
+    if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(C.ff ? mix(mix(F.x[0], C.ff.x, fl), F.x[1], e) : mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), 0);
     right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));
     if (s.zoom > 1.05 && s.sel) v.lerp(parts[s.sel].c.clone().addScaledVector(parts[s.sel].sep, parts[s.sel].e), Math.min(1, (s.zoom - 1) * 1.2));
     cam.position.set(v.x + d * Math.sin(s.yaw) * Math.cos(s.pitch), v.y + d * Math.sin(s.pitch), v.z + d * Math.cos(s.yaw) * Math.cos(s.pitch)); cam.lookAt(v); cam.updateProjectionMatrix();
@@ -132,8 +151,9 @@ export async function start(box, names, onPick, id = "grifo") {
     const hit = ray.intersectObjects(meshes)[0]; onPick(hit ? hit.object.userData.n : 0);
   };
   canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
-  new ResizeObserver(size).observe(box); size();
+  const ro = new ResizeObserver(size); ro.observe(box); size();
   const api = {
+    destroy() { cancelAnimationFrame(raf); raf = -1; ro.disconnect(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.environment.dispose(); r.dispose(); r.forceContextLoss(); },
     explode(x) { s.tt = x; ask(); }, select(n) { s.sel = n; s.zt = n ? Math.max(1.15, Math.min(3, (C.sep ? 5 : C.fit.w[1] * .42) / (parts[n].len * (s.tt > .5 ? BIG[n] || 1 : 1)))) : 1; ask(); }, spin(b) { s.spin = b; ask(); }, cut(b) { s.cut = b; cut.value = b ? 1 : 0; if (b) { s.yaw = .18; s.pitch = .12; } ask(); }, flow(b) { s.ft = b ? 1 : 0; ask(); }, fog(x) { s.fog = x; const p = parts[C.mov]; if (p) { p.home.x = p.hx - x * C.dx; } ask(); }, plain(b) { s.plain = b; ask(); },
     zoom(f) { s.zt = Math.max(.8, Math.min(5, s.zt * f)); ask(); }, turn(a, b) { s.yaw += a; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + b)); ask(); }, get state() { return { ...s }; }
   };
@@ -148,7 +168,7 @@ function agua(id) {
   const m = new ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, fog: { value: 0 }, a: { value: 1 }, px: { value: 800 } },
     vertexShader: `attribute vec4 q; uniform float t,fog,px; varying vec3 c; varying float o;
-      void main(){ float u=fract(q.x+t*${foam ? ".16" : ".34"}),x,r,an=q.y,s=.13; c=vec3(.2,.55,.82); o=.6; ${foam ? `
+      void main(){ float u=fract(q.x+t*${foam ? ".16" : ".34"}),x,r,an=q.y,s=.13; c=${foam ? "vec3(.12,.68,.62)" : "vec3(.2,.55,.82)"}; o=.6; ${foam ? `
         x=-1.5+u*48.; r=1.2*q.z;
         if(q.w>.5){ float k=clamp(u/.18,0.,1.); an=floor(q.y/1.2566)*1.2566+1.5708+(q.z-.5)*.35; x=u<.18?4.15+(q.z-.5)*1.1+k*1.6:4.95+(u-.18)*52.; r=u<.18?mix(5.2,.9,k):1.05*q.z; c=vec3(.93,.45,.12); if(x>8.){c=vec3(1.);s=.34;} }
         else { if(x>2.6&&x<5.2) r*=mix(1.,.5,(x-2.6)/2.6); if(x>=5.2&&x<8.) r*=mix(.5,1.05,(x-5.2)/2.8); if(x>7.){ c=mix(c,vec3(.98),smoothstep(7.,12.,x)); s=mix(.16,.36,smoothstep(7.,12.,x)); } }
@@ -160,4 +180,29 @@ function agua(id) {
     fragmentShader: "uniform float a; varying vec3 c; varying float o; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(c,o*a*.8*smoothstep(.5,.05,d)); }"
   });
   const p = new Points(g, m); p.frustumCulled = false; return p;
+}
+
+/* Recorridos con varias corrientes (agua, concentrado, premezcla, aire y espuma). Cada punto es [x, y, z, radio, color, tamaño]. */
+function caudal(R, escala) {
+  const n = R.reduce((a, q) => a + q.n, 0), pos = new Float32Array(n * 3), col = new Float32Array(n * 4), sz = new Float32Array(n), Q = [], U = new Vector3(), V = new Vector3(), T = new Vector3();
+  R.forEach((q) => {
+    const P = q.p.map((a) => new Vector3(a[0], a[1], a[2])), L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1]));
+    const E = P.map((_, i) => { T.copy(P[Math.min(i + 1, P.length - 1)]).sub(P[Math.max(i - 1, 0)]).normalize(); U.set(0, 0, 1); if (Math.abs(T.z) > .8) U.set(0, 1, 0); V.crossVectors(T, U).normalize(); U.crossVectors(V, T).normalize(); return [U.clone(), V.clone()]; });
+    for (let i = 0; i < q.n; i++) Q.push({ q, P, L, E, u: Math.random(), a: Math.random() * 6.2832, r: q.aro ? .86 + Math.random() * .14 : Math.sqrt(Math.random()) });
+  });
+  const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(pos, 3)); g.setAttribute("col", new BufferAttribute(col, 4)); g.setAttribute("sz", new BufferAttribute(sz, 1));
+  const m = new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, fog: { value: 0 }, a: { value: 1 }, px: { value: 800 } },
+    vertexShader: "attribute vec4 col; attribute float sz; uniform float px; varying vec4 c; void main(){ c=col; vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=sz*px*2.1/-p.z; }",
+    fragmentShader: "uniform float a; varying vec4 c; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(c.rgb,c.a*a*smoothstep(.5,.05,d)); }" });
+  const w = new Points(g, m), k = (a, b, t) => a + (b - a) * t; w.frustumCulled = false;
+  w.userData.paso = (t) => {
+    for (let i = 0; i < n; i++) {
+      const o = Q[i], p = o.q.p, u = (o.u + t * o.q.v) % 1, d = u * o.L[o.L.length - 1]; let j = 1; while (j < o.L.length - 1 && o.L[j] < d) j++;
+      const f = (d - o.L[j - 1]) / (o.L[j] - o.L[j - 1]), A = p[j - 1], B = p[j], r = k(A[3], B[3], f) * o.r, c = Math.cos(o.a) * r, s = Math.sin(o.a) * r, e = o.E[f < .5 ? j - 1 : j], x = TINTE[A[4]], y = TINTE[B[4]];
+      pos[i * 3] = k(A[0], B[0], f) + e[0].x * c + e[1].x * s; pos[i * 3 + 1] = k(A[1], B[1], f) + e[0].y * c + e[1].y * s; pos[i * 3 + 2] = k(A[2], B[2], f) + e[0].z * c + e[1].z * s;
+      col[i * 4] = k(x[0], y[0], f); col[i * 4 + 1] = k(x[1], y[1], f); col[i * 4 + 2] = k(x[2], y[2], f); col[i * 4 + 3] = .75 * Math.min(1, u * 14, (1 - u) * 7); sz[i] = .16 * escala * k(A[5] || 1, B[5] || 1, f);
+    }
+    g.attributes.position.needsUpdate = g.attributes.col.needsUpdate = g.attributes.sz.needsUpdate = true;
+  };
+  return w;
 }

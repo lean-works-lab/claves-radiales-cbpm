@@ -1,12 +1,13 @@
 /* Interfaz del visor 3D en las páginas de temas: lista de piezas, desarmar, ver por dentro, ver el agua y practicar. */
-const $ = (i) => document.getElementById(i), box = $("g3"), info = $("g3i"), range = $("g3r"), D = JSON.parse($("d-g3").textContent), P = D.p;
-const list = [...$("g3l").querySelectorAll("button")], press = (b, on) => b && b.setAttribute("aria-pressed", on);
-let v = null, sel = 0, quiz = null;
+const $ = (i) => document.getElementById(i), box = $("g3"), info = $("g3i"), range = $("g3r"), M = JSON.parse($("d-g3").textContent), T = $("g3w") ? [...$("g3w").children] : [];
+let D = M.m ? M.m[0] : M, P = D.p, list = [...$("g3l").querySelectorAll("button")];
+const press = (b, on) => b && b.setAttribute("aria-pressed", on);
+let v = null, sel = 0, quiz = null, turno = 0;
 const say = (t, d) => { info.textContent = ""; const b = document.createElement("b"), p = document.createElement("p"); b.textContent = t; p.textContent = d; info.append(b, p); };
 const intro = () => say("Toca una pieza", D.intro);
 function mode(name) {
   const cut = name === "cut", flow = name === "flow";
-  press($("g3c"), cut); press($("g3f"), flow); if ($("g3j")) $("g3j").hidden = !flow;
+  press($("g3c"), cut); press($("g3f"), flow); if ($("g3j")) $("g3j").hidden = !flow || (M.m && D.id !== "espuma"); if ($("g3k")) $("g3k").hidden = !flow;
   if (v) { v.cut(cut); v.flow(flow); if (!flow && $("g3n")) { $("g3n").value = 0; v.fog(0); } }
 }
 function explode(x) { range.value = x; $("g3x").textContent = x > 50 ? "Armar" : "Desarmar"; if (v) v.explode(x / 100); }
@@ -24,6 +25,16 @@ function answer(n) {
   say(ok ? "Correcto" : "Era la " + c, ok ? P[c - 1][1] : "Tocaste: " + P[n - 1][0] + ". La pieza " + c + " es: " + P[c - 1][0] + "."); quiz.i++; quiz.tm = setTimeout(next, ok ? 1500 : 3000);
 }
 function stop(keep) { clearTimeout(quiz.tm); quiz = null; sel = 0; box.classList.remove("quiz3"); $("g3q").textContent = "Practicar"; press($("g3q"), false); if (v) v.select(0); if (!keep) intro(); }
+/* Páginas con varios equipos: cada botón cambia el modelo, la lista de piezas y los textos */
+function change(k) {
+  if (quiz) stop(); D = M.m[k]; P = D.p; sel = 0; turno++; if (v) { v.destroy(); v = null; window.visor3d = null; } box.dataset.id = D.id; box.classList.remove("on"); press($("g3s"), false); press($("g3c"), false); press($("g3f"), false); $("g3k").hidden = true;
+  T.forEach((b, i) => press(b, i === k)); const c = $("g3v").querySelector("canvas"), n = c.cloneNode(false), im = $("g3v").querySelector("img"); n.setAttribute("aria-label", "Modelo 3D de " + D.nom + ". Las piezas también se pueden elegir en la lista."); c.replaceWith(n); $("g3v").querySelector(".g3-tags").textContent = "";
+  im.src = D.im; im.alt = D.alt; $("g3m").textContent = "Cargando el modelo 3D…"; $("g3u").textContent = D.src; range.value = 0; $("g3x").textContent = "Desarmar"; range.setAttribute("aria-label", "Desarmar " + D.nom);
+  $("g3l").textContent = ""; list = P.map((p, i) => { const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("b"); b.type = "button"; press(b, false); t.textContent = i + 1; b.append(t, p[0]); b.onclick = () => select(i + 1); li.append(b); $("g3l").append(li); return b; });
+  chips(); intro(); load();
+}
+function chips() { if (!$("g3k")) return; $("g3k").textContent = ""; (D.ley || []).forEach((x) => { const s = document.createElement("span"); s.className = "c" + x; s.textContent = ["Agua", "Concentrado", "Premezcla", "Aire", "Espuma"][x]; $("g3k").append(s); }); }
+T.forEach((b, i) => b.onclick = () => { if (M.m[i] !== D) change(i); }); chips();
 range.oninput = () => { mode(""); explode(+range.value); };
 $("g3x").onclick = () => { mode(""); explode(range.value > 50 ? 0 : 100); };
 $("g3s").onclick = (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; press(e.currentTarget, on); if (v) v.spin(on); };
@@ -38,7 +49,8 @@ $("g3q").onclick = () => {
 };
 list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
 async function load() {
-  try { v = await (await import("./visor3d.js?v=20261223c")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
-  catch (e) { $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
+  const t = turno;
+  try { const n = await (await import("./visor3d.js?v=20261223e")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); if (t !== turno) return n.destroy(); v = n; v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
+  catch (e) { if (t === turno) $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
 }
 new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);
