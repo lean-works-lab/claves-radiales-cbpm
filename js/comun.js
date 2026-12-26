@@ -1,4 +1,4 @@
-/* Funciones compartidas: tema claro u oscuro, avisos breves y copia al portapapeles. */
+/* Funciones compartidas: tema claro u oscuro, crédito de imágenes, avisos breves y copia al portapapeles. */
 (function(){
   var root = document.documentElement;
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -32,6 +32,15 @@
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", syncThemeColor);
     else if (mq.addListener) mq.addListener(syncThemeColor);
+  }
+
+  // Las imágenes "n-" son propias y están mejoradas con IA: se avisa al pie de cada página que las usa
+  var footText = document.querySelector(".foot > div");
+  if (footText && !document.querySelector(".credits") && document.querySelector('img[src*="img/estudio/n-"]')) {
+    var aviso = document.createElement("p");
+    aviso.className = "foot-img";
+    aviso.textContent = "Parte de las imágenes de esta página viene de modelos 3D propios mejorados con inteligencia artificial (Gemini). Esas son referenciales, no fotografías.";
+    footText.appendChild(aviso);
   }
 
   var toast = document.getElementById("ts");

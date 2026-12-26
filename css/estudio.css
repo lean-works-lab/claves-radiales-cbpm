@@ -160,3 +160,4 @@ figure { margin-top: 22px; } figcaption { font-size: 14px; line-height: 1.45; co
 .fue span { display: block; padding: 11px 0; } .tod { margin-top: 26px !important; } .tod a { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 639px) { .gre button { font-size: 12px; letter-spacing: -.02em; } }
 @media (max-width: 420px) { .ops.op-t.c3 .btn { padding: 8px 4px; font-size: 14px; min-width: 0; } } @media (max-width: 360px) { .ops.op-t.c3 { grid-template-columns: 1fr; } }
+.foot-img { margin: 8px 0 0; }
