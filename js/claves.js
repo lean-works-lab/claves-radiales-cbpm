@@ -1,5 +1,4 @@
-/* Datos de la cartilla. Fuentes: POE-C01, Procedimiento de Comunicaciones del CBPM, versión 2.0 (05-09-2024),
-   y Órdenes del Día de la Comandancia N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). */
+/* Datos de la cartilla. Incluye los cambios de las Órdenes del Día de la Comandancia N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). */
 (function(){
   var cats = [
     {id:"general",lb:"General",ic:"📻",cl:"#E63946",ds:[
@@ -27,7 +26,7 @@
   ];
   var cuart = [["R-10","1ª Compañía"],["R-20","2ª Compañía"],["R-30","3ª Compañía"],["R-40","4ª Compañía"],["R-50","5ª Compañía"],["R-60","6ª Compañía"],["R-70","7ª Compañía"],["R-80","8ª Compañía"],["R-90","9ª Compañía"],["R-100","Brigada Las Quemas"],["R-110","Brigada Sur"]];
 
-  // Uso correcto de cada clave, resumido de las secciones 5.5 a 5.15 del POE-C01 versión 2.0.
+  // Uso correcto de cada clave, resumido.
   var usos = {
     "0-0": "Si la Central la menciona, se mantiene silencio radial hasta que ella lo termine con «Fin clave 0-0». También termina sola cuando el operador emite un comunicado.",
     "0-1": "La Central la consulta al OBAC cuando pasa un tiempo considerable sin que este haya dado el preinforme.",
@@ -36,9 +35,9 @@
     "0-8": "Unidad de material mayor que no está operativa. La Central lo informa por 5-1 y 5-4 una vez, así: «B-2, 0-8». No se radia para los vehículos K y J, ni en horario de silencio radial (22:00 a 07:45).",
     "0-9": "Material en condiciones de ser usado en el servicio. Igual que el 0-8, no se radia para los vehículos K y J ni en horario de silencio radial.",
     "0-11": "Se utiliza cuando el Comandante lo establece.",
-    "1-4": "Ejemplo del POE: «1-4 Suralis».",
+    "1-4": "Ejemplo: «1-4 Suralis».",
     "1-8": "Se utiliza para solicitar un investigador del Departamento de Investigación de Incendios (D.I.I.).",
-    "1-10": "Se indica el apoyo que se necesita. El POE da como ejemplo pedir la unidad con equipo cascada del Cuerpo de Bomberos de Puerto Varas.",
+    "1-10": "Se indica el apoyo que se necesita. Por ejemplo, pedir la unidad con equipo cascada del Cuerpo de Bomberos de Puerto Varas.",
     "1-12": "Ejemplos: Saesa, Metrogas, Samu.",
     "2-0": "No se indica la unidad: la Central despacha la siguiente según la pauta de despacho y los recursos disponibles. Basta con decir «2-0». Lo mismo vale para toda la serie 2, salvo 2-6.",
     "2-6": "Para pedir una unidad específica. Ejemplo: «2-6 B-6».",
@@ -50,7 +49,7 @@
     "5-3": "De uso exclusivo de oficiales generales y Capitán de Guardia para responder a la Central, o tráfico de la emergencia. Puede ser frecuencia de trabajo.",
     "5-4": "Tráfico radial de emergencias en los sectores Alerce, Senda Central, Senda Sur, La Vara y Carretera Austral. La Central informa además por 5-1 y 5-4 la salida del material mayor y su puesta fuera de servicio.",
     "5-5": "Frecuencia de tráfico radial según disponga la Central.",
-    "5-6": "El POE le asigna el tráfico radial de emergencias en los sectores Alerce, Senda Central, Senda Sur, La Vara y Carretera Austral, la misma descripción que la 5-4.",
+    "5-6": "Tiene asignado el tráfico radial de emergencias en los sectores Alerce, Senda Central, Senda Sur, La Vara y Carretera Austral, la misma descripción que la 5-4.",
     "5-7": "Frecuencia interna de cada compañía. Está prohibido pedir 5-7 a la Central para máquinas en tránsito a una emergencia; durante un acto de servicio solo puede pedirla el Comandante de Incidente (OBAC). Los bomberos no pueden pedir 3-2 ni 5-7, salvo evidente emergencia en clave 33.",
     "5-8": "Frecuencia directa que utiliza el Comandante de Incidente (OBAC) en el lugar de la emergencia. Por las frecuencias directas se comunican entre sí los comandantes y capitanes a cargo de sectores, y quien autorice el OBAC.",
     "5-9": "Segunda frecuencia directa que utiliza el Comandante de Incidente (OBAC) en el lugar de la emergencia.",
@@ -67,7 +66,7 @@
     "6-9": "La dice la máquina al retirarse, en lo posible con el estanque lleno. El OBAC no debe decir «6-9 para alguna máquina».",
     "6-10": "El conductor lo informa a la Central por teléfono o por radio (5-2), y la Central indica la hora de llegada. Luego la radio de la máquina queda en 5-1.",
     "6-13": "Por ejemplo: eléctrico, mecánico, trámite o ejercicio de compañía. Se informa si la unidad queda disponible o no.",
-    "6-14": "Según el POE 2.0, la máquina no queda disponible mientras carga combustible.",
+    "6-14": "La máquina no queda disponible mientras carga combustible.",
     "6-15": "Se indica el centro asistencial y si la máquina queda disponible o no.",
     "7-0": "Se indica el lugar del puesto de mando, la clave del OBAC y las frecuencias de trabajo. Ejemplo: «1 a Central» / «7-0, en Alfa, 1».",
     "7-1": "La Central indica la hora de la denuncia, la hora del despacho y el material concurrente.",
@@ -127,12 +126,12 @@
     "12-10": "Se dice «12-10 B-1», no «12-10 para B-1». Si una máquina no tiene conductor, el OBAC indica 12-10."
   };
 
-  // Detalle de los grados del 9-0 (POE 5.4 y 5.6)
+  // Detalle de los grados del 9-0
   usos["9-0 G1"] = "Grado 1: guardia preventiva de X bomberos por compañía.";
   usos["9-0 G2"] = "Grado 2: acuartelamiento de guardia nocturna desde las… hrs.";
   usos["9-0 G3"] = "Grado 3: acuartelamiento general inmediato.";
 
-  // Nomenclatura del material mayor (POE-C01 versión 2.0, sección 5.3)
+  // Nomenclatura del material mayor
   var material = [
     ["B", "Bomba de primera intervención: carro bomba principal de las compañías de agua."],
     ["BX", "Bomba de segunda intervención: carro bomba distinto de la máquina principal."],
@@ -156,7 +155,7 @@
     ["RU", "Rescate urbano: carro con material menor para labores de rescate urbano."]
   ];
 
-  // Claves del personal (POE-C01 versión 2.0, sección 5.3)
+  // Claves del personal
   var personal = [
     ["1", "Comandante"], ["2", "2do Comandante"], ["3", "3er Comandante"], ["4", "Capitán de Guardia"],
     ["6", "Superintendente"], ["7", "Vicesuperintendente"], ["8", "Secretario General"],
