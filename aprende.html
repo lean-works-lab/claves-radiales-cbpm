@@ -805,7 +805,7 @@
   $("g3q").onclick = () => { if (quiz) return stop(); if (!v) return; select(0); sel = 0; list.forEach((b) => b.setAttribute("aria-pressed", false)); quiz = { q: P.map((_, i) => i + 1).sort(() => Math.random() - .5).slice(0, 8), i: 0, ok: 0 }; box.classList.add("quiz3"); $("g3q").textContent = "Salir"; $("g3q").setAttribute("aria-pressed", "true"); explode(100); next(); };
   list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
   async function load() {
-    try { v = await (await import("./js/visor3d.js?v=20261226a")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
+    try { v = await (await import("./js/visor3d.js?v=20261226b")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
     catch (e) { $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
   }
   new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);
