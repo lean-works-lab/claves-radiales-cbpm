@@ -195,3 +195,4 @@ figure { margin-top: 22px; } figcaption { font-size: 14px; line-height: 1.45; co
 .main > .regla ol { padding-left: 22px; }
 .main > .regla li + li { margin-top: 6px; }
 .pasos > li:nth-child(n+10)::before { font-size: 27px; top: 13px; }
+.eqp-g p { font-size: 17px; line-height: 1.55; color: var(--ink-2); margin-bottom: 16px; }
