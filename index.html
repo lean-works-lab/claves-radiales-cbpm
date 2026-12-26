@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#15120F">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-title" content="Claves CBPM">
-<meta name="description" content="Cartilla de claves radiales del Cuerpo de Bomberos de Puerto Montt según el POE-C01.">
+<meta name="description" content="Cartilla de claves radiales del Cuerpo de Bomberos de Puerto Montt.">
 <title>Claves Radiales · CB Puerto Montt</title>
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icono-64.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function(){
@@ -21,7 +21,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261223">
+<link rel="stylesheet" href="css/base.css?v=20261226">
 <style>
   /* ===== Barra fija: buscar o marcar ===== */
   .bar { position: sticky; top: 0; z-index: 50; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule-2); }
@@ -162,7 +162,6 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" width="58" height="58" alt="Escudo del Cuerpo de Bomberos de Puerto Montt"></picture>
     <div class="org">Cuerpo de Bomberos de Puerto Montt</div>
     <nav class="pnav" aria-label="Secciones del sitio">
       <a href="./" aria-current="page">Cartilla</a>
@@ -177,7 +176,7 @@
     <picture class="hero-img"><source srcset="img/portada-bombero.webp" type="image/webp"><img src="img/portada-bombero.jpg" width="900" height="1130" fetchpriority="high" alt="Bombero con casco, máscara y equipo de respiración autónoma frente a una estructura en llamas"></picture>
     <div class="wrap hero-t">
       <h1><span>Claves</span> <span>radiales</span></h1>
-      <div class="ref" id="ref">Cartilla POE-C01</div>
+      <div class="ref" id="ref">Cartilla de claves</div>
     </div>
   </div>
 </header>
@@ -215,8 +214,7 @@
     <div class="count" id="cn" role="status" aria-live="polite" hidden></div>
     <div class="sheet" id="ct"></div>
     <footer class="foot">
-      <img src="img/logo.png" alt="" width="40" height="40">
-      <div><b>Cuerpo de Bomberos de Puerto Montt</b><br>Fuente oficial: POE-C01, Procedimiento de Comunicaciones del CBPM, versión 2.0 del 05-09-2024, y Órdenes del Día N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). Toca una clave con «+» para ver cómo se usa.</div>
+      <div><b>Cuerpo de Bomberos de Puerto Montt</b><br>Material de estudio y consulta. Incluye los cambios de las Órdenes del Día N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). En servicio mandan las normas vigentes del Cuerpo. Toca una clave con «+» para ver cómo se usa.</div>
     </footer>
   </main>
 </div>
@@ -228,7 +226,7 @@
 </section>
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
 
-<script src="js/claves.js?v=20261223"></script>
+<script src="js/claves.js?v=20261226"></script>
 <script src="js/comun.js?v=20261223"></script>
 <script>
 (function(){
@@ -288,7 +286,7 @@
     sections.push({ id: cats[i0].id, sn: seriesOf(cats[i0]), lb: cats[i0].lb, items: cats[i0].ds, kind: "claves" });
   }
   sections.push({ id: "material", sn: "MM", lb: "Material mayor", items: C.material, kind: "mat",
-    note: "Letra con que se identifica cada pieza de material mayor. En los ejemplos del POE el número acompaña a la letra: B-1, BX-1, R-4." });
+    note: "Letra con que se identifica cada pieza de material mayor. El número acompaña a la letra: B-1, BX-1, R-4." });
   sections.push({ id: "personal", sn: "#", lb: "Claves del personal", items: C.personal, kind: "wide",
     note: "Así se nombra por radio a oficiales, inspectores y conductores. Se dicen como número completo: 502 es «quinientos dos», nunca «cinco cero dos»." });
   var qItems = [];
@@ -308,7 +306,7 @@
 
   var totalCodes = 0;
   for (var tc = 0; tc < cats.length; tc++) totalCodes += cats[tc].ds.length;
-  document.getElementById("ref").textContent = "Cartilla POE-C01 · " + totalCodes + " claves · " + cuart.length + " cuarteles";
+  document.getElementById("ref").textContent = "Cartilla · " + totalCodes + " claves · " + cuart.length + " cuarteles";
 
   // ===== ÍNDICES =====
   (function buildNav() {

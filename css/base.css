@@ -68,7 +68,6 @@ img { max-width: 100%; }
   background: repeating-linear-gradient(-55deg, var(--flame) 0 20px, var(--gold) 20px 40px);
 }
 .top-row { display: flex; align-items: center; gap: 10px; min-height: 64px; position: relative; z-index: 2; }
-.logo { width: 46px; height: 46px; display: block; flex-shrink: 0; }
 .org { font-size: 13px; font-weight: 600; line-height: 1.2; flex: 1; min-width: 0; max-width: 170px; }
 .pnav { display: flex; margin-left: auto; }
 .pnav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; min-height: 44px; padding: 0 9px; display: flex; align-items: center; }
@@ -87,7 +86,6 @@ img { max-width: 100%; }
 }
 .top .ref { font-size: 14px; margin-top: 12px; color: #E9E3DB; font-variant-numeric: tabular-nums; }
 @media (min-width: 760px) {
-  .logo { width: 58px; height: 58px; }
   .org { font-size: 15px; max-width: 210px; }
   .top-row { min-height: 86px; max-width: 1280px; }
   .pnav { background: var(--head); } .pnav a { padding: 0 14px; font-size: 16px; }
@@ -108,6 +106,6 @@ img { max-width: 100%; }
 mark { background: var(--mark); color: inherit; }
 
 .foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 48px; padding-top: 18px; border-top: 4px solid var(--ink); color: var(--ink-3); font-size: 14px; line-height: 1.5; }
-.foot img { width: 52px; height: 52px; flex-shrink: 0; } .foot > div { max-width: 78ch; } .foot b { color: var(--ink); }
+.foot > div { max-width: 78ch; } .foot b { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .tbtn, .pnav, .toast, .hero-img { display: none !important; } }

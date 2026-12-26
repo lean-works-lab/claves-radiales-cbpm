@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Claves CBPM">
 <meta name="description" content="Guía de estudio para aprender a usar las claves radiales del Cuerpo de Bomberos de Puerto Montt en un despacho.">
 <title>Aprende las Claves · CB Puerto Montt</title>
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icono-64.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function(){
@@ -21,7 +21,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261223">
+<link rel="stylesheet" href="css/base.css?v=20261226">
 <style>
   .crumb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; } .crumb:hover { color: var(--gold); }
   .mas { margin-top: 44px; } .mas a { display: inline-flex; align-items: center; text-decoration: none; }
@@ -54,7 +54,7 @@
   .q { font-weight: 600; color: var(--ink); }
 
   .callout { margin-top: 24px; padding: 16px 18px; font-size: 16px; line-height: 1.5; max-width: 760px; }
-  .callout.poe { background: var(--hover); color: var(--ink-2); } .callout.warn { background: var(--flame); color: #15120F; } .callout.tip { background: var(--gold); color: #15120F; }
+  .callout.nota { background: var(--hover); color: var(--ink-2); } .callout.warn { background: var(--flame); color: #15120F; } .callout.tip { background: var(--gold); color: #15120F; }
   .callout b { font-weight: 800; color: var(--ink); } .callout.warn *, .callout.tip * { color: #15120F; } .callout.warn .k, .callout.tip .k { background: none; }
 
   figure { margin: 26px 0 10px; } figure svg { display: block; width: 100%; height: auto; }
@@ -181,7 +181,6 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" width="58" height="58" alt="Escudo del Cuerpo de Bomberos de Puerto Montt"></picture>
     <div class="org">Cuerpo de Bomberos de Puerto Montt</div>
     <nav class="pnav" aria-label="Secciones del sitio">
       <a href="./">Cartilla</a>
@@ -212,11 +211,11 @@
       <p>Esta guía explica, paso a paso, cómo se usan las claves radiales desde que la Central despacha una emergencia hasta que la máquina vuelve al cuartel. Está pensada para quien recién se integra a una compañía y para quien quiera repasar.</p>
       
       <div class="srcs">
-        <div class="src of"><i>Norma oficial</i><b>POE-C01</b><span>Procedimiento de Comunicaciones del Cuerpo de Bomberos de Puerto Montt, versión 2.0 (05-09-2024), y Órdenes del Día de la Comandancia. Las claves y procedimientos de esta guía salen de aquí.</span></div>
+        <div class="src of"><i>Claves radiales</i><b>Cuerpo de Bomberos de Puerto Montt</b><span>Las claves de esta guía y la forma de usarlas son las del Cuerpo, con los cambios de las Órdenes del Día de la Comandancia.</span></div>
         <div class="src st"><i>Material de estudio</i><b>Academia Nacional de Bomberos</b><span>Manual del participante «Comunicaciones para Bomberos» (2019). Aporta los conceptos generales: comunicación, equipos y MAYDAY.</span></div>
         <div class="src st"><i>Norma técnica</i><b>NCh1646</b><span>Grifos de incendio tipo columna de 100 mm, del Instituto Nacional de Normalización. De ella salen las piezas y la señalización del grifo.</span></div>
       </div>
-      <div class="callout warn"><b>Importante:</b> esta guía es para estudiar. En servicio mandan el POE vigente, las instrucciones de la Central y las órdenes del mando en el lugar.</div>
+      <div class="callout warn"><b>Importante:</b> esta guía es para estudiar. En servicio mandan las normas vigentes del Cuerpo, las instrucciones de la Central y las órdenes del mando en el lugar.</div>
     </section>
 
     <nav class="mtoc" id="mtoc" aria-label="Lecciones"></nav>
@@ -231,8 +230,8 @@
         <div class="pc-e"><div class="rd base"><img src="img/aprende/d-base.webp" width="1050" height="700" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Emisor</b><span>Central de Alarmas</span></div>
         <div class="pc-v"><p class="ida"><small>Mensaje</small>«6-0 R-4»</p><div class="pc-k"><b>Canal</b> frecuencia 5-1</div><p class="vta"><small>Retroalimentación</small>«R-4 conforme…»</p></div>
         <div class="pc-e"><div class="rd movil"><img src="img/aprende/d-movil.webp" width="1050" height="700" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Receptor</b><span>Máquina R-4</span></div>
-        <div class="pc-c">Código: las claves del POE-C01</div>
-        <figcaption>Elementos del proceso de comunicación aplicados a la radio. Ilustración basada en el modelo del manual de la ANB, con un ejemplo del POE-C01.</figcaption>
+        <div class="pc-c">Código: las claves radiales</div>
+        <figcaption>Elementos del proceso de comunicación aplicados a la radio. Ilustración basada en el modelo del manual de la ANB, con un ejemplo de despacho.</figcaption>
       </figure>
       <div class="callout tip"><b>Si olvidas una clave</b>, di lo que necesitas en forma simple. Es mejor un mensaje claro sin clave que una clave equivocada. (Recomendación del manual de la ANB.)</div>
     </section>
@@ -240,7 +239,7 @@
     <!-- 2 -->
     <section class="lesson" id="l-equipos" data-t="Los equipos de radio">
       <div class="lh"><span class="ln">2</span><h2>Los equipos de radio<small>Base, móvil y portátil</small></h2></div>
-      <p>El POE-C01 define tres tipos de equipo. Todos transmiten y reciben, pero cada uno tiene un lugar y un uso distinto.</p>
+      <p>En el Cuerpo se usan tres tipos de equipo. Todos transmiten y reciben, pero cada uno tiene un lugar y un uso distinto.</p>
       <div class="eq">
         <div><picture><source srcset="img/aprende/base.webp" type="image/webp"><img src="img/aprende/base.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio base de escritorio con su micrófono de mesa"></picture><b>Base</b><span>Equipo fijo de la Central de Alarmas y de cada cuartel. Tiene antena exterior, normalmente en una torre.</span></div>
         <div><picture><source srcset="img/aprende/movil.webp" type="image/webp"><img src="img/aprende/movil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio móvil de vehículo con su micrófono de mano y cable en espiral"></picture><b>Móvil</b><span>Equipo instalado en cada unidad de material mayor, conectado al vehículo y con antena en el techo.</span></div>
@@ -272,7 +271,7 @@
 
     <!-- 3 -->
     <section class="lesson" id="l-llamar" data-t="Cómo llamar">
-      <div class="lh"><span class="ln">3</span><h2>Cómo llamar por radio<small>POE-C01, sección 5.7</small></h2></div>
+      <div class="lh"><span class="ln">3</span><h2>Cómo llamar por radio<small>Quién llama, a quién y en qué orden</small></h2></div>
       <p>Primero se dice <strong>quién llama</strong> y luego <strong>a quién se llama</strong>. Después se espera que el otro conteste antes de entregar el mensaje: así se asegura que está escuchando.</p>
       <div class="talk">
         <p class="c"><span>Central</span><span>Central a BX-1</span></p>
@@ -301,19 +300,19 @@
         <li>A oficiales generales, inspectores, oficiales de comandancia, directores y capitanes la Central les habla por <span class="k">5-1</span> y <span class="k">5-4</span>, y ellos contestan por <span class="k">5-2</span>.</li>
         <li>Toda comunicación desde el material mayor se hace por las radios digitales.</li>
       </ul>
-      <div class="callout poe"><b>Silencio radial:</b> entre las 22:00 y las 07:45 no se transmite nada que no tenga relación con una emergencia, ni las puestas en servicio (<span class="k">0-9</span>) o fuera de servicio (<span class="k">0-8</span>). Una comunicación urgente en ese horario solo se pide en clave <span class="k">33</span>.</div>
+      <div class="callout nota"><b>Silencio radial:</b> entre las 22:00 y las 07:45 no se transmite nada que no tenga relación con una emergencia, ni las puestas en servicio (<span class="k">0-9</span>) o fuera de servicio (<span class="k">0-8</span>). Una comunicación urgente en ese horario solo se pide en clave <span class="k">33</span>.</div>
     </section>
 
     <!-- 4 -->
     <section class="lesson" id="l-frecuencias" data-t="Las frecuencias">
-      <div class="lh"><span class="ln">4</span><h2>Las frecuencias del Cuerpo<small>POE-C01 versión 2.0, serie 5</small></h2></div>
+      <div class="lh"><span class="ln">4</span><h2>Las frecuencias del Cuerpo<small>Claves de la serie 5</small></h2></div>
       <p>Cada frecuencia tiene un uso. Saber cuál corresponde evita saturar la frecuencia de despacho.</p>
       <div class="fx" id="fx">
         <div class="fx-k" role="group" aria-label="Elige una frecuencia"></div>
         <div class="fx-s" aria-hidden="true"></div>
         <div class="fx-t" aria-live="polite"></div>
       </div>
-      <p class="fx-n">Toca una frecuencia para ver quién habla con quién. Es una representación simplificada, hecha con el POE-C01 versión 2.0.</p>
+      <p class="fx-n">Toca una frecuencia para ver quién habla con quién. Es una representación simplificada.</p>
 
       <h3>Todas las frecuencias</h3>
       <div class="freq">
@@ -322,18 +321,18 @@
         <div><b>5-3</b><em>Oficiales generales</em><span>Oficiales generales y Capitán de Guardia. Puede ser frecuencia de trabajo.</span></div>
         <div><b>5-4</b><em>Sectores</em><span>Emergencias en Alerce, Senda Central, Senda Sur, La Vara y Carretera Austral.</span></div>
         <div><b>5-5</b><em>Según la Central</em><span>Tráfico radial según disponga la Central.</span></div>
-        <div><b>5-6</b><em>Sectores</em><span>El POE le asigna los mismos sectores que a la 5-4.</span></div>
+        <div><b>5-6</b><em>Sectores</em><span>Tiene asignados los mismos sectores que la 5-4.</span></div>
         <div><b>5-7</b><em>Interna</em><span>Comunicación interna de cada compañía.</span></div>
         <div><b>5-8 <small>y</small> 5-9</b><em>Directas</em><span>Frecuencias directas digitales que usa el OBAC en el lugar de la emergencia.</span></div>
         <div><b>5-10</b><em>Respaldo</em><span>Análoga con repetidor. Activa el alertamiento de los cuarteles (Quick Call II).</span></div>
         <div><b>5-0</b><em>Nacional</em><span>Solo en emergencias donde participa más de un Cuerpo de Bomberos.</span></div>
       </div>
-      <div class="callout poe"><b>En una emergencia</b> la comunicación con la Central va a través del CIC o del OBAC, y el trabajo en el lugar se hace por la frecuencia de trabajo que se establezca. Entre integrantes de una misma compañía se habla por la frecuencia interna, no por la de trabajo. Por las frecuencias directas se comunican los comandantes y capitanes a cargo de sectores, y quien autorice el OBAC.</div>
+      <div class="callout nota"><b>En una emergencia</b> la comunicación con la Central va a través del CIC o del OBAC, y el trabajo en el lugar se hace por la frecuencia de trabajo que se establezca. Entre integrantes de una misma compañía se habla por la frecuencia interna, no por la de trabajo. Por las frecuencias directas se comunican los comandantes y capitanes a cargo de sectores, y quien autorice el OBAC.</div>
     </section>
 
     <!-- 5 -->
     <section class="lesson" id="l-despacho" data-t="Un despacho paso a paso">
-      <div class="lh"><span class="ln">5</span><h2>Un despacho paso a paso<small>Ejemplo de estudio armado con los ejemplos del POE-C01</small></h2></div>
+      <div class="lh"><span class="ln">5</span><h2>Un despacho paso a paso<small>Ejemplo armado para estudiar</small></h2></div>
       <p>Según el manual de la ANB, toda llamada de emergencia sigue cuatro pasos: <strong>recepción, clasificación, despacho y retroalimentación</strong>. A continuación se ve cómo suenan esos pasos en la radio de Puerto Montt, en un llamado estructural en casa habitación (<span class="k">10-0-2</span>) atendido por la bomba <span class="k">B-2</span>.</p>
       
       <div class="disp" id="disp">
@@ -347,7 +346,7 @@
           <button class="btn ghost" id="dall" type="button">Ver todo</button>
         </div>
       </div>
-      <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">El preinforme sigue el ejemplo que da el POE-C01 para un 10-0-2, con la clave del OBAC de este caso. Las demás frases siguen los formatos y ejemplos del POE. La secuencia los ordena para estudiar; el despacho real depende de la pauta de despacho y de la Central.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">El preinforme corresponde a un 10-0-2, con la clave del OBAC de este caso. La secuencia ordena las frases para estudiar; el despacho real depende de la pauta de despacho y de la Central.</p>
       <h3>El grifo, pieza por pieza</h3>
       <p>Cuando la Central responde el <span class="k">6-5</span>, te está mandando a uno de estos. Gíralo, desármalo y toca cada pieza para saber cómo se llama y para qué sirve.</p>
       <div class="g3" id="g3">
@@ -383,7 +382,7 @@
     <!-- 6 -->
     <section class="lesson" id="l-conforme" data-t="El 6-0 y el preinforme">
       <div class="lh"><span class="ln">6</span><h2>El 6-0 y el preinforme<small>Las dos transmisiones más importantes del OBAC</small></h2></div>
-      <div class="callout poe" style="margin-top:0">La versión 2.0 del POE llama al OBAC <b>Comandante de Incidente (OBAC)</b>: es el oficial o bombero a cargo de la emergencia.</div>
+      <div class="callout nota" style="margin-top:0">El OBAC también se nombra como <b>Comandante de Incidente (OBAC)</b>: es el oficial o bombero a cargo de la emergencia.</div>
       <h3>El 6-0, pieza por pieza</h3>
       <p>Se da solo cuando la Central lo pide, por <span class="k">5-1</span>, y cuando el bombero a cargo ya sabe a qué va y dónde va.</p>
       <div class="anat">
@@ -401,7 +400,7 @@
         <li>El conductor no puede salir al mando de la unidad, porque debe cumplir la tarea de maquinista. Si falta conductor, el OBAC indica <span class="k">12-10</span>.</li>
       </ul>
       <div class="dd">
-        <div><span class="no">«B-2 a cargo del Teniente Segundo más 6 Bomberos»</span><span class="si">«B-2 conforme, 202, 6»</span><small>Sobran «a cargo», «más… bomberos» y el cargo dicho en palabras. La segunda frase sigue el formato del ejemplo del POE.</small></div>
+        <div><span class="no">«B-2 a cargo del Teniente Segundo más 6 Bomberos»</span><span class="si">«B-2 conforme, 202, 6»</span><small>Sobran «a cargo», «más… bomberos» y el cargo dicho en palabras. La segunda frase usa el formato correcto.</small></div>
       </div>
 
       <h3>El preinforme</h3>
@@ -412,7 +411,7 @@
         <span><b>Recursos</b><small>«…con peligro de propagación» y, si hace falta, el material adicional o 12-6</small></span>
       </div>
       <div class="dd" style="margin-top:16px">
-        <div><span class="no">«Central 0-1, se confirma clave 10-2, se trataría de pastizales de mediana extensión, personal de 2ª compañía trabaja en el lugar, con la unidad en el lugar sería suficiente»</span><span class="si">«Preinforme del 10-2, a cargo 202, se trata de pastizales de mediana extensión que arden, se trabaja, 12-6»</span><small>Basado en el ejemplo del POE-C01. No se dice «se confirma clave»: se dice lo que sucede. Si el OBAC lo da mal, la Central lo retransmite en la forma correcta.</small></div>
+        <div><span class="no">«Central 0-1, se confirma clave 10-2, se trataría de pastizales de mediana extensión, personal de 2ª compañía trabaja en el lugar, con la unidad en el lugar sería suficiente»</span><span class="si">«Preinforme del 10-2, a cargo 202, se trata de pastizales de mediana extensión que arden, se trabaja, 12-6»</span><small>No se dice «se confirma clave»: se dice lo que sucede. Si el OBAC lo da mal, la Central lo retransmite en la forma correcta.</small></div>
       </div>
     </section>
 
@@ -421,7 +420,7 @@
       <div class="lh"><span class="ln">7</span><h2>Cuando la emergencia crece<small>Cambio de clave, alarmas, CIC y mando</small></h2></div>
       <figure class="photo ">
         <picture><source srcset="img/aprende/incendio.webp" type="image/webp"><img src="img/aprende/incendio.jpg" width="1400" height="875" loading="lazy" decoding="async" alt="Casco de bombero rojo y radio portátil sobre el pavimento, con llamas desenfocadas al fondo"></picture>
-        <figcaption>En los incendios, el POE indica establecer el CIC a partir de la segunda alarma, porque el tráfico radial crece.</figcaption>
+        <figcaption>En los incendios, el CIC se establece a partir de la segunda alarma, porque el tráfico radial crece.</figcaption>
       </figure>
       <h3>Cambio de clave</h3>
       <p>Si al llegar la emergencia es distinta a la despachada, se informa a la Central: <span class="q">«Por orden de 202 cambie a clave 10-…»</span>. Si se despachó un <span class="k">10-8</span>, el OBAC debe reclasificarlo: <span class="q">«202 a Central, se trata de…»</span>. Si no necesita más material, indica <span class="k">12-6</span>; si no lo hace, la Central despacha la nueva clave en forma normal.</p>
@@ -441,7 +440,7 @@
           <div class="cic-l"><span>Frecuencia de trabajo</span></div>
           <div class="cic-g"><div class="cic-a o"><div class="rd portatil"><img src="img/aprende/d-portatil.webp" width="450" height="900" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-2</span></div><b>OBAC</b></div><ul><li>Compañía</li><li>Compañía</li><li>Compañía</li></ul></div>
         </div>
-        <figcaption>Solo el CIC habla con la Central. En el lugar, todos trabajan en la frecuencia que se establezca: aquí la radio muestra 5-2, como en el ejemplo que sigue. Diagrama propio según el POE-C01 versión 2.0.</figcaption>
+        <figcaption>Solo el CIC habla con la Central. En el lugar, todos trabajan en la frecuencia que se establezca: aquí la radio muestra 5-2, como en el ejemplo que sigue. Diagrama propio.</figcaption>
       </figure>
       <div class="talk">
         <p><span>OBAC</span><span>1 a Central, se establece CIC a cargo de 18, frecuencia de trabajo 5-2, comunicaciones con Central 5-1</span></p>
@@ -461,7 +460,7 @@
     <!-- 8 -->
     <section class="lesson" id="l-mayday" data-t="MAYDAY">
       <div class="lh"><span class="ln">8</span><h2>MAYDAY<small>Material de estudio de la ANB, lección 5</small></h2></div>
-      <div class="callout poe" style="margin-top:0"><b>Ojo:</b> el POE-C01 no incluye un procedimiento de MAYDAY. Esta lección resume el manual de la ANB como material de estudio. En servicio, sigue el procedimiento que establezca tu Cuerpo y las órdenes del mando.</div>
+      <div class="callout nota" style="margin-top:0"><b>Ojo:</b> esta guía no incluye un procedimiento de MAYDAY propio del Cuerpo. Esta lección resume el manual de la ANB como material de estudio. En servicio, sigue el procedimiento que establezca tu Cuerpo y las órdenes del mando.</div>
       <p style="margin-top:14px">MAYDAY viene del francés <em>m'aider</em>, «ayúdenme». Quien escuche <span class="q">«MAYDAY, MAYDAY, MAYDAY»</span> debe entender que hay una vida en peligro y se necesita ayuda inmediata.</p>
       <figure class="photo ">
         <picture><source srcset="img/aprende/mayday.webp" type="image/webp"><img src="img/aprende/mayday.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Radio portátil, linterna encendida y casco en el suelo de una habitación con humo y escombros"></picture>
@@ -506,7 +505,7 @@
 
     <!-- 9 -->
     <section class="lesson" id="l-errores" data-t="Errores frecuentes">
-      <div class="lh"><span class="ln">9</span><h2>Errores frecuentes<small>Lo que el POE-C01 pide evitar</small></h2></div>
+      <div class="lh"><span class="ln">9</span><h2>Errores frecuentes<small>Lo que conviene evitar</small></h2></div>
       <p>La clave ya dice lo que se necesita. Agregar palabras alarga la transmisión y ocupa la frecuencia.</p>
       <div class="dd">
         <div><span class="no">«¿Cuál es su 0-5?»</span><span class="si">«0-5»</span></div>
@@ -518,12 +517,12 @@
         <div><span class="no">«2-0, B-3»</span><span class="si">«2-0»</span><small>La Central elige la unidad según la pauta. Para pedir una específica se usa 2-6: «2-6 B-6».</small></div>
       </div>
       <h3>Frases que sobran</h3>
-      <p>El POE pide omitir de todo tráfico radial expresiones como: «buenas tardes», «buenos días», «mi comandante», «mi teniente», «agradecido», «se agradece», «si fuera tan amable», «QTH», «atento», «tomando nota», «se toman datos», «se recoge material».</p>
+      <p>Se omiten de todo tráfico radial expresiones como: «buenas tardes», «buenos días», «mi comandante», «mi teniente», «agradecido», «se agradece», «si fuera tan amable», «QTH», «atento», «tomando nota», «se toman datos», «se recoge material».</p>
     </section>
 
     <!-- 10 -->
     <section class="lesson" id="l-prueba" data-t="Ponte a prueba">
-      <div class="lh"><span class="ln">10</span><h2>Ponte a prueba<small>10 preguntas al azar con las claves del POE-C01</small></h2></div>
+      <div class="lh"><span class="ln">10</span><h2>Ponte a prueba<small>10 preguntas al azar con las claves de la cartilla</small></h2></div>
       <p>Elige un modo y responde. Al final verás tu nota en escala de 1,0 a 7,0, con 60 % de exigencia.</p>
       <div class="quiz" id="quiz">
         <div class="qmodes" role="group" aria-label="Modo de práctica">
@@ -535,12 +534,12 @@
     </section>
 
     <!-- 11 -->
-    <section class="lesson" id="l-anb" data-t="POE y tabla nacional">
-      <div class="lh"><span class="ln">11</span><h2>POE y tabla nacional<small>No las confundas</small></h2></div>
-      <p>El manual de la ANB incluye una tabla de claves que surgió del proceso de estandarización nacional impulsado por la Junta Nacional de Cuerpos de Bomberos entre 2009 y 2010. Varias claves de esa tabla <strong>no coinciden</strong> con las del POE-C01. En Puerto Montt se usan las del POE.</p>
+    <section class="lesson" id="l-anb" data-t="Puerto Montt y tabla nacional">
+      <div class="lh"><span class="ln">11</span><h2>Puerto Montt y tabla nacional<small>No las confundas</small></h2></div>
+      <p>El manual de la ANB incluye una tabla de claves que surgió del proceso de estandarización nacional impulsado por la Junta Nacional de Cuerpos de Bomberos entre 2009 y 2010. Varias claves de esa tabla <strong>no coinciden</strong> con las que usa el Cuerpo. En Puerto Montt se usan las de la cartilla.</p>
       <div class="tblw">
         <table class="cmp">
-          <thead><tr><th>Clave</th><th>POE-C01 (Puerto Montt)</th><th>Tabla de la ANB</th></tr></thead>
+          <thead><tr><th>Clave</th><th>Puerto Montt</th><th>Tabla de la ANB</th></tr></thead>
           <tbody>
             <tr><td>10-10</td><td>Incendio declarado (1ª alarma)</td><td>Llamado a escombros</td></tr>
             <tr><td>10-14</td><td>Simulacro</td><td>Llamado a accidente de aviación</td></tr>
@@ -548,13 +547,12 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:12px">Son solo algunos ejemplos. Ante cualquier duda, consulta la <a href="./" style="color:var(--code);font-weight:600">cartilla del POE-C01</a>.</p>
+      <p style="margin-top:12px">Son solo algunos ejemplos. Ante cualquier duda, consulta la <a href="./" style="color:var(--code);font-weight:600">cartilla de claves</a>.</p>
     </section>
 
     <p class="mas"><a class="btn pri" href="estudio.html">Ver todos los temas</a></p>
     <footer class="foot">
-      <img src="img/logo.png" alt="" width="40" height="40">
-      <div><b>Fuentes</b><br>Cuerpo de Bomberos de Puerto Montt (2024). <i>Procedimiento de Comunicaciones CBPM</i> (POE-C01, versión 2.0). Norma oficial. Órdenes del Día de la Comandancia N° 27 (2023) y N° 43/2026.<br>Academia Nacional de Bomberos de Chile (2019). <i>Comunicaciones para Bomberos: manual del participante</i> (1ª ed.). ISBN 978-956-9682-51-3. Material de estudio, citado y resumido; no se reproducen sus imágenes.</div>
+      <div><b>Fuentes</b><br>Cuerpo de Bomberos de Puerto Montt. Órdenes del Día de la Comandancia N° 27 (2023) y N° 43/2026.<br>Academia Nacional de Bomberos de Chile (2019). <i>Comunicaciones para Bomberos: manual del participante</i> (1ª ed.). ISBN 978-956-9682-51-3. Material de estudio, citado y resumido; no se reproducen sus imágenes.</div>
     </footer>
     <section class="credits" aria-labelledby="cred-t">
       <h3 id="cred-t">Sobre las imágenes</h3>
@@ -565,7 +563,7 @@
 
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
 
-<script src="js/claves.js?v=20261223"></script>
+<script src="js/claves.js?v=20261226"></script>
 <script src="js/comun.js?v=20261223"></script>
 <script>
 (function(){
@@ -599,7 +597,7 @@
   spy();
 
   // ===== FRECUENCIAS: QUIÉN HABLA CON QUIÉN =====
-  // Los textos salen de la lista de la lección 4 (POE-C01 versión 2.0). [frecuencia, radio, quién, radio, quién, sentido, sectores]
+  // Los textos salen de la lista de la lección 4. [frecuencia, radio, quién, radio, quién, sentido, sectores]
   (function() {
     var box = document.getElementById("fx"), keys = box.children[0], stage = box.children[1], info = box.children[2], sect = ["Alerce", "Senda Central", "Senda Sur", "La Vara", "Carretera Austral"], rows = document.querySelectorAll(".freq > div");
     var F = [
@@ -620,7 +618,7 @@
   })();
 
   // ===== DESPACHO PASO A PASO =====
-  // Cada paso usa frases de ejemplo del POE-C01 (secciones 5.6, 5.10 y 5.7).
+  // Pasos del despacho de ejemplo.
   var steps = [
     { t: "La Central recibe la llamada", f: "Teléfono",
       lines: [["act", "Un vecino llama: sale humo y fuego de una casa de un piso."]],
@@ -639,7 +637,7 @@
       why: "La primera máquina que llega informa su 6-3 y se asegura de que la Central lo escuchó. Si la ubicación real no coincide con la entregada, lo informa." },
     { t: "Preinforme", f: "Frecuencia de trabajo",
       lines: [["m", "Portátil B-2", "Preinforme del 10-0-2, a cargo 202, se trata de fuego compartimental en fase de libre combustión en casa habitación de 1 piso, con peligro de propagación"]],
-      why: "Sigue el ejemplo del POE para un 10-0-2, con la clave del OBAC de este caso: quién lo entrega, de qué se trata y el riesgo. Si hace falta más material, el OBAC lo pide en el preinforme, por ejemplo la 1ª alarma de incendio (10-10); si basta con lo despachado, indica 12-6. La Central luego retransmite el preinforme." },
+      why: "Es el preinforme de un 10-0-2, con la clave del OBAC de este caso: quién lo entrega, de qué se trata y el riesgo. Si hace falta más material, el OBAC lo pide en el preinforme, por ejemplo la 1ª alarma de incendio (10-10); si basta con lo despachado, indica 12-6. La Central luego retransmite el preinforme." },
     { t: "Situación controlada", f: "Frecuencia de trabajo",
       lines: [["m", "Portátil B-2", "6-7 del 10-0-2"]],
       why: "Basta con «6-7 del 10-0-2». Se evita «Situación 6-7» y se omiten frases como «se dejan recomendaciones», «se toman datos» o «se recoge material»." },
