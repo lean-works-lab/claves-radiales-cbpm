@@ -174,3 +174,24 @@ figure { margin-top: 22px; } figcaption { font-size: 14px; line-height: 1.45; co
 .g3-ft { position: absolute; left: 12px; bottom: 12px; z-index: 2; background: #15120F; color: #fff; border-color: #15120F; } .g3-ft:hover, .g3-ft:focus { background: #FF4713; color: #15120F; }
 .g3-poster img { object-fit: contain; background: #F6F5F3; } .g3-poster img[src*="-uso"] { object-fit: cover; }
 .g3.on.foto canvas { opacity: 0; } .g3.on.foto .g3-poster img { opacity: 1; } .g3.foto .g3-tags, .g3.foto .g3-zoom { visibility: hidden; }
+
+/* Equipos reales de la Compañía */
+.eqp-g { display: grid; gap: 22px; margin-top: 20px; }
+.eqp-g > div { min-width: 0; }
+.eqp-g .dat { margin-top: 0; }
+.eqp-f { display: grid; gap: 14px; align-content: start; }
+.eqp-f.n2 { grid-template-columns: 1fr 1fr; }
+.eqp-f figure { margin: 0; position: relative; }
+.eqp-f img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.eqp-f figcaption { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 8px; }
+.eqp h3, .eqp-g ~ h3 { margin-top: 30px; font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+.eqp > figure { margin-top: 24px; max-width: 720px; }
+.eqp > figure img { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .eqp-g { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; }
+  .eqp-g .dat > div { grid-template-columns: 170px 1fr; }
+}
+.alto strong { color: #fff; }
+.main > .regla ol { padding-left: 22px; }
+.main > .regla li + li { margin-top: 6px; }
+.pasos > li:nth-child(n+10)::before { font-size: 27px; top: 13px; }
