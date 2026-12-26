@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Claves CBPM">
 <meta name="description" content="Cartilla de claves radiales del Cuerpo de Bomberos de Puerto Montt según el POE-C01.">
 <title>Claves Radiales · CB Puerto Montt</title>
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function(){
@@ -75,10 +75,14 @@
   .qk-p .item.sub .row { padding-left: 0; }
 
   /* ===== Cartilla ===== */
-  .hero-img img { height: 300px; object-position: 50% 32%; }
-  .hero-img::after { top: 180px; height: 121px; }
-  .hero-t { margin-top: -60px; }
-  @media (min-width: 760px) { .hero-t { margin-top: 0; } .hero-img img { height: 100%; width: 46vw; object-position: 50% 34%; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); } }
+  .hero-img img { height: 370px; object-position: 14% 50%; }
+  .hero-img::after { top: 210px; height: 161px; }
+  .hero-t { margin-top: -64px; }
+  @media (min-width: 760px) {
+    .hero-t { margin-top: 0; padding-top: clamp(70px, 11vw, 170px); padding-bottom: clamp(60px, 8vw, 116px); }
+    .hero-img img { height: 100%; width: calc(50% + 50px); object-position: 0 38%; clip-path: none; }
+    .hero-img::after { top: 0; height: 100%; width: calc(50% + 51px); clip-path: none; background: linear-gradient(90deg, #15120F, rgba(21, 18, 15, .5) 8%, transparent 20%), linear-gradient(0deg, rgba(21, 18, 15, .5), transparent 30%); }
+  }
   .layout { padding-top: 26px; padding-bottom: 60px; }
   .side { display: none; } .main { min-width: 0; }
   .note { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 18px; background: var(--gold-soft); font-size: 15px; line-height: 1.45; }
@@ -162,7 +166,6 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" width="58" height="58" alt="Escudo del Cuerpo de Bomberos de Puerto Montt"></picture>
     <div class="org">Cuerpo de Bomberos de Puerto Montt</div>
     <nav class="pnav" aria-label="Secciones del sitio">
       <a href="./" aria-current="page">Cartilla</a>
@@ -174,7 +177,7 @@
       </button>
   </div>
   <div class="hero">
-    <picture class="hero-img"><source srcset="img/portada-bombero.webp" type="image/webp"><img src="img/portada-bombero.jpg" width="900" height="1130" fetchpriority="high" alt="Bombero con casco, máscara y equipo de respiración autónoma frente a una estructura en llamas"></picture>
+    <picture class="hero-img"><source srcset="img/portada-incendio.webp" type="image/webp"><img src="img/portada-incendio.jpg" width="1800" height="1435" fetchpriority="high" alt="Bombero de espaldas con casco blanco y equipo de respiración autónoma frente a un gran incendio de noche"></picture><span class="mm mm-h">Equipos Scott y MSA</span>
     <div class="wrap hero-t">
       <h1><span>Claves</span> <span>radiales</span></h1>
       <div class="ref" id="ref">Cartilla POE-C01</div>
@@ -215,8 +218,7 @@
     <div class="count" id="cn" role="status" aria-live="polite" hidden></div>
     <div class="sheet" id="ct"></div>
     <footer class="foot">
-      <img src="img/logo.png" alt="" width="40" height="40">
-      <div><b>Cuerpo de Bomberos de Puerto Montt</b><br>Fuente oficial: POE-C01, Procedimiento de Comunicaciones del CBPM, versión 2.0 del 05-09-2024, y Órdenes del Día N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). Toca una clave con «+» para ver cómo se usa.</div>
+      <div><b>Cuerpo de Bomberos de Puerto Montt</b><br>Fuente oficial: POE-C01, Procedimiento de Comunicaciones del CBPM, versión 2.0 del 05-09-2024, y Órdenes del Día N° 27 (03-07-2023) y N° 43/2026 (09-10-2026). Toca una clave con «+» para ver cómo se usa. Foto de portada: <a href="https://www.pexels.com/photo/firefighters-standing-in-front-of-flame-9376150/" rel="noopener">Pexels</a>.</div>
     </footer>
   </main>
 </div>
