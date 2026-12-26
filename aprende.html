@@ -21,7 +21,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261223">
+<link rel="stylesheet" href="css/base.css?v=20261226">
 <style>
   .crumb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; } .crumb:hover { color: var(--gold); }
   .mas { margin-top: 44px; } .mas a { display: inline-flex; align-items: center; text-decoration: none; }
@@ -117,7 +117,7 @@
 
   /* Radios recortadas con la frecuencia escrita en su pantalla */
   .rd { position: relative; container-type: inline-size; } .rd img { display: block; width: 100%; height: auto; } .rd span { position: absolute; transform: translate(-50%, -50%) rotate(2.4deg); left: 61%; top: 65.6%; font-weight: 800; color: #1B1814; font-size: 7.2cqw; letter-spacing: -.02em; white-space: nowrap; line-height: 1; }
-  .rd.movil span { left: 69.6%; top: 51.8%; transform: translate(-50%, -50%) rotate(-5.5deg) skewX(-6deg); } .rd.portatil span { left: 55.6%; top: 65%; transform: translate(-50%, -50%) rotate(-3.5deg); font-size: 11cqw; }
+  .rd.movil span { left: 69.6%; top: 51.8%; transform: translate(-50%, -50%) rotate(-5.5deg) skewX(-6deg); } .rd.portatil span { left: 51.3%; top: 67.5%; transform: translate(-50%, -50%); font-size: 13cqw; }
 
   /* Proceso de comunicación */
   .pc { background: #F0E9DD; color: #15120F; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; } .pc figcaption, .cic figcaption { grid-column: 1 / -1; background: var(--bg); margin: 0; padding-top: 10px; max-width: none; }
@@ -193,7 +193,7 @@
       </button>
   </div>
   <div class="hero">
-    <picture class="hero-img"><source srcset="img/aprende/casco.webp" type="image/webp"><img src="img/aprende/casco.jpg" width="1600" height="1000" fetchpriority="high" alt=""></picture>
+    <picture class="hero-img"><source srcset="img/aprende/casco.webp" type="image/webp"><img src="img/aprende/casco.jpg" width="1600" height="1000" fetchpriority="high" alt=""></picture><span class="mm mm-h">Schuberth F130</span>
     <div class="wrap hero-t">
       <a class="crumb" href="estudio.html"><span aria-hidden="true">←</span> Todos los temas</a>
       <h1><span>Aprende</span> <span>las claves</span></h1>
@@ -242,16 +242,16 @@
       <div class="lh"><span class="ln">2</span><h2>Los equipos de radio<small>Base, móvil y portátil</small></h2></div>
       <p>El POE-C01 define tres tipos de equipo. Todos transmiten y reciben, pero cada uno tiene un lugar y un uso distinto.</p>
       <div class="eq">
-        <div><picture><source srcset="img/aprende/base.webp" type="image/webp"><img src="img/aprende/base.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio base de escritorio con su micrófono de mesa"></picture><b>Base</b><span>Equipo fijo de la Central de Alarmas y de cada cuartel. Tiene antena exterior, normalmente en una torre.</span></div>
-        <div><picture><source srcset="img/aprende/movil.webp" type="image/webp"><img src="img/aprende/movil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio móvil de vehículo con su micrófono de mano y cable en espiral"></picture><b>Móvil</b><span>Equipo instalado en cada unidad de material mayor, conectado al vehículo y con antena en el techo.</span></div>
-        <div><picture><source srcset="img/aprende/portatil.webp" type="image/webp"><img src="img/aprende/portatil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio portátil negra con botón de transmisión naranja"></picture><b>Portátil</b><span>El equipo de mano (handy) de cada bombero u oficial. Funciona con batería y necesita cuidado especial.</span></div>
+        <div><picture><source srcset="img/aprende/base.webp" type="image/webp"><img src="img/aprende/base.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio base de escritorio con su micrófono de mesa"></picture><b>Base</b><span>Equipo fijo de la Central de Alarmas y de cada cuartel. Tiene antena exterior, normalmente en una torre. <em>Modelo de estudio, sin marca.</em></span></div>
+        <div><picture><source srcset="img/aprende/movil.webp" type="image/webp"><img src="img/aprende/movil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio móvil de vehículo con su micrófono de mano y cable en espiral"></picture><b>Móvil</b><span>Equipo instalado en cada unidad de material mayor, conectado al vehículo y con antena en el techo. <em>Modelo de estudio, sin marca.</em></span></div>
+        <div><picture><source srcset="img/aprende/portatil.webp" type="image/webp"><img src="img/aprende/portatil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio portátil Motorola DGP8550e negra, con pantalla y teclado"></picture><b>Portátil</b><span>El equipo de mano (handy) de cada bombero u oficial. Funciona con batería y necesita cuidado especial. <em>Motorola DGP8550e.</em></span></div>
       </div>
       <p style="margin-top:14px">Cada pieza de material mayor lleva además un <strong>portátil de compañía</strong>, de uso exclusivo del Comandante de Incidente (OBAC) a cargo de la emergencia. Al usarlo no hace falta avisar a la Central que se transmite por él.</p>
 
       <h3>Partes de una radio portátil</h3>
       <figure class="photo medium tagged">
-        <div class="tgbox"><picture><source srcset="img/aprende/partes.webp" type="image/webp"><img src="img/aprende/partes.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Radio portátil de frente. Se señalan la antena, el selector de canales, la perilla de encendido y volumen, el botón PTT, el parlante, el micrófono y la pantalla"></picture><span class="tg r" style="top:23.2%;left:42.2%"><b>Antena</b><i></i></span><span class="tg r" style="top:39.8%;left:53.6%"><b>Selector de canales</b><i></i></span><span class="tg r" style="top:45.4%;left:60.4%"><b>Encendido y volumen</b><i></i></span><span class="tg r" style="top:52.4%;left:58.3%"><b>Parlante</b><i></i></span><span class="tg r" style="top:59%;left:58.7%"><b>Micrófono</b><i></i></span><span class="tg r" style="top:65.7%;left:58.3%"><b>Pantalla</b><i></i></span><span class="tg l" style="top:58.8%;right:64.1%"><b>PTT: pulsar para hablar</b><i></i></span></div>
-        <figcaption>Radio referencial, sin marca: cada modelo es distinto. Lee el manual del fabricante del equipo de tu compañía.</figcaption>
+        <div class="tgbox"><picture><source srcset="img/aprende/partes.webp" type="image/webp"><img src="img/aprende/partes.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Radio Motorola DGP8550e de frente. Se señalan la antena, el selector de canales, la perilla de encendido y volumen, el botón PTT, el parlante, la pantalla y el teclado"></picture><span class="tg r" style="top:25%;left:61.4%"><b>Antena</b><i></i></span><span class="tg l" style="top:34.2%;right:51.5%"><b>Canales</b><i></i></span><span class="tg l" style="top:41%;right:60%"><b>Encendido y volumen</b><i></i></span><span class="tg r" style="top:53.7%;left:59%"><b>Parlante</b><i></i></span><span class="tg r" style="top:67.8%;left:58.8%"><b>Pantalla</b><i></i></span><span class="tg r" style="top:84.8%;left:58.8%"><b>Teclado</b><i></i></span><span class="tg l" style="top:56.5%;right:64.5%"><b>PTT: pulsar para hablar</b><i></i></span></div><span class="mm">Motorola DGP8550e</span>
+        <figcaption>El PTT va en el costado izquierdo. La ubicación del micrófono y la función de los demás botones están en el manual del equipo y dependen de cómo esté programado.</figcaption>
       </figure>
       
 
@@ -281,7 +281,7 @@
       </div>
       <p style="margin-top:14px">En sus primeros intentos de contacto, la Central repite dos veces el llamado: <span class="q">«Central a 2, Central a 2»</span>.</p>
       <figure class="photo ">
-        <picture><source srcset="img/aprende/ptt.webp" type="image/webp"><img src="img/aprende/ptt.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Radio portátil en primer plano, de noche, con el botón PTT naranja al costado"></picture>
+        <div class="tgbox"><picture><source srcset="img/aprende/ptt.webp" type="image/webp"><img src="img/aprende/ptt.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Costado izquierdo de la radio Motorola DGP8550e, donde está el botón PTT"></picture><span class="tg l" style="top:47%;right:80.5%"><b>PTT</b><i></i></span></div><span class="mm">Motorola DGP8550e</span>
         <figcaption>El botón PTT, al costado del equipo. Se presiona para hablar y se suelta al terminar para poder escuchar la respuesta.</figcaption>
       </figure>
 
@@ -338,7 +338,7 @@
       
       <div class="disp" id="disp">
         <div class="disp-top"><b>B-2 · Llamado estructural · <em>10-0-2</em></b><span id="dcount">1 / 10</span></div>
-<div class="scene"><picture><source srcset="img/aprende/pantalla.webp" type="image/webp"><img src="img/aprende/pantalla.jpg" width="1200" height="608" loading="lazy" decoding="async" alt=""></picture><div class="lcd" aria-hidden="true" style="left:23.95%;top:27.53%;right:23.95%;bottom:11.21%"><span id="lw"></span><b id="lf"></b><span id="lt"></span></div></div>
+<div class="scene"><picture><source srcset="img/aprende/pantalla.webp" type="image/webp"><img src="img/aprende/pantalla.jpg" width="1200" height="608" loading="lazy" decoding="async" alt=""></picture><div class="lcd" aria-hidden="true" style="left:28.4%;top:22.5%;right:28%;bottom:29.5%"><span id="lw"></span><b id="lf"></b><span id="lt"></span></div></div>
         <div class="prog" id="dprog"></div>
         <div class="disp-body" id="dbody" aria-live="polite"></div>
         <div class="disp-nav">
@@ -351,7 +351,7 @@
       <h3>El grifo, pieza por pieza</h3>
       <p>Cuando la Central responde el <span class="k">6-5</span>, te está mandando a uno de estos. Gíralo, desármalo y toca cada pieza para saber cómo se llama y para qué sirve.</p>
       <div class="g3" id="g3">
-        <div class="g3-view" id="g3v"><picture class="g3-poster"><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo de incendio amarillo en una vereda"></picture><canvas aria-label="Modelo 3D del grifo. Las piezas también se pueden elegir en la lista."></canvas><div class="g3-tags"></div><div class="g3-zoom"><button type="button" class="btn" id="g3a" aria-label="Acercar">+</button><button type="button" class="btn" id="g3b" aria-label="Alejar">&minus;</button></div><p class="g3-msg" id="g3m">Cargando el modelo 3D…</p></div>
+        <div class="g3-view" id="g3v"><picture class="g3-poster"><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo de incendio amarillo en una vereda"></picture><span class="mm">Modelo 3D según NCh1646, sin marca</span><canvas aria-label="Modelo 3D del grifo. Las piezas también se pueden elegir en la lista."></canvas><div class="g3-tags"></div><div class="g3-zoom"><button type="button" class="btn" id="g3a" aria-label="Acercar">+</button><button type="button" class="btn" id="g3b" aria-label="Alejar">&minus;</button></div><p class="g3-msg" id="g3m">Cargando el modelo 3D…</p></div>
         <div class="g3-side">
           <div class="g3-info" id="g3i" aria-live="polite"></div>
           <label class="g3-range">Armado<input type="range" id="g3r" min="0" max="100" value="0" aria-label="Desarmar el grifo">Desarmado</label>
@@ -364,7 +364,7 @@
       <h3>Cómo leer un grifo en la calle</h3>
       <div class="read">
         <figure class="photo tagged">
-          <div class="tgbox"><picture><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo amarillo armado en una vereda, con sus partes visibles señaladas"></picture><span class="tg r" style="top:6.1%;left:50.0%"><b>Vástago</b><i></i></span><span class="tg r" style="top:16.1%;left:57.1%"><b>Corona</b><i></i></span><span class="tg r" style="top:23.3%;left:58.1%"><b>Cabeza</b><i></i></span><span class="tg l" style="top:30.7%;right:62.5%"><b>Tapa boquilla</b><i></i></span><span class="tg l" style="top:48.5%;right:55.9%"><b>Cadena</b><i></i></span><span class="tg r" style="top:54.8%;left:58.1%"><b>Cuerpo</b><i></i></span><span class="tg r" style="top:80.4%;left:64.0%"><b>Base</b><i></i></span><span class="tg l" style="top:86.5%;right:46.2%"><b>Línea y número</b><i></i></span></div>
+          <div class="tgbox"><picture><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo amarillo armado en una vereda, con sus partes visibles señaladas"></picture><span class="tg r" style="top:6.1%;left:50.0%"><b>Vástago</b><i></i></span><span class="tg r" style="top:16.1%;left:57.1%"><b>Corona</b><i></i></span><span class="tg r" style="top:23.3%;left:58.1%"><b>Cabeza</b><i></i></span><span class="tg l" style="top:30.7%;right:62.5%"><b>Tapa boquilla</b><i></i></span><span class="tg l" style="top:48.5%;right:55.9%"><b>Cadena</b><i></i></span><span class="tg r" style="top:54.8%;left:58.1%"><b>Cuerpo</b><i></i></span><span class="tg r" style="top:80.4%;left:64.0%"><b>Base</b><i></i></span><span class="tg l" style="top:86.5%;right:46.2%"><b>Línea y número</b><i></i></span></div><span class="mm">Modelo 3D de estudio, sin marca</span>
           <figcaption>En este ejemplo, el «3» indica que la cámara está a unos 3 metros.</figcaption>
         </figure>
         <div>
@@ -420,7 +420,7 @@
     <section class="lesson" id="l-escala" data-t="Cuando la emergencia crece">
       <div class="lh"><span class="ln">7</span><h2>Cuando la emergencia crece<small>Cambio de clave, alarmas, CIC y mando</small></h2></div>
       <figure class="photo ">
-        <picture><source srcset="img/aprende/incendio.webp" type="image/webp"><img src="img/aprende/incendio.jpg" width="1400" height="875" loading="lazy" decoding="async" alt="Casco de bombero rojo y radio portátil sobre el pavimento, con llamas desenfocadas al fondo"></picture>
+        <picture><source srcset="img/aprende/incendio.webp" type="image/webp"><img src="img/aprende/incendio.jpg" width="1400" height="875" loading="lazy" decoding="async" alt="Bomberos con cilindros Scott en la espalda frente a un incendio"></picture><span class="mm">Cilindros Scott de 5.500 PSI</span>
         <figcaption>En los incendios, el POE indica establecer el CIC a partir de la segunda alarma, porque el tráfico radial crece.</figcaption>
       </figure>
       <h3>Cambio de clave</h3>
@@ -464,7 +464,7 @@
       <div class="callout poe" style="margin-top:0"><b>Ojo:</b> el POE-C01 no incluye un procedimiento de MAYDAY. Esta lección resume el manual de la ANB como material de estudio. En servicio, sigue el procedimiento que establezca tu Cuerpo y las órdenes del mando.</div>
       <p style="margin-top:14px">MAYDAY viene del francés <em>m'aider</em>, «ayúdenme». Quien escuche <span class="q">«MAYDAY, MAYDAY, MAYDAY»</span> debe entender que hay una vida en peligro y se necesita ayuda inmediata.</p>
       <figure class="photo ">
-        <picture><source srcset="img/aprende/mayday.webp" type="image/webp"><img src="img/aprende/mayday.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Radio portátil, linterna encendida y casco en el suelo de una habitación con humo y escombros"></picture>
+        <picture><source srcset="img/aprende/mayday.webp" type="image/webp"><img src="img/aprende/mayday.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Linterna encendida en el suelo de una habitación con humo y escombros"></picture><span class="mm">Recreación con IA, sin marca</span>
         <figcaption>Según la ANB, estar perdido o desorientado, o que suene la alarma de término del cilindro sin encontrar la salida, son motivos para activar el MAYDAY.</figcaption>
       </figure>
       <h3>Cuándo activarlo</h3>
@@ -558,7 +558,7 @@
     </footer>
     <section class="credits" aria-labelledby="cred-t">
       <h3 id="cred-t">Sobre las imágenes</h3>
-      <p>Las imágenes de esta guía son propias: están modeladas y generadas en 3D, no son fotografías. Los equipos son referenciales y no corresponden a una marca. Para las texturas y los entornos se usó material de <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> con licencia CC0. El visor del grifo usa <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licencia MIT), alojado en este mismo sitio.</p>
+      <p>La foto de portada es del catálogo de Schuberth (casco F130) y la de los cilindros, del catálogo de Scott. Pertenecen a cada fabricante y se usan con fines de estudio, con la nitidez mejorada. La escena de MAYDAY es una recreación con inteligencia artificial. Las radios y el grifo son modelos 3D propios: enseñan las partes y no corresponden a una marca. Para las texturas y los entornos se usó material de <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> con licencia CC0. El visor del grifo usa <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licencia MIT), alojado en este mismo sitio.</p>
     </section>
   </main>
 </div>
@@ -805,7 +805,7 @@
   $("g3q").onclick = () => { if (quiz) return stop(); if (!v) return; select(0); sel = 0; list.forEach((b) => b.setAttribute("aria-pressed", false)); quiz = { q: P.map((_, i) => i + 1).sort(() => Math.random() - .5).slice(0, 8), i: 0, ok: 0 }; box.classList.add("quiz3"); $("g3q").textContent = "Salir"; $("g3q").setAttribute("aria-pressed", "true"); explode(100); next(); };
   list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
   async function load() {
-    try { v = await (await import("./js/visor3d.js?v=20261223c")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
+    try { v = await (await import("./js/visor3d.js?v=20261226b")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
     catch (e) { $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
   }
   new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);

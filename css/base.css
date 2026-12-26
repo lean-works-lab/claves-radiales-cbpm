@@ -111,3 +111,14 @@ mark { background: var(--mark); color: inherit; }
 .foot img { width: 52px; height: 52px; flex-shrink: 0; } .foot > div { max-width: 78ch; } .foot b { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .tbtn, .pnav, .toast, .hero-img { display: none !important; } }
+
+/* Marca y modelo de lo que muestra cada imagen */
+.mm { display: block; width: fit-content; max-width: 100%; padding: 8px 12px; background: #15120F; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.hero-img + .mm-h { position: absolute; right: 0; top: 0; z-index: 3; font-size: 13px; padding: 6px 12px; }
+@media (min-width: 760px) { .hero-img + .mm-h { top: auto; bottom: 0; }
+  .hero-img::after { display: block; left: auto; right: 0; top: 0; width: 60vw; height: 100%; background: linear-gradient(90deg, #15120F 20%, rgba(21, 18, 15, .72) 40%, transparent 66%); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); } }
+.g3-view .mm { position: absolute; left: 0; top: 0; z-index: 2; max-width: 80%; }
+.ver-i > .mm { display: table; margin: 0 0 12px; color: #fff; font-size: 14px; font-weight: 700; }
+@media print { .hero-img + .mm-h { display: none; } }
+.fotos .mm, .photo .mm { width: auto; }
+@media (max-width: 759px) { .g3-view .mm { max-width: 100%; padding: 5px 10px; font-size: 12px; } }

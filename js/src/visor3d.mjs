@@ -1,7 +1,7 @@
 /* Visor 3D de los equipos (grifo, pitones, equipo de respiración y puntal). Se compila a js/visor3d.js con:
    npx esbuild js/src/visor3d.mjs --bundle --minify --format=esm --outfile=js/visor3d.js   (requiere three@0.170.0) */
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, EquirectangularReflectionMapping, ACESFilmicToneMapping,
+  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, EquirectangularReflectionMapping, NeutralToneMapping, Mesh, PlaneGeometry, ShadowMaterial,
   MeshPhysicalMaterial, DirectionalLight, PCFSoftShadowMap, Raycaster, Vector2, Vector3, Color, DoubleSide, Box3, Plane, Points, BufferGeometry, BufferAttribute, ShaderMaterial
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -46,7 +46,7 @@ const CFG = {
       { n: 260, v: .26, p: [[8.4, -11.2, 8.4, .3, 1], [6, -10, 7.5, .3, 1], [4.4, -7.4, 6.2, .3, 1], [3.75, -5.9, 5.7, .3, 1], [3.75, -4.6, 5.6, .25, 1]] },
       { n: 700, v: .3, p: [[-9, 0, 0, 7.6, 3, 1.4], [0, 0, 0, 6, 3, 1.4], [8, 0, 0, 6, 3, 1.4], [8.8, 0, 0, 6.2, 4, 3], [15, 0, 0, 6.6, 4, 5], [23, -2.4, 0, 7, 4, 6]] }] },
   casco: { n: 10, tela: true, fit: { h: [17, 38], w: [20.5, 40], y: [.1, .8], x: [-1, 0] }, yaw: .7, pitch: .12, m: 1.2,
-    at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [6, 4.2], 10: [15.4, 3.6], 6: [-11.4, -5.4], 7: [1.4, -5.6], 9: [14, -6], 8: [-1, -14.4] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
+    at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [10.5, 8], 10: [9.6, 2], 6: [-11.4, -5.4], 7: [1.4, -5.6], 9: [14, -6], 8: [-1, -14.4] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
   bota: { n: 10, tela: true, fit: { h: [22, 40], w: [18.5, 37], y: [9.6, 0], x: [7.4, 0] }, yaw: .5, pitch: .22, m: 1.2,
     at: { 1: [-9.6, 9.6], 6: [9.2, 9.8], 7: [-9.4, -9.4], 9: [3.6, -3], 10: [12, -3], 2: [4, -7.4], 4: [12.4, -7.4], 8: [8.6, -10.6], 3: [8.6, -13.4], 5: [8.6, -16.6] }, big: { 2: 1.25, 4: 1.25 }, tag: {} },
   capas: { n: 5, tela: true, fit: { h: [17.4, 35], w: [18, 37], y: [7.2, .4], x: [0, 0] }, yaw: .4, pitch: .12, m: 1.2,
@@ -74,7 +74,7 @@ function wear(m, k, fibra, tela) {
       float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
       float fb(vec3 p){return n3(p)*.5+n3(p*2.1)*.27+n3(p*4.3)*.15+n3(p*9.)*.08;}`)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat wn=fb(vOp*1.6);roughnessFactor=clamp(roughnessFactor+(fb(vOp*6.)-.5)*.5,.08,1.);diffuseColor.rgb*=1.-" + (tela ? ".05" : ".38") + "*smoothstep(.52,.8,wn);" + (fibra ? "{float an=atan(vOp.z+1.96,vOp.x);float f1=n3(vec3(an*7.+vOp.y*2.6,vOp.y*.5-an,1.)*3.),f2=n3(vec3(an*7.-vOp.y*2.6,vOp.y*.5+an,7.)*3.);diffuseColor.rgb*=.55+.8*max(f1,f2);}" : ""))
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat wn=fb(vOp*1.6);roughnessFactor=clamp(roughnessFactor+(fb(vOp*6.)-.5)*.1,.08,1.);diffuseColor.rgb*=1.-" + ".05" + "*smoothstep(.52,.8,wn);" + (fibra ? "{float an=atan(vOp.z+1.96,vOp.x);float f1=n3(vec3(an*7.+vOp.y*2.6,vOp.y*.5-an,1.)*3.),f2=n3(vec3(an*7.-vOp.y*2.6,vOp.y*.5+an,7.)*3.);diffuseColor.rgb*=.55+.8*max(f1,f2);}" : ""))
       .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nif(uCut>.5&&!gl_FrontFacing){float ln=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)*.09));gl_FragColor=vec4(mix(vec3(.93,.36,.12),vec3(.99,.62,.42),ln),1.);}");
   };
 }
@@ -83,14 +83,15 @@ export async function start(box, names, onPick, id = "grifo") {
   const C = CFG[id], N = C.n, BIG = C.big, TAG = C.tag;
   const canvas = box.querySelector("canvas"), tags = box.querySelector(".g3-tags"), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const r = new WebGLRenderer({ canvas, antialias: true, alpha: true }); r.localClippingEnabled = true;
-  r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+  r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .5, 200);
   const base = new URL("../modelos/", import.meta.url).href;
-  const [env, gl] = await Promise.all([new RGBELoader().loadAsync(base + "entorno.hdr"), new GLTFLoader().loadAsync(base + id + ".glb")]);
+  const [env, gl] = await Promise.all([new RGBELoader().loadAsync(base + "entorno.hdr?v=2"), new GLTFLoader().loadAsync(base + id + ".glb")]);
   env.mapping = EquirectangularReflectionMapping;
   const pm = new PMREMGenerator(r); scene.environment = pm.fromEquirectangular(env).texture; env.dispose(); pm.dispose();
-  const sun = new DirectionalLight("#FFF1DC", 2.6); sun.position.set(-9, 16, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  const sun = new DirectionalLight("#FFF1DC", 2.6); sun.position.set(-7, 22, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 6;
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 12, bottom: -10, near: 1, far: 50 }); scene.add(sun); sun.target.position.y = 4; scene.add(sun.target);
+  const rim = new DirectionalLight("#FFF6EA", 1.1); rim.position.set(12, 9, -12); scene.add(rim);
 
   const parts = {}, meshes = [], knife = new Plane(new Vector3(0, 0, -1), 0);
   gl.scene.updateMatrixWorld(true);
@@ -107,6 +108,8 @@ export async function start(box, names, onPick, id = "grifo") {
     const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => onPick(n); tags.appendChild(b); p.tag = b;
   }
   scene.add(gl.scene);
+  // Mesón: recibe la sombra del equipo armado y se desvanece al desarmar
+  const piso = new Mesh(new PlaneGeometry(60, 60), new ShadowMaterial({ opacity: .42 })); piso.rotation.x = -Math.PI / 2; piso.position.y = new Box3().setFromObject(gl.scene).min.y - .01; piso.receiveShadow = true; scene.add(piso);
   if (C.mov) parts[C.mov].hx = parts[C.mov].home.x;
   const water = C.flujo ? caudal(C.flujo, C.m || 1) : C.axis ? agua(id) : null; if (water) { water.visible = false; scene.add(water); }
 
@@ -125,10 +128,11 @@ export async function start(box, names, onPick, id = "grifo") {
     const e = ease(s.t);
     for (let n = 1; n <= N; n++) {
       const p = parts[n], e = C.sep ? ease(s.t) : ease(Math.max(0, Math.min(1, s.t * 1.5 - .5 * p.w))); p.e = e; const g = 1 + ((BIG[n] || 1) - 1) * e; p.o.scale.copy(p.hs).multiplyScalar(g); p.o.position.copy(p.home).sub(p.c).multiplyScalar(g).add(p.c).addScaledVector(p.sep, e); p.g = g;
-      const want = s.sel && s.sel !== n ? .13 : C.flujo && s.ft && !s.cut ? .24 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
+      const want = s.sel && s.sel !== n ? (s.t > .75 ? 1 : .13) : C.flujo && s.ft && !s.cut ? .24 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
       for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
       p.o.traverse((m) => { if (m.isMesh) m.castShadow = p.a > .5 && !s.cut && !m.userData.v; });
     }
+    piso.material.opacity = .3 * (1 - e); piso.visible = e < .98 && !s.cut && !s.sel; box.classList.toggle("ex", s.t > .3 || s.cut || !!s.sel);
     const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(C.ff ? mix(F.w[0], C.ff.w, fl) : F.w[0] * (1 + .75 * fl), F.w[1], e), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
     if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(C.ff ? mix(mix(F.x[0], C.ff.x, fl), F.x[1], e) : mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), 0);
     right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));
