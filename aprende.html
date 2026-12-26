@@ -117,7 +117,7 @@
 
   /* Radios recortadas con la frecuencia escrita en su pantalla */
   .rd { position: relative; container-type: inline-size; } .rd img { display: block; width: 100%; height: auto; } .rd span { position: absolute; transform: translate(-50%, -50%) rotate(2.4deg); left: 61%; top: 65.6%; font-weight: 800; color: #1B1814; font-size: 7.2cqw; letter-spacing: -.02em; white-space: nowrap; line-height: 1; }
-  .rd.movil span { left: 69.6%; top: 51.8%; transform: translate(-50%, -50%) rotate(-5.5deg) skewX(-6deg); } .rd.portatil span { left: 51.3%; top: 67.5%; transform: translate(-50%, -50%); font-size: 13cqw; }
+  .rd.movil span, .pc-e .rd.movil span { left: 65.3%; top: 64.4%; transform: translate(-50%, -50%); font-size: 6.6cqw; } .rd.base span, .pc-e .rd.base span { left: 63.9%; top: 59%; transform: translate(-50%, -50%); font-size: 7.4cqw; color: #63F02C; } .rd.portatil span { left: 51.3%; top: 67.5%; transform: translate(-50%, -50%); font-size: 13cqw; }
 
   /* Proceso de comunicación */
   .pc { background: #F0E9DD; color: #15120F; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; } .pc figcaption, .cic figcaption { grid-column: 1 / -1; background: var(--bg); margin: 0; padding-top: 10px; max-width: none; }
@@ -228,9 +228,9 @@
       <p>Las claves son un <strong>código común</strong>: un número corto que el emisor y el receptor entienden igual. Así el mensaje es breve, claro y deja libre la frecuencia para otros.</p>
       <figure class="pc" aria-label="Proceso de comunicación por radio: la Central emite un mensaje en clave por la frecuencia 5-1, la máquina lo recibe y responde con retroalimentación.">
         <div class="pc-c">Contexto: la emergencia y su entorno</div>
-        <div class="pc-e"><div class="rd base"><img src="img/aprende/d-base.webp" width="1050" height="700" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Emisor</b><span>Central de Alarmas</span></div>
+        <div class="pc-e"><div class="rd base"><img src="img/aprende/d-base.webp" width="1050" height="455" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Emisor</b><span>Central de Alarmas</span></div>
         <div class="pc-v"><p class="ida"><small>Mensaje</small>«6-0 R-4»</p><div class="pc-k"><b>Canal</b> frecuencia 5-1</div><p class="vta"><small>Retroalimentación</small>«R-4 conforme…»</p></div>
-        <div class="pc-e"><div class="rd movil"><img src="img/aprende/d-movil.webp" width="1050" height="700" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Receptor</b><span>Máquina R-4</span></div>
+        <div class="pc-e"><div class="rd movil"><img src="img/aprende/d-movil.webp" width="1050" height="455" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Receptor</b><span>Máquina R-4</span></div>
         <div class="pc-c">Código: las claves del POE-C01</div>
         <figcaption>Elementos del proceso de comunicación aplicados a la radio. Ilustración basada en el modelo del manual de la ANB, con un ejemplo del POE-C01.</figcaption>
       </figure>
@@ -242,8 +242,8 @@
       <div class="lh"><span class="ln">2</span><h2>Los equipos de radio<small>Base, móvil y portátil</small></h2></div>
       <p>El POE-C01 define tres tipos de equipo. Todos transmiten y reciben, pero cada uno tiene un lugar y un uso distinto.</p>
       <div class="eq">
-        <div><picture><source srcset="img/aprende/base.webp" type="image/webp"><img src="img/aprende/base.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio base de escritorio con su micrófono de mesa"></picture><b>Base</b><span>Equipo fijo de la Central de Alarmas y de cada cuartel. Tiene antena exterior, normalmente en una torre. <em>Modelo de estudio, sin marca.</em></span></div>
-        <div><picture><source srcset="img/aprende/movil.webp" type="image/webp"><img src="img/aprende/movil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio móvil de vehículo con su micrófono de mano y cable en espiral"></picture><b>Móvil</b><span>Equipo instalado en cada unidad de material mayor, conectado al vehículo y con antena en el techo. <em>Modelo de estudio, sin marca.</em></span></div>
+        <div><picture><source srcset="img/aprende/base.webp" type="image/webp"><img src="img/aprende/base.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio Motorola DGM 8000e de pantalla numérica con su micrófono"></picture><b>Base</b><span>Equipo fijo de la Central de Alarmas y de cada cuartel. Tiene antena exterior, normalmente en una torre. <em>Motorola DGM 8000e, como ejemplo.</em></span></div>
+        <div><picture><source srcset="img/aprende/movil.webp" type="image/webp"><img src="img/aprende/movil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio móvil Motorola DGM 8500e con pantalla a color, micrófono de mano y cable en espiral"></picture><b>Móvil</b><span>Equipo instalado en cada unidad de material mayor, conectado al vehículo y con antena en el techo. <em>Motorola DGM 8500e, como ejemplo.</em></span></div>
         <div><picture><source srcset="img/aprende/portatil.webp" type="image/webp"><img src="img/aprende/portatil.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Radio portátil Motorola DGP8550e negra, con pantalla y teclado"></picture><b>Portátil</b><span>El equipo de mano (handy) de cada bombero u oficial. Funciona con batería y necesita cuidado especial. <em>Motorola DGP8550e.</em></span></div>
       </div>
       <p style="margin-top:14px">Cada pieza de material mayor lleva además un <strong>portátil de compañía</strong>, de uso exclusivo del Comandante de Incidente (OBAC) a cargo de la emergencia. Al usarlo no hace falta avisar a la Central que se transmite por él.</p>
@@ -435,7 +435,7 @@
       <p>Se establece en todos los incendios después de activarse la segunda alarma, y en emergencias con mucho tráfico radial. Coordina las comunicaciones entre el OBAC y la Central para descongestionar la radio. Funciona en el carro de comando y comunicaciones (<span class="k">X-1</span>) o en otro vehículo con radio, cerca del puesto de mando.</p>
       <figure class="cic" aria-label="El CIC conecta a la Central de Alarmas con el OBAC y las compañías de la emergencia.">
         <div class="cic-f">
-          <div class="cic-a"><div class="rd base"><img src="img/aprende/d-base.webp" width="1050" height="700" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Central</b></div>
+          <div class="cic-a"><div class="rd base"><img src="img/aprende/d-base.webp" width="1050" height="455" loading="lazy" decoding="async" alt=""><span aria-hidden="true">5-1</span></div><b>Central</b></div>
           <div class="cic-l c"><span>5-1</span></div>
           <div class="cic-b"><b>CIC</b><span>Centro de Información y Comunicaciones</span></div>
           <div class="cic-l"><span>Frecuencia de trabajo</span></div>
