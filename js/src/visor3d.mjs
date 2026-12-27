@@ -25,38 +25,54 @@ const CFG = {
   espuma: { n: 12, fit: { h: [9, 33], w: [38, 33], y: [0, .8], x: [15.5, 0] }, yaw: .45, pitch: .18, axis: 1,
     at: { 1: [-11.4, 12], 2: [-5.6, 12], 3: [-.4, 12], 4: [8.6, 12], 5: [-4.4, 5], 8: [10.4, 5], 6: [-8, -1.4], 7: [1.2, -1.4], 12: [9.4, -1.4], 9: [-9.6, -9], 10: [.4, -9], 11: [9.6, -9] },
     big: { 1: 1.35, 2: 1.35, 3: 1.7, 8: 1.4, 7: 1.7, 12: .85, 10: 1.1 }, tag: {} },
-  era: { n: 25, v: "?v=4", blanda: true, estudio: true, vuelta: { 4: 2.7, 19: 3 }, sombra: { f: "era-sombra.webp?v=1", l: 40, x: 1.6, z: 1.4, o: .95 }, luz: .004, foco: { 13: [-2.75, 4.1, 3.9, 6], 14: [3.6, 3.6, 4.6, 8], 16: [7.35, 1.75, 5.5, 4] }, fit: { h: [18.8, 38], w: [16.4, 28.5], y: [5.8, 5.7], x: [1.9, 0], z: 1.6 }, yaw: .42, pitch: .14,
+  era: { n: 25, v: "?v=4", blanda: true, vuelta: { 4: 2.7, 19: 3 }, luz: .004, foco: { 13: [-2.75, 4.1, 3.9, 6], 14: [3.6, 3.6, 4.6, 8], 16: [7.35, 1.75, 5.5, 4] }, fit: { h: [18.8, 38], w: [16.4, 28.5], y: [5.8, 5.7], x: [1.9, 0], z: 1.6 }, yaw: .42, pitch: .14,
     at: { 24: [-10.4, 20.6], 20: [-5, 20.6], 21: [.6, 20.6], 22: [6, 20.6], 23: [11, 20.6], 16: [-11, 15.4], 17: [-7.4, 15.4], 18: [-4, 15.4], 19: [-.2, 15.4], 4: [3.4, 15.4], 3: [6.6, 15.4], 2: [11, 15.4],
       1: [-11.4, 7.6], 6: [-5.7, 7.6], 7: [1.2, 7.8], 14: [7, 8.4], 13: [11.6, 8], 10: [-10.4, -1], 11: [-5.8, -1], 12: [-2, -1], 15: [1.8, -1], 8: [5.4, -1], 5: [10.4, -.6], 9: [-5.4, -6], 25: [6.6, -6] },
     big: { 22: 1.35, 16: 1.35, 17: 2.2, 18: 1.9, 19: 1.7, 4: 3.4, 3: 1.6, 2: 1.35, 11: 1.35, 12: 1.6, 15: 1.4, 8: 1.3, 14: .62, 13: .82, 23: .95, 25: .8 }, tag: {} },
-  puntal: { n: 12, fit: { h: [22.5, 26.5], w: [19.5, 25.5], y: [10.2, 9], x: [4, 0] }, yaw: .5, pitch: .14,
+  puntal: { n: 12, fit: { h: [24.5, 26.5], w: [21.5, 25.5], y: [10.2, 9], x: [4, 0] }, yaw: .5, pitch: .14,
     at: { 2: [-10, 15], 3: [-7, 15], 4: [-3.6, 15], 5: [0, 15], 11: [3.4, 15], 1: [8, 18.4], 6: [8, 12], 7: [-8.6, 5.4], 8: [-1, 5.4], 10: [6, 5.4], 9: [-3.6, 0], 12: [7, 0] },
     big: { 5: 1.2, 7: 1.5, 8: 1.35, 10: 1.8, 12: 1.6, 1: 1.3, 6: 1.2 }, tag: { 2: [1, 0], 3: [1, 0], 4: [1, 0], 11: [1, 0] } },
   eductor: { n: 14, fit: { h: [24, 31], w: [25, 29], y: [-2.6, -1.4], x: [10.4, 0] }, ff: { w: 32, x: 8.4 }, yaw: .4, pitch: .16,
     at: { 1: [-10.6, 9.6], 2: [-6, 9.6], 3: [-1.4, 9.6], 4: [4.2, 9.6], 5: [10, 9.6], 6: [-10.6, 2.2], 7: [-5.8, 2.2], 8: [-.4, 2.6], 9: [4.6, 2.2], 10: [9, 2.2], 11: [12.6, 2.2], 12: [-10.8, -4], 13: [-1.4, -6.4], 14: [9, -8] },
-    big: { 1: 1.15, 3: 1.2, 6: 2.6, 7: 1.15, 9: 1.3, 11: 2, 12: 4, 10: 1.1 }, tag: {},
+    big: { 1: 1.15, 3: 1.2, 6: 2.6, 7: 1.15, 9: 1.3, 11: 1.15, 12: 4, 10: 1.1 }, tag: {},
     flujo: [{ n: 1500, v: .3, p: [[-5, 0, 0, .8, 0], [1.6, 0, 0, .8, 0], [3.9, 0, 0, .28, 0], [5, 0, 0, .34, 2], [7.3, 0, 0, .4, 2], [10, 0, 0, .85, 2], [18, 0, 0, .95, 2]] },
       { n: 900, v: .2, p: [[21.6, -13, 0, .4, 1], [18.4, -2.3, 0, .5, 1], [17.6, .7, 0, .55, 1], [15.9, 3.3, 0, .55, 1], [13, 4.8, 0, .55, 1], [10, 5.25, 0, .55, 1], [7.9, 5.2, 0, .5, 1], [4.9, 5.2, 0, .3, 1], [4.9, 2.4, 0, .28, 1], [4.9, .4, 0, .25, 1]] }] },
   media: { n: 10, fit: { h: [15.5, 34], w: [37, 30], y: [.9, 1.2], x: [15.4, 0] }, ff: { w: 50, x: 22 }, yaw: .5, pitch: .18,
     at: { 1: [-11, 12.4], 2: [-5.6, 12.4], 3: [.4, 12.4], 5: [6, 12.4], 6: [11, 12.4], 4: [-9.4, 3], 7: [.2, 3.4], 10: [9.4, 3], 8: [-4, -8.6], 9: [10, -8.6] }, big: { 5: 1.5, 6: 1.5, 3: 1.05 }, tag: {},
     flujo: [{ n: 1700, v: .24, p: [[-6, 0, 0, .9, 2], [9, 0, 0, .8, 2], [11, 0, 0, .45, 2], [14, 0, 0, 2.4, 2], [18, 0, 0, 4.4, 4], [29, 0, 0, 4.7, 4, 2.6], [36, -.5, 0, 5, 4, 3.4], [44, -2.6, 0, 6, 4, 4.2]] },
       { n: 700, v: .22, aro: 1, p: [[5, 0, 0, 7.5, 3], [10.8, 0, 0, 4.7, 3], [14, 0, 0, 4, 3], [18, 0, 0, 4, 4], [29, 0, 0, 4.6, 4, 2.6], [36, -.5, 0, 5, 4, 3.4], [44, -2.6, 0, 6, 4, 4.2]] }] },
-  alta: { n: 11, fit: { h: [23, 46], w: [21, 42], y: [-1.8, .2], x: [4, 0] }, ff: { w: 40, x: 10 }, gira: { 5: ["x", 9] }, yaw: .62, pitch: .14, m: 1.6,
+  alta: { n: 11, fit: { h: [23, 50], w: [21, 45], y: [-1.8, .2], x: [4, 0] }, ff: { w: 40, x: 10 }, gira: { 5: ["x", 9] }, yaw: -.9, pitch: .14, m: 1.6,
     at: { 8: [-14, 15.4], 5: [-3.4, 15.4], 4: [6.4, 15.4], 6: [15, 15.4], 9: [-11, .2], 7: [2.4, .2], 10: [13.6, 4.6], 2: [13.6, -3], 11: [-11, -14.6], 1: [3, -13.6], 3: [13, -13.6] }, big: { 10: 1.7, 2: 2.6, 6: 1.2, 1: 1.1 }, tag: {},
     flujo: [...[[1.75, 2.4], [1.75, -2.4], [-1.75, 2.4], [-1.75, -2.4]].map(([y, z]) => ({ n: 420, v: .24, p: [[3.75, -4.4, 9.5, .3, 0], [3.75, -4.4, 6, .3, 2], [3.75, -4.3, 1.4, .3, 2], [3.75, -1.6, 0, .3, 2], [3.4, 0, 0, .5, 2], [4.7, 0, 0, .3, 2], [4.9, y * .3, z * .9, .2, 2], [5, y, z, .15, 2], [8.1, y * 1.5, z * 1.3, 2.2, 2, 1.4], [8.8, y * 1.6, z * 1.4, 2.4, 4, 3], [15, y * 1.7, z * 1.5, 3, 4, 5], [23, y * 1.7 - 2.4, z * 1.6, 3.6, 4, 6]] })),
       { n: 260, v: .26, p: [[8.4, -11.2, 8.4, .3, 1], [6, -10, 7.5, .3, 1], [4.4, -7.4, 6.2, .3, 1], [3.75, -5.9, 5.7, .3, 1], [3.75, -4.6, 5.6, .25, 1]] },
       { n: 700, v: .3, p: [[-9, 0, 0, 7.6, 3, 1.4], [0, 0, 0, 6, 3, 1.4], [8, 0, 0, 6, 3, 1.4], [8.8, 0, 0, 6.2, 4, 3], [15, 0, 0, 6.6, 4, 5], [23, -2.4, 0, 7, 4, 6]] }] },
-  casco: { n: 10, tela: true, fit: { h: [17, 38], w: [20.5, 40], y: [.1, .8], x: [-1, 0] }, yaw: .7, pitch: .12, m: 1.2,
+  casco: { n: 10, fit: { h: [17, 38], w: [20.5, 40], y: [.1, .8], x: [-1, 0] }, yaw: .7, pitch: .12, m: 1.2,
     at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [10.5, 8], 10: [9.6, 2], 6: [-11.4, -5.4], 7: [1.4, -5.6], 9: [14, -6], 8: [-1, -14.4] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
-  bota: { n: 10, tela: true, fit: { h: [22, 40], w: [18.5, 37], y: [9.6, 0], x: [7.4, 0] }, yaw: .5, pitch: .22, m: 1.2,
+  bota: { n: 10, fit: { h: [22, 40], w: [18.5, 37], y: [9.6, 0], x: [7.4, 0] }, yaw: .5, pitch: .22, m: 1.2,
     at: { 1: [-9.6, 9.6], 6: [9.2, 9.8], 7: [-9.4, -9.4], 9: [3.6, -3], 10: [12, -3], 2: [4, -7.4], 4: [12.4, -7.4], 8: [8.6, -10.6], 3: [8.6, -13.4], 5: [8.6, -16.6] }, big: { 2: 1.25, 4: 1.25 }, tag: {} },
-  capas: { n: 5, tela: true, fit: { h: [17.4, 35], w: [18, 37], y: [7.2, .4], x: [0, 0] }, yaw: .4, pitch: .12, m: 1.2,
+  capas: { n: 5, fit: { h: [17.4, 35], w: [18, 37], y: [7.2, .4], x: [0, 0] }, yaw: .4, pitch: .12, m: 1.2,
     at: { 1: [-12.4, 9], 2: [-.8, 9], 3: [11, 9], 4: [-7.4, -8.4], 5: [8, -8.4] }, big: {}, tag: {} },
-  dosificador: { n: 13, fit: { h: [24, 31], w: [13.5, 28], y: [5.2, 1.4], x: [-1, 0] }, ff: { w: 17, x: -.4 }, gira: { 2: ["y", 5] }, yaw: .3, pitch: .1,
-    at: { 1: [-9.4, 10], 2: [-3.6, 9], 3: [1, 10], 4: [5, 10], 5: [10.6, 10], 9: [-11, .2], 11: [-7, .2], 10: [-2.6, .2], 8: [2, .2], 12: [7, .2], 7: [11.6, .2], 6: [-5, -8.6], 13: [3.4, -8.6] }, big: { 2: .74, 10: 1.8, 8: 1.4, 6: 1.9, 4: 1.2, 5: 1.4 }, tag: {},
-    flujo: [{ n: 1500, v: .26, p: [[-9, 11.7, 0, .4, 0], [-2.6, 11.7, 0, .5, 0], [-1, 11.7, 0, 1.4, 0], [1, 11.7, 0, 1.4, 0], [2.6, 11.7, 0, .5, 0], [4, 11.7, 0, .42, 0], [4.4, 11.7, 0, .42, 2], [9, 11.7, 0, .5, 2]] },
-      { n: 1000, v: .13, p: [[-4.4, -5.4, 0, .3, 1], [-4.35, -2.6, 0, .24, 1], [-4.2, .6, 0, .24, 1], [-4.2, 1.56, 0, .2, 1], [-3.24, 1.56, 0, .2, 1], [-2.88, 1.2, 0, .2, 1], [-2.8, .4, 0, .2, 1], [-2.4, -.3, 0, .2, 1], [-1.6, -.44, 0, .2, 1], [-.28, -.28, 0, .2, 1], [0, .3, 0, .3, 1], [0, 3, 0, .8, 1], [0, 5, 0, .8, 1], [1.2, 5, -.8, .16, 1], [2.4, 5, -1.4, .16, 1], [3.9, 5.6, -1.2, .16, 1], [4.1, 7.2, -.6, .16, 1], [4.1, 9.4, 0, .16, 1], [4.1, 11.4, 0, .16, 1]] }] }
+  dosificador: { n: 13, fit: { h: [14.5, 31], w: [26.6, 32], y: [.7, 1.4], x: [-3.4, 0] }, ff: { w: 32, x: -3 }, gira: { 2: ["x", 5] }, yaw: .62, pitch: .3,
+    at: { 1: [-8.5, 8.6], 2: [3.2, 9.4], 3: [11.2, 8.8], 4: [-12.4, .8], 5: [-7.6, .8], 8: [-2.4, .8], 12: [2.2, .8], 10: [6.4, .8], 6: [11, .8], 9: [-9.2, -7], 11: [.4, -7], 7: [7, -7], 13: [12, -7] }, big: { 1: .62, 2: .62, 3: .8, 6: 1.9, 8: 1.2, 9: .5, 11: .62, 12: 1.4, 10: 1.3 }, tag: {},
+    flujo: [{ n: 1500, v: .26, p: [[5.2, 0, 10, .8, 0], [5.2, 0, 3.4, .8, 0], [5.2, 1.5, 0, .8, 0], [5.2, 0, -3.4, .8, 0], [5.2, 0, -4.4, .8, 2], [5.2, 0, -11, .9, 2]] },
+      { n: 1000, v: .13, p: [[-15, -3.7, 0, .3, 1], [-15, -.2, 0, .24, 1], [-14.6, .75, 0, .24, 1], [-13.6, .7, 0, .24, 1], [-12.7, -.4, 0, .24, 1], [-12, -1.15, 0, .24, 1], [-10.1, -1.2, 0, .24, 1], [-7.3, -1.2, 0, .24, 1], [-5.9, -.6, 0, .5, 1], [-5.2, 1.5, -.6, .22, 1], [-5.2, 5.1, -.6, .22, 1], [-5.2, 5.2, -4.3, .22, 1], [5.1, 5.2, -4.35, .22, 1], [5.2, 1.2, -4.35, .22, 1]] }] }
 };
+// Sombra de piso ya calculada para cada modelo: lado del cuadro y centro. El lado da también la escala del equipo
+const PISO = {
+  era: [40, 1.6, 1.4],
+  alta: [46.83, 4.8, 1.48],
+  bota: [45.18, 7.34, 0.8],
+  capas: [36.97, -0.1, 0.8],
+  casco: [43.59, 0.04, 0.77],
+  dosificador: [52.58, -3.9, 0.93],
+  eductor: [52.83, 10.99, 0.93],
+  espuma: [55.24, 15.6, 0.97],
+  grifo: [22.9, 0.0, 0.57],
+  media: [61.35, 15.31, 1.08],
+  puntal: [46.68, 5.47, 0.82],
+  turbojet: [29.44, 5.72, 0.52],
+};
+const VER = "3";
 const TINTE = [[.16, .5, .82], [.95, .62, .1], [.12, .68, .62], [.93, .45, .12], [1, 1, 1]]; // agua, concentrado, premezcla, aire y espuma
 const MAT = {
   y: { color: "#F3AF00", roughness: .42, clearcoat: .45, clearcoatRoughness: .35 },
@@ -82,7 +98,7 @@ function wear(m, k, fibra, tela) {
 
 // Detalle fino para modelos con sombra propia: poro del plástico y rincones oscurecidos.
 // El color de vértice trae dos sombras: rojo, la pieza sola; verde, el equipo armado.
-const PORO = { x_ne: [80, .03], x_pl: [90, .008], x_pm: [80, .022], x_go: [75, .03], x_cop: [80, .02] };
+const PORO = { x_pk: [85, .018], x_pd: [90, .02], x_gr: [70, .035], x_ru: [75, .035], x_y: [46, .02], x_ga: [40, .05], x_hf: [30, .05], x_caf: [60, .006], x_ne: [80, .03], x_pl: [90, .008], x_pm: [80, .022], x_go: [75, .03], x_cop: [80, .02] };
 function detalle(m, nombre) {
   if (nombre === "gl") { // vidrio: casi invisible de frente y opaco solo donde refleja una luz
     const antes = m.onBeforeCompile; m.color.set("#0E1214"); m.userData.o = .1; m.envMapIntensity = 1.3;
@@ -119,6 +135,9 @@ function estudio() {
 
 // Materiales con textura propia. t_ es tela (brillo rasante) y n_ es malla calada
 function delArchivo(g, r) {
+  if (g.name.startsWith("hu")) return { color: "#1B1D1F", roughness: .14, clearcoat: 1, clearcoatRoughness: .08, vidrio: .6 };
+  if (g.name.startsWith("jg")) return { color: "#E4E9EB", roughness: .3, vidrio: .5 };
+  if (g.name.startsWith("gl")) return { color: "#DDE8EA", roughness: .04, clearcoat: 1, clearcoatRoughness: .03, vidrio: .24 };
   const q = { color: g.color, roughness: g.roughness, metalness: g.metalness, emissive: g.emissive };
   if (g.map) { q.map = g.map; g.map.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); }
   if (g.normalMap) { q.normalMap = g.normalMap; q.normalScale = g.normalScale; g.normalMap.anisotropy = 4; }
@@ -129,20 +148,19 @@ function delArchivo(g, r) {
 }
 
 export async function start(box, names, onPick, id = "grifo") {
-  const C = CFG[id], N = C.n, BIG = C.big, TAG = C.tag;
+  const C = CFG[id], [LADO, PX, PZ] = PISO[id], DIAG = id === "era" ? 22 : LADO / 1.7, N = C.n, BIG = C.big, TAG = C.tag;
   const canvas = box.querySelector("canvas"), tags = box.querySelector(".g3-tags"), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const r = new WebGLRenderer({ canvas, antialias: true, alpha: true }); r.localClippingEnabled = true;
-  r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = C.blanda ? PCFShadowMap : PCFSoftShadowMap;
+  r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .5, 200);
   const base = new URL("../modelos/", import.meta.url).href;
-  const [env, gl, som] = await Promise.all([C.estudio ? null : new RGBELoader().loadAsync(base + "entorno.hdr?v=2"), new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + id + ".glb" + (C.v || "")), C.sombra ? new TextureLoader().loadAsync(base + C.sombra.f) : null]);
+  const [gl, som] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + id + ".glb" + (C.v || "?v=" + VER)), new TextureLoader().loadAsync(base + id + "-sombra.webp?v=" + VER)]);
   const pm = new PMREMGenerator(r);
-  if (env) { env.mapping = EquirectangularReflectionMapping; scene.environment = pm.fromEquirectangular(env).texture; env.dispose(); }
-  else { const e = estudio(); scene.environment = pm.fromScene(e, .012).texture; e.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); }
+  { const e = estudio(); scene.environment = pm.fromScene(e, .012).texture; e.traverse((o) => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); }
   pm.dispose();
-  const sun = new DirectionalLight("#FFF1DC", C.estudio ? 1.9 : 2.6); sun.position.set(-7, 22, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 6;
-  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 12, bottom: -10, near: 1, far: 50 }); scene.add(sun); sun.target.position.y = 4; scene.add(sun.target);
-  const rim = new DirectionalLight("#FFF6EA", C.estudio ? .7 : 1.1); rim.position.set(12, 9, -12); scene.add(rim);
+  const sun = new DirectionalLight("#FFF1DC", 1.9); sun.position.set(PX - 7 * DIAG / 22, DIAG, PZ + 11 * DIAG / 22); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .0014 * DIAG; sun.shadow.radius = 6;
+  Object.assign(sun.shadow.camera, { left: -.62 * DIAG, right: .62 * DIAG, top: .62 * DIAG, bottom: -.62 * DIAG, near: DIAG * .05, far: DIAG * 2.4 }); scene.add(sun); sun.target.position.set(PX, 0, PZ); scene.add(sun.target);
+  const rim = new DirectionalLight("#FFF6EA", .7); rim.position.set(12, 9, -12); scene.add(rim);
 
   const parts = {}, meshes = [], knife = new Plane(new Vector3(0, 0, -1), 0);
   gl.scene.updateMatrixWorld(true);
@@ -152,23 +170,23 @@ export async function start(box, names, onPick, id = "grifo") {
     const k = o.scale.x;
     o.traverse((m) => {
       if (!m.isMesh) return;
-      const g = m.material, { fibra, vidrio, ...q } = MAT[g.name.split(".")[0]] || delArchivo(g, r);
+      const g = m.material, { fibra, vidrio, ...q } = delArchivo(g, r);
       const d = new MeshPhysicalMaterial({ side: DoubleSide, envMapIntensity: 1.15, ...q }); d.userData.o = vidrio || 1; if (g.emissiveIntensity && g.emissive && g.emissive.getHex()) d.userData.e = g.emissive.clone();
-      wear(d, k, fibra, C.tela); if (fibra || C.tela) d.customProgramCacheKey = () => (fibra ? "fibra" : "") + (C.tela ? "tela" : ""); d.vertexColors = !!m.geometry.attributes.color; if (C.estudio) { d.envMapIntensity = 1; detalle(d, g.name.split(".")[0]); } m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
+      wear(d, k * 22 / DIAG); d.vertexColors = !!m.geometry.attributes.color; d.envMapIntensity = 1; detalle(d, g.name.split(".")[0]); m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
     });
     const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => onPick(n); tags.appendChild(b); p.tag = b;
   }
   scene.add(gl.scene);
   // Mesón: recibe la sombra del equipo armado y se desvanece al desarmar
   const piso = new Mesh(new PlaneGeometry(60, 60), new ShadowMaterial({ opacity: .42 })); piso.rotation.x = -Math.PI / 2; piso.position.y = new Box3().setFromObject(gl.scene).min.y - .01; piso.receiveShadow = true; scene.add(piso);
-  if (som) { som.colorSpace = SRGBColorSpace; piso.receiveShadow = false; piso.geometry.dispose(); piso.geometry = new PlaneGeometry(C.sombra.l, C.sombra.l); piso.material.dispose(); piso.material = new MeshBasicMaterial({ map: som, transparent: true, depthWrite: false, toneMapped: false }); piso.position.x = C.sombra.x; piso.position.z = C.sombra.z; }
+  { som.colorSpace = SRGBColorSpace; piso.receiveShadow = false; piso.geometry.dispose(); piso.geometry = new PlaneGeometry(LADO, LADO); piso.material.dispose(); piso.material = new MeshBasicMaterial({ map: som, transparent: true, depthWrite: false, toneMapped: false }); piso.position.x = PX; piso.position.z = PZ; }
   if (C.mov) parts[C.mov].hx = parts[C.mov].home.x;
   const water = C.flujo ? caudal(C.flujo, C.m || 1) : C.axis ? agua(id) : null; if (water) { water.visible = false; scene.add(water); }
 
   const s = { t: 0, tt: 0, yaw: C.yaw, pitch: C.pitch, zoom: 1, zt: 1, sel: 0, spin: false, plain: false, cut: false, flow: 0, ft: 0, fog: 0 };
   let W = 0, H = 0, dirty = true, raf = 0, last = 0; const v = new Vector3(), right = new Vector3(), hot = new Color("#FF4713");
   const ease = (x) => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
-  function size() { W = box.clientWidth; H = box.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(W, H, false); cam.aspect = W / H; ask(); }
+  function size() { W = canvas.clientWidth; H = canvas.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(W, H, false); cam.aspect = W / H; ask(); }
   function ask() { dirty = true; if (!raf) raf = requestAnimationFrame(tick); }
   function tick(now) {
     raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let more = s.spin;
@@ -181,10 +199,10 @@ export async function start(box, names, onPick, id = "grifo") {
     for (let n = 1; n <= N; n++) {
       const p = parts[n], e = C.sep ? ease(s.t) : ease(Math.max(0, Math.min(1, s.t * 1.5 - .5 * p.w))); p.e = e; const g = 1 + ((BIG[n] || 1) - 1) * e; p.o.scale.copy(p.hs).multiplyScalar(g); p.o.position.copy(p.home).sub(p.c).multiplyScalar(g).add(p.c); if (C.vuelta && C.vuelta[n]) { p.o.rotation.y = C.vuelta[n] * e; p.o.position.sub(p.c).applyAxisAngle(EJE, C.vuelta[n] * e).add(p.c); } p.o.position.addScaledVector(p.sep, e); p.g = g;
       const want = s.sel && s.sel !== n ? (s.t > .75 ? 1 : .13) : C.flujo && s.ft && !s.cut ? .24 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
-      for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; if (m.userData.ex) m.userData.ex.value = e; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? C.luz || .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
+      for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; if (m.userData.ex) m.userData.ex.value = s.cut ? 1 : e; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? C.luz || .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
       p.o.traverse((m) => { if (m.isMesh) m.castShadow = p.a > .5 && !s.cut && !m.userData.v; });
     }
-    piso.material.opacity = (som ? C.sombra.o : .3) * (1 - e); piso.visible = e < .98 && !s.cut && !s.sel; box.classList.toggle("ex", s.t > .3 || s.cut || !!s.sel);
+    piso.material.opacity = .95 * (1 - e); piso.visible = e < .98 && !s.cut && !s.sel; box.classList.toggle("ex", s.t > .3 || s.cut || !!s.sel);
     const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(C.ff ? mix(F.w[0], C.ff.w, fl) : F.w[0] * (1 + .75 * fl), F.w[1], e), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
     if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(C.ff ? mix(mix(F.x[0], C.ff.x, fl), F.x[1], e) : mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), mix(F.z || 0, 0, e));
     right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));
