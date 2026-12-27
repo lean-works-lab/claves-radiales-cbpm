@@ -108,7 +108,10 @@
   @media (max-width: 759px) { .g3 { margin-left: -16px; margin-right: -16px; } .tg b { font-size: 13px; padding: 4px 6px; } .eq { gap: 0; } .eq > div { display: grid; grid-template-columns: 128px 1fr; column-gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); align-content: start; } .eq picture { grid-row: 1 / 3; } .eq img { margin: 0; } .eq b { align-self: end; } .disp-nav { flex-wrap: nowrap; gap: 6px; } .disp-nav .btn { flex: 1 1 auto; padding: 0 6px; } }
   .tg.r b, .disp-top b em { white-space: nowrap; } .disp-top b em { font-style: normal; }
   @media (max-height: 599px) and (max-width: 1099px) { .g3-view { height: 92vh; min-height: 0; } }
+  .g3 .g3-view { --arriba: 32px; --abajo: 62px; background: linear-gradient(#EFEDE9 0, #E3E0DB 58%, #D3CFC8 74%, #DEDBD5 100%); } .g3 .g3-view canvas { inset: var(--arriba) 0 auto 0; height: calc(100% - var(--arriba) - var(--abajo)); } .g3 .g3-tags { inset: var(--arriba) 0 var(--abajo) 0; }
+  .g3-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; padding: 0 10px 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #F7F5F2; color: #15120F; font-size: 15px; font-weight: 600; z-index: 2; } .g3-barra .g3-zoom { position: static; grid-auto-flow: column; } .g3 .g3-msg { bottom: 74px; }
   @media (min-width: 760px) { .read { grid-template-columns: 1.1fr 1fr; } }
+  @media (max-width: 1099px) and (min-height: 600px) { .g3 .g3-view { height: 56vh; height: 56svh; } .g3 .g3-info { top: calc(56vh + var(--ira-h, 0px)); top: calc(56svh + var(--ira-h, 0px)); } }
   @media (min-width: 1100px) { .g3 { grid-template-columns: 1.15fr 1fr; } .g3-view { height: auto; min-height: 780px; } .g3-side { padding: 24px; } }
 
   /* Transmisión */
@@ -367,7 +370,7 @@
       <h3>El grifo, pieza por pieza</h3>
       <p>Cuando la Central responde el <span class="k">6-5</span>, te está mandando a uno de estos. Gíralo, desármalo y toca cada pieza para saber cómo se llama y para qué sirve.</p>
       <div class="g3" id="g3">
-        <div class="g3-view" id="g3v"><picture class="g3-poster"><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo de incendio amarillo en una vereda"></picture><span class="mm">Modelo 3D según NCh1646, sin marca</span><canvas aria-label="Modelo 3D del grifo. Las piezas también se pueden elegir en la lista."></canvas><div class="g3-tags"></div><div class="g3-zoom"><button type="button" class="btn" id="g3a" aria-label="Acercar">+</button><button type="button" class="btn" id="g3b" aria-label="Alejar">&minus;</button></div><p class="g3-msg" id="g3m">Cargando el modelo 3D…</p></div>
+        <div class="g3-view" id="g3v"><picture class="g3-poster"><source srcset="img/aprende/grifo-armado.webp" type="image/webp"><img src="img/aprende/grifo-armado.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Grifo de incendio amarillo en una vereda"></picture><span class="mm">Modelo 3D según NCh1646, sin marca</span><canvas aria-label="Modelo 3D del grifo. Las piezas también se pueden elegir en la lista."></canvas><div class="g3-tags"></div><div class="g3-barra"><span>Arrastra para girarlo</span><div class="g3-zoom"><button type="button" class="btn" id="g3a" aria-label="Acercar">+</button><button type="button" class="btn" id="g3b" aria-label="Alejar">&minus;</button></div></div><p class="g3-msg" id="g3m">Cargando el modelo 3D…</p></div>
         <div class="g3-side">
           <div class="g3-info" id="g3i" aria-live="polite"></div>
           <label class="g3-range">Armado<input type="range" id="g3r" min="0" max="100" value="0" aria-label="Desarmar el grifo">Desarmado</label>
@@ -826,7 +829,7 @@
   $("g3q").onclick = () => { if (quiz) return stop(); if (!v) return; select(0); sel = 0; list.forEach((b) => b.setAttribute("aria-pressed", false)); quiz = { q: P.map((_, i) => i + 1).sort(() => Math.random() - .5).slice(0, 8), i: 0, ok: 0 }; box.classList.add("quiz3"); $("g3q").textContent = "Salir"; $("g3q").setAttribute("aria-pressed", "true"); explode(100); next(); };
   list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
   async function load() {
-    try { v = await (await import("./js/visor3d.js?v=20261230")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
+    try { v = await (await import("./js/visor3d.js?v=20261231")).start($("g3v"), P.map((p) => p[0]), select); v.onspin = (b) => $("g3s").setAttribute("aria-pressed", b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.grifo3d = v; }
     catch (e) { $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
   }
   new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);
