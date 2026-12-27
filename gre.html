@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#15120F">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Guía de Respuesta en Caso de Emergencia 2024 completa: busca por número ONU o por nombre y abre la guía, las distancias y las tablas.">
+<title>Guía GRE 2024 · CB Puerto Montt</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cuerpo de Bomberos de Puerto Montt">
+<meta property="og:title" content="Guía GRE 2024 · CB Puerto Montt">
+<meta property="og:description" content="Guía de Respuesta en Caso de Emergencia 2024 completa: busca por número ONU o por nombre y abre la guía, las distancias y las tablas.">
+<meta property="og:url" content="https://lean-works-lab.github.io/claves-radiales-cbpm/gre.html">
+<meta property="og:image" content="https://lean-works-lab.github.io/claves-radiales-cbpm/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo del Cuerpo de Bomberos de Puerto Montt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function(){ try { var t = localStorage.getItem("cbpm-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="css/base.css?v=20261226">
+<link rel="stylesheet" href="css/gre.css?v=20261227">
+</head>
+<body class="gre-pag">
+
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="top gre-top">
+  <div class="wrap top-row">
+    <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" width="58" height="58" alt="Escudo del Cuerpo de Bomberos de Puerto Montt"></picture>
+    <div class="org">Cuerpo de Bomberos de Puerto Montt</div>
+    <nav class="pnav" aria-label="Secciones del sitio">
+      <a href="./">Cartilla</a>
+      <a href="estudio.html" aria-current="true">Aprende</a>
+    </nav>
+      <button class="tbtn" id="th" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+  </div>
+</header>
+
+<nav class="canto" aria-label="Secciones de la guía por color">
+  <a href="#inicio" class="k" style="--p:29">Buscar</a>
+  <a href="#amarilla" class="y" style="--p:62">Amarilla</a>
+  <a href="#azul" class="z" style="--p:60">Azul</a>
+  <a href="#guias" class="o" style="--p:132">Naranja</a>
+  <a href="#tabla-1" class="v" style="--p:58">Verde</a>
+  <a href="#blancas" class="b" style="--p:48">Blancas</a>
+</nav>
+
+<main class="wrap gre" id="contenido" tabindex="-1">
+<div id="inicio">
+  <section class="ab">
+    <div class="ab-t">
+      <h1>Guía GRE 2024</h1>
+      <p class="ab-p">Escribe el número de la placa o el nombre del material.</p>
+      <div class="modo" role="group" aria-label="Buscar por">
+        <button type="button" data-m="num" aria-pressed="true">Por número</button>
+        <button type="button" data-m="nom" aria-pressed="false">Por nombre</button>
+      </div>
+      <div class="placa">
+        <label class="vh" for="q">Número ONU, nombre del material o número de guía</label>
+        <input id="q" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="1005" aria-describedby="q-st" aria-controls="res">
+        <button type="button" id="qx" hidden aria-label="Borrar la búsqueda"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <p id="q-st" class="q-st" role="status" aria-live="polite"></p>
+      <div id="res"></div>
+    </div>
+    <div class="ab-n" id="sin">
+      <h2>¿No tienes el número?</h2>
+      <ul class="pistas">
+        <li><a href="#carteles"><img src="img/gre/p118.webp" alt=""><span>Veo un cartel o una etiqueta</span></a></li>
+        <li><a href="#remolques"><img src="img/gre/r131.webp" alt=""><span>Reconozco el camión o remolque</span></a></li>
+        <li><a href="#ferrocarril"><img src="img/gre/f117.webp" alt=""><span>Reconozco el carro de tren</span></a></li>
+        <li><a href="#embarque"><img src="img/gre/placas-id.webp" alt=""><span>Tengo el documento de embarque</span></a></li>
+      </ul>
+      <p class="pistas-p"><a href="#como-usar">Seguir el diagrama de la guía paso a paso</a></p>
+      <p class="pistas-p">Si nada identifica el material, la guía indica usar la <a href="#guia-111">Guía 111</a>.</p>
+    </div>
+  </section>
+
+  <aside class="cl"><p><b>Nota para Chile, agregada por esta página.</b> El texto original dice «llame al 911». Acá Bomberos es el <a href="tel:132">132</a>. Para orientación química, la propia guía incluye al CITUC Químico: <a href="tel:+56222473600">+56 2 2247 3600</a>.</p></aside>
+
+  <section class="libro">
+    <h2>El libro completo, en su orden</h2>
+    <div id="indice"></div>
+  </section>
+
+  <section class="prac">
+    <h2>Practica con la guía</h2>
+    <p>Ocho preguntas distintas cada vez, sacadas de los índices y tablas. Al final ves tu nota de 1,0 a 7,0.</p>
+    <p><a class="bt" href="#practica">Empezar la práctica</a></p>
+  </section>
+
+  <section class="fuente">
+    <h2>Sobre esta versión</h2>
+    <p>Texto, tablas e imágenes de la Guía de Respuesta en Caso de Emergencia 2024 (GRE2024), adaptados a pantalla para estudio. No es una publicación oficial. Los nombres y escudos de los gobiernos que la editan no se muestran, porque la guía solo los permite en copias idénticas al original. Las condiciones están en <a href="#publicacion">Datos de publicación</a>.</p>
+    <p>En una emergencia mandan los procedimientos del Cuerpo y la decisión de quien está a cargo.</p>
+  </section>
+</div>
+<div id="vista" hidden></div>
+<noscript><p class="cl">Esta guía necesita JavaScript para buscar y mostrar el contenido.</p></noscript>
+</main>
+
+<div class="toast" id="ts" role="status" aria-live="polite"></div>
+<script src="js/comun.js?v=20261223"></script>
+<script src="js/gre-datos.js?v=20261227" defer></script>
+<script src="js/gre-texto.js?v=20261227" defer></script>
+<script src="js/gre.js?v=20261227" defer></script>
+</body>
+</html>
