@@ -21,6 +21,7 @@
 <meta property="og:image:alt" content="Logo del Cuerpo de Bomberos de Puerto Montt">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -31,7 +32,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261226">
+<link rel="stylesheet" href="css/base.css?v=20261228">
 <style>
   .crumb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; } .crumb:hover { color: var(--gold); }
   .mas { margin-top: 44px; } .mas a { display: inline-flex; align-items: center; text-decoration: none; }
@@ -49,7 +50,7 @@
   .mtoc a { display: flex; align-items: center; gap: 14px; min-height: 48px; color: #fff; text-decoration: none; font-size: 17px; border-top: 1px solid var(--panel-line); }
   .mtoc a b { font-weight: 900; font-size: 22px; min-width: 34px; color: var(--flame); }
 
-  .lesson { border-top: 4px solid var(--ink); padding: 20px 0 12px; margin-top: 60px; scroll-margin-top: 0; }
+  .lesson { border-top: 4px solid var(--ink); padding: 20px 0 12px; margin-top: 60px; }
   .lh { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
   .ln { font-weight: 900; font-size: 88px; line-height: .76; letter-spacing: -.06em; color: var(--red); }
   .lh h2 { font-size: clamp(27px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; text-wrap: balance; }
@@ -88,6 +89,10 @@
   .tgbox { position: relative; } .tg { position: absolute; display: flex; align-items: center; transform: translateY(-50%); } .tg.r { right: 2%; flex-direction: row-reverse; } .tg.l { left: 2%; }
   .tg b { font-size: 14px; font-weight: 700; line-height: 1.15; padding: 5px 8px; background: #15120F; color: #fff; } .tg i { flex: 1; min-width: 8px; height: 2px; background: #15120F; position: relative; } .tg i::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--flame); border: 2px solid #15120F; top: -4px; } .tg.r i::after { left: -4px; } .tg.l i::after { right: -4px; }
   .scene { position: relative; overflow: hidden; background: #15120F; } .scene img { display: block; width: 100%; height: auto; }
+  #dprev, #dnext { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } #dprev[hidden], #dnext[hidden] { display: none; }
+  .scene { container-type: inline-size; } .tel { position: absolute; inset: 0; background: #15120F; } .tel[hidden] { display: none; }
+  .tel-p { position: absolute; left: 35%; right: 34.700%; top: 20%; bottom: 5%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #15120F; line-height: 1.1; } .tel-p span { font-size: max(13px, 2.300cqw); font-weight: 600; } .tel-p b { font-size: 11cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: .8cqw 0; } .tel-p b.pal { font-size: 6.800cqw; margin: 1.500cqw 0; }
+  .tel-p i { margin-top: auto; width: 8.500cqw; height: 8.500cqw; border-radius: 50%; background: #D02A05; color: #fff; display: grid; place-items: center; } .tel-p svg { width: 62%; height: 62%; }
   .lcd { position: absolute; display: flex; flex-direction: column; justify-content: space-between; color: #15120F; line-height: 1.1; } .lcd span { font-size: clamp(13px, 2.2vw, 20px); font-weight: 600; } .lcd b { font-size: clamp(46px, 9vw, 96px); font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; line-height: .9; } .lcd b.long { font-size: clamp(23px, 4.4vw, 46px); font-stretch: 100%; letter-spacing: -.03em; line-height: 1; }
   .g3 { scroll-margin-top: 8px; margin-top: 20px; display: grid; background: var(--hover); } .g3-view { position: relative; height: min(600px, 78vh); min-height: 460px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #F4F0E8, #CFC7BA); }
   .g3-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; } .g3-view canvas:active { cursor: grabbing; } .g3.on canvas { opacity: 1; }
@@ -99,7 +104,7 @@
   .g3-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; } .g3-ctl .btn { padding: 0 13px; } .g3-zoom { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 4px; } .g3-zoom .btn { width: 46px; min-height: 46px; padding: 0; font-size: 22px; background: #fff; color: #15120F; border-color: #15120F; } .g3-ctl [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .g3 .g3-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; } .g3-list li { margin: 0 !important; } .g3-list button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--ink); text-align: left; font-size: 15px; line-height: 1.2; padding: 4px 6px 4px 0; cursor: pointer; } .g3-list button b { min-width: 24px; font-weight: 900; color: var(--red); } .g3-list button:hover { text-decoration: underline; text-underline-offset: 3px; } .g3-list button[aria-pressed="true"] { background: var(--flame); color: #15120F; padding-left: 6px; } .g3-list button[aria-pressed="true"] b { color: #15120F; }
   .g3.quiz3 .g3-list { display: none; } .g3-src { font-size: 14px !important; color: var(--ink-3) !important; margin-top: 12px; } .read { display: grid; gap: 8px 32px; align-items: start; }
-  @media (max-width: 1099px) and (min-height: 600px) { .g3-side { display: contents; } .g3-view { position: sticky; top: 0; z-index: 3; height: 50vh; height: 50svh; min-height: 0; } .g3-info { position: sticky; top: 50vh; top: 50svh; z-index: 3; background: #15120F; color: #fff; padding: 12px 16px; min-height: 118px; } .g3 .g3-info p { color: #E4DDD3; font-size: 15px; } .g3-range, .g3-ctl, .g3 .g3-list { margin-left: 16px !important; margin-right: 16px !important; } .g3-range { margin-top: 8px; } .g3-list { padding-bottom: 14px !important; } }
+  @media (max-width: 1099px) and (min-height: 600px) { .g3-side { display: contents; } .g3-view { position: sticky; top: var(--ira-h, 0px); z-index: 3; height: 50vh; height: 50svh; min-height: 0; } .g3-info { position: sticky; top: calc(50vh + var(--ira-h, 0px)); top: calc(50svh + var(--ira-h, 0px)); z-index: 3; background: #15120F; color: #fff; padding: 12px 16px; min-height: 118px; } .g3 .g3-info p { color: #E4DDD3; font-size: 15px; } .g3-range, .g3-ctl, .g3 .g3-list { margin-left: 16px !important; margin-right: 16px !important; } .g3-range { margin-top: 8px; } .g3-list { padding-bottom: 14px !important; } }
   @media (max-width: 759px) { .g3 { margin-left: -16px; margin-right: -16px; } .tg b { font-size: 13px; padding: 4px 6px; } .eq { gap: 0; } .eq > div { display: grid; grid-template-columns: 128px 1fr; column-gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); align-content: start; } .eq picture { grid-row: 1 / 3; } .eq img { margin: 0; } .eq b { align-self: end; } .disp-nav { flex-wrap: nowrap; gap: 6px; } .disp-nav .btn { flex: 1 1 auto; padding: 0 6px; } }
   .tg.r b, .disp-top b em { white-space: nowrap; } .disp-top b em { font-style: normal; }
   @media (max-height: 599px) and (max-width: 1099px) { .g3-view { height: 92vh; min-height: 0; } }
@@ -179,7 +184,7 @@
   @media (min-width: 980px) {
     .layout { display: grid; grid-template-columns: 200px 1fr; gap: 64px; padding-top: 56px; } .mtoc { display: none; }
     .toc { display: block; position: sticky; top: 24px; align-self: start; } .toc h3 { font-size: 14px; font-weight: 500; color: var(--ink-3); margin-bottom: 6px; }
-    .toc a { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; min-height: 34px; color: var(--ink-2); text-decoration: none; font-size: 15px; line-height: 1.3; } .toc a b { font-weight: 900; min-width: 28px; color: var(--ink); } .toc a.on, .toc a:hover { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--flame); text-decoration-thickness: 4px; text-underline-offset: 5px; }
+    .toc a { display: flex; align-items: baseline; gap: 8px; padding: 11px 0; min-height: 44px; color: var(--ink-2); text-decoration: none; font-size: 15px; line-height: 1.3; } .toc a b { font-weight: 900; min-width: 28px; color: var(--ink); } .toc a.on, .toc a:hover { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--flame); text-decoration-thickness: 4px; text-underline-offset: 5px; }
     .lesson { position: relative; padding: 30px 0 20px 190px; margin-top: 96px; } .lh { display: block; } .ln { position: absolute; left: 0; top: 34px; font-size: 150px; }
   }
   @media print { .toc, .mtoc, .disp-nav, .quiz { display: none !important; } .layout { display: block; } }
@@ -196,6 +201,7 @@
     <nav class="pnav" aria-label="Secciones del sitio">
       <a href="./">Cartilla</a>
       <a href="estudio.html" aria-current="true">Aprende</a>
+      <a href="gre.html">GRE</a>
     </nav>
       <button class="tbtn" id="th" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
         <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -205,7 +211,7 @@
   <div class="hero">
     <picture class="hero-img"><source srcset="img/aprende/casco.webp" type="image/webp"><img src="img/aprende/casco.jpg" width="1600" height="1000" fetchpriority="high" alt=""></picture><span class="mm mm-h">Schuberth F130</span>
     <div class="wrap hero-t">
-      <a class="crumb" href="estudio.html"><span aria-hidden="true">←</span> Todos los temas</a>
+      <a class="crumb" href="estudio.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg> Todos los temas</a>
       <h1><span>Aprende</span> <span>las claves</span></h1>
       <div class="ref">Guía de estudio de comunicaciones radiales</div>
     </div>
@@ -348,12 +354,12 @@
       
       <div class="disp" id="disp">
         <div class="disp-top"><b>B-2 · Llamado estructural · <em>10-0-2</em></b><span id="dcount">1 / 10</span></div>
-<div class="scene"><picture><source srcset="img/aprende/pantalla.webp" type="image/webp"><img src="img/aprende/pantalla.jpg" width="1200" height="608" loading="lazy" decoding="async" alt=""></picture><div class="lcd" aria-hidden="true" style="left:28.4%;top:22.5%;right:28%;bottom:29.5%"><span id="lw"></span><b id="lf"></b><span id="lt"></span></div></div>
+<div class="scene"><picture><source srcset="img/aprende/pantalla.webp" type="image/webp"><img src="img/aprende/pantalla.jpg" width="1200" height="608" loading="lazy" decoding="async" alt=""></picture><div class="lcd" aria-hidden="true" style="left:28.4%;top:22.5%;right:28%;bottom:29.5%"><span id="lw"></span><b id="lf"></b><span id="lt"></span></div><div class="tel" id="tel" hidden><picture><source srcset="img/aprende/llamada.webp" type="image/webp"><img src="img/aprende/llamada.jpg" width="1200" height="608" decoding="async" alt=""></picture><div class="tel-p" aria-hidden="true"><span>Llamando</span><b id="tn"></b><span id="tq"></span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 15.500c-.9-3.600 3.500-7.500 10-7.500s10.900 3.900 10 7.500c-.2.900-1 1.300-1.900 1.100l-3-.7c-.7-.2-1.200-.8-1.200-1.500v-1.700a13 13 0 0 0-7.800 0v1.700c0 .7-.5 1.300-1.200 1.500l-3 .7c-.9.2-1.700-.2-1.900-1.100z"/></svg></i></div></div></div>
         <div class="prog" id="dprog"></div>
         <div class="disp-body" id="dbody" aria-live="polite"></div>
         <div class="disp-nav">
-          <button class="btn" id="dprev" type="button">← Anterior</button>
-          <button class="btn pri" id="dnext" type="button">Siguiente →</button>
+          <button class="btn" id="dprev" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg> Anterior</button>
+          <button class="btn pri" id="dnext" type="button">Siguiente <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
           <button class="btn ghost" id="dall" type="button">Ver todo</button>
         </div>
       </div>
@@ -568,7 +574,7 @@
     </footer>
     <section class="credits" aria-labelledby="cred-t">
       <h3 id="cred-t">Sobre las imágenes</h3>
-      <p>La foto de portada es del catálogo de Schuberth (casco F130) y la de los cilindros, del catálogo de Scott. Pertenecen a cada fabricante y se usan con fines de estudio, con la nitidez mejorada. La escena de MAYDAY es una recreación con inteligencia artificial. Las radios y el grifo son modelos 3D propios: enseñan las partes y no corresponden a una marca. Para las texturas y los entornos se usó material de <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> con licencia CC0. El visor del grifo usa <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licencia MIT), alojado en este mismo sitio.</p>
+      <p>La foto de portada es del catálogo de Schuberth (casco F130) y la de los cilindros, del catálogo de Scott. Pertenecen a cada fabricante y se usan con fines de estudio, con la nitidez mejorada. La escena de MAYDAY es una recreación con inteligencia artificial. La foto del teléfono es de <a href="https://www.pexels.com/photo/smart-phone-blank-screen-mockup-27487608/" target="_blank" rel="noopener">Pexels</a>. Las radios y el grifo son modelos 3D propios: enseñan las partes y no corresponden a una marca. Para las texturas y los entornos se usó material de <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> con licencia CC0. El visor del grifo usa <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licencia MIT), alojado en este mismo sitio.</p>
     </section>
   </main>
 </div>
@@ -576,7 +582,7 @@
 <div class="toast" id="ts" role="status" aria-live="polite"></div>
 
 <script src="js/claves.js?v=20261223"></script>
-<script src="js/comun.js?v=20261223"></script>
+<script src="js/comun.js?v=20261228"></script>
 <script>
 (function(){
   var C = window.CBPM, esc = window.CBPMUI.esc;
@@ -682,6 +688,10 @@
   function renderScene() {
     var st = steps[cur], who = [];
     st.lines.forEach(function (l) { if (l[0] !== "act" && who.indexOf(l[1]) < 0) who.push(l[1]); });
+    // Las llamadas por teléfono se muestran en un teléfono; las transmisiones, en la radio
+    var llama = !showAll && st.f === "Teléfono", tn = document.getElementById("tn");
+    document.getElementById("tel").hidden = !llama;
+    if (llama) { tn.textContent = cur ? "Central" : "132"; tn.className = cur ? "pal" : ""; document.getElementById("tq").textContent = cur ? "Informar 6-10" : "Bomberos"; }
     var f = document.getElementById("lf"), t = showAll ? "10-0-2" : st.f;
     f.textContent = t; f.className = t.length > 7 ? "long" : "";
     document.getElementById("lw").textContent = showAll ? "Despacho completo" : "Paso " + (cur + 1);
@@ -704,7 +714,7 @@
       dcount.textContent = (cur + 1) + " / " + steps.length;
       dprev.hidden = false; dnext.hidden = false;
       dprev.disabled = cur === 0;
-      dnext.textContent = cur === steps.length - 1 ? "Volver a empezar" : "Siguiente →";
+      dnext.innerHTML = cur === steps.length - 1 ? "Volver a empezar" : 'Siguiente <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>';
       dall.textContent = "Ver todo";
     }
   }
@@ -745,6 +755,7 @@
   function renderQ() {
     if (qi >= qs.length) {
       var n = nota(score / qs.length);
+      window.CBPMUI.resultado(score, qs.length);
       qarea.innerHTML = '<div class="qres"><div class="score">' + score + " / " + qs.length + '</div><div class="grade">Nota ' + n + "</div><p>Escala de 1,0 a 7,0 con 60 % de exigencia: el 4,0 se alcanza con 6 respuestas correctas.</p></div>" +
         '<div style="text-align:center;margin-top:14px"><button class="btn pri" id="qagain" type="button">Otra ronda</button></div>';
       document.getElementById("qagain").addEventListener("click", makeQuiz);
@@ -776,7 +787,7 @@
     if (ok) score++; else b.className = "qopt bad";
     var uso = C.usos[q.right.code];
     document.getElementById("qfeed").innerHTML = (ok ? "<b>Correcto.</b> " : "<b>Era " + esc(q.right.code) + ":</b> " + esc(q.right.desc) + ". ") +
-      (uso ? esc(uso) + " " : "") + '<div style="margin-top:12px"><button class="btn pri" id="qnext" type="button">' + (qi === qs.length - 1 ? "Ver resultado" : "Siguiente →") + "</button></div>";
+      (uso ? esc(uso) + " " : "") + '<div style="margin-top:12px"><button class="btn pri" id="qnext" type="button">' + (qi === qs.length - 1 ? "Ver resultado" : "Siguiente") + "</button></div>";
     document.getElementById("qnext").addEventListener("click", function() { qi++; renderQ(); });
   });
   var modeBtns = document.querySelectorAll(".qmodes .btn");

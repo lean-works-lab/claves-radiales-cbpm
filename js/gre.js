@@ -351,7 +351,20 @@
   function vBlancas() { return { t: "Páginas blancas", c: "b", h: '<header class="cb b"><h1>Páginas blancas</h1><p>Al comienzo y al final de la guía</p></header><div class="libro solo">' + grupos().filter(function(g) { return g.c === "b"; }).map(function(g, i) { return '<section class="lb b"><h2>' + (i ? "Al final" : "Al comienzo") + "</h2>" + listaSec(g) + "</section>"; }).join("") + "</div>" }; }
 
   /* ---------- Navegación ---------- */
-  var pos = {}, previo = null, atras = false;
+  var pos = {}, previo = null, atras = false, pila = [], actual = "";
+  /* Volver: a la vista anterior de la guía; desde la portada, a los temas de estudio */
+  function volver(dentro) {
+    var u = pila[pila.length - 1], a = $("#volver"), b = $("#atras");
+    var txt = !dentro ? "Todos los temas" : u ? "Volver a " + u[1] : "Volver a la portada";
+    a.querySelector("span").textContent = txt; b.setAttribute("aria-label", dentro ? txt : "Volver a todos los temas");
+    a.href = b.href = dentro ? "#" + (u ? u[0] : "inicio") : "estudio.html";
+    $("#aportada").hidden = !dentro || !u || u[0] === "inicio";
+  }
+  [$("#volver"), $("#atras")].forEach(function(a) { a.addEventListener("click", function(e) { if (!inicio.hidden || !pila.length) return; e.preventDefault(); e.stopPropagation(); history.back(); }); });
+  /* Al bajar, la flecha para volver sigue a la vista junto a los colores */
+  if (window.IntersectionObserver) new IntersectionObserver(function(e) { document.body.classList.toggle("bajo", !e[0].isIntersecting); }, { rootMargin: "-48px 0px 0px" }).observe($(".volver"));
+  /* En el teléfono, al escribir, la placa sube para dejar ver los resultados sobre el teclado */
+  q.addEventListener("focus", function() { if (window.innerWidth < 900) setTimeout(function() { $("#tapa-b").scrollIntoView({ block: "start" }); }, 60); });
   window.addEventListener("popstate", function() { atras = true; });
   function ir() {
     var h = decodeURIComponent(location.hash.slice(1)) || "inicio", v = null, m;
@@ -361,7 +374,11 @@
     else if (SEC[h]) v = vSec(h);
     else if (h === "practica") v = vPrac(); else if (h === "blancas") v = vBlancas();
     else if (h === "contenido") return;
+    if ((m = /^buscar=(.+)$/.exec(h))) { q.value = m[1]; modo(/^\d/.test(m[1]) ? "num" : "nom"); buscar(); }
     var c = v ? v.c : "k", primera = previo === null;
+    var ult = pila[pila.length - 1];
+    if (ult && ult[0] === h) pila.pop(); else if (!primera && previo !== h) pila.push([previo, actual]);
+    actual = v ? v.t : "la portada"; volver(!!v);
     inicio.hidden = !!v; vista.hidden = !v; vista.innerHTML = v ? v.h : "";
     document.title = v ? v.t + ", " + TIT : TIT;
     $$(".canto a").forEach(function(a) { if (a.classList.contains(c)) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
