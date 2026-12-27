@@ -23,17 +23,28 @@ main.gre { display: block; padding-top: var(--e5); padding-bottom: var(--e8); ou
 
 /* El canto del libro */
 .canto { position: sticky; top: 0; z-index: 40; display: flex; background: var(--gk); padding-top: env(safe-area-inset-top, 0px); }
-.canto a { flex: var(--p) 1 54px; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 700; color: var(--tinta); text-decoration: none; position: relative; }
+.canto a { flex: var(--p) 1 auto; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 700; color: var(--tinta); text-decoration: none; position: relative; }
 .canto .k { background: var(--gk); color: var(--gb); } .canto .y { background: var(--gy); } .canto .z { background: var(--gz); } .canto .o { background: var(--go); } .canto .v { background: var(--gv); } .canto .b { background: var(--gb); box-shadow: inset 0 -1px var(--g1); }
 .canto a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--gk); } .canto .k[aria-current]::after { background: var(--go); }
 .canto a:hover span, .canto a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .canto a:focus-visible { outline: 3px solid var(--gk); outline-offset: -6px; } .canto .k:focus-visible { outline-color: var(--gold); }
 
-/* Portada */
+/* Volver */
+.canto .atras { display: none; flex: 0 0 44px; background: var(--gk); color: var(--gb); } .canto .atras:hover { color: var(--gy); } .canto .atras:focus-visible { outline-color: var(--gold); }
+.volver { background: var(--gk); color: var(--gb); } .volver .wrap { display: flex; justify-content: space-between; gap: var(--e4); }
+.volver a { display: inline-flex; align-items: center; gap: var(--e2); min-height: 48px; color: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; } .volver a[hidden] { display: none; } .volver svg { flex: none; } .volver span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .volver a:hover { color: var(--gy); } .volver a:active { transform: translateY(1px); } .volver a:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; } #aportada { flex: none; } .bajo .canto .atras { display: flex; }
+
+/* Portada: la tapa del libro, con las proporciones del original (391 x 549) y la placa para buscar en su mitad inferior */
+.tapa { margin: calc(var(--e5) * -1) calc(50% - 50cqw) 0; color: #000; }
+.tapa-f { background: #000; color: #fff; text-align: center; padding: 3.4cqw 5cqw 4cqw; font-size: clamp(14px, 4cqw, 18px); line-height: 1.4; text-wrap: balance; } .tapa-f u { text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.tapa-c { background: #F89728 url(../img/gre/portada-mapa.webp) 50% 0 / 100% auto no-repeat; }
+.tapa-t { position: relative; height: 52.5cqw; } .tapa-t img { position: absolute; height: auto; } .tapa-t .tt { left: 8.4%; top: 16.1cqw; width: 53.7%; } .tapa-t .tr { left: 62.9%; top: 7.4cqw; width: 34.3%; }
+.tapa-b { padding: var(--e4) 16px 28px; scroll-margin-top: 48px; } .tapa-a { font-size: 16px; font-weight: 600; margin-top: var(--e3); line-height: 1.35; }
+.tapa .modo { margin-top: 0; } .tapa .modo button { color: #000; padding-inline: 2px; } .tapa .modo button[aria-pressed="true"] { color: #000; border-color: #000; font-weight: 800; } .tapa .modo button:focus-visible { outline-color: #000; }
+.tapa .placa { background: var(--go); outline-color: #000; }
+.ab { padding-top: var(--e6); } .ab-t:has(#res:empty) { display: none; }
 .ab { display: grid; gap: var(--e6); }
 .ab > * { min-width: 0; }
-.ab h1 { font-size: clamp(38px, 10.5vw, 76px); font-weight: 800; font-stretch: 100%; letter-spacing: -.035em; line-height: 1; }
-.ab-p { font-size: 19px; line-height: 1.4; color: var(--ink-2); margin-top: var(--e3); max-width: 32ch; }
 .modo { display: flex; gap: var(--e5); margin-top: var(--e4); }
 .modo button { background: none; border: 0; border-bottom: 4px solid transparent; font-size: 17px; font-weight: 600; min-height: 44px; color: var(--ink-3); cursor: pointer; }
 .modo button[aria-pressed="true"] { color: var(--ink); border-color: var(--go); }
@@ -155,8 +166,11 @@ body.gre-pag { container-type: inline-size; }
 
 @media (min-width: 640px) { .gl { grid-template-columns: 1fr 1fr; } .sga { grid-template-columns: 1fr 1fr; } .vehs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--e6); } .ds { margin-inline: 0; padding: var(--e5); } .canto a { font-size: 16px; } .gc:not(.pr) .gd:not(.corta) > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--e5); } }
 @media (min-width: 900px) {
+  .tapa { margin-top: calc(var(--e6) * -1); } .tapa-f { padding: 20px 24px; font-size: 19px; } .tapa-f span { display: block; max-width: 1100px; margin: 0 auto; }
+  .tapa-c { background-size: max(100%, 1100px) auto; background-position: 50% 12%; } .tapa-g { max-width: 1280px; margin: 0 auto; padding: 48px max(16px, calc(50cqw - 50%)) 56px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 56px; align-items: center; container-type: inline-size; }
+  .tapa-t { height: auto; aspect-ratio: 348 / 175; } .tapa-t .tt { left: 0; top: 19.4%; width: 60.5%; } .tapa-t .tr { left: auto; right: 0; top: 0; width: 38.5%; } .tapa-b { padding: 0; }
   main.gre { padding-top: var(--e6); } .cb { margin-top: calc(var(--e6) * -1); padding-block: var(--e6); }
-  .ab { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--e8); } .ab-n { padding-top: var(--e3); }
+  .ab { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--e8); } .ab-n { padding-top: var(--e3); } .ab:has(#res:empty) { grid-template-columns: minmax(0, 1fr); } .ab:has(#res:empty) .pistas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e5); } .ab:has(#res:empty) .pistas a { grid-template-rows: 170px auto; font-size: 18px; } .ab:has(#res:empty) .pistas img { height: 170px; }
   .fm { grid-template-columns: auto minmax(0, 1fr); gap: var(--e6); align-items: start; } .ds-g { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e7); }
   .hj-c { display: grid; grid-template-columns: 1fr 1fr; } .hj-p + .hj-p { border-left: 10px solid var(--go); }
   #indice, .solo { columns: 2; column-gap: var(--e7); } .lb a { break-inside: avoid; } .lb h3 { break-after: avoid; }

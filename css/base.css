@@ -122,3 +122,18 @@ mark { background: var(--mark); color: inherit; }
 @media print { .hero-img + .mm-h { display: none; } }
 .fotos .mm, .photo .mm { width: auto; }
 @media (max-width: 759px) { .g3-view .mm { max-width: 100%; padding: 5px 10px; font-size: 12px; } }
+@media (max-width: 519px) { .top-row .org { font-size: 0; } .top-row .org::after { content: "CB Puerto Montt"; display: block; max-width: 74px; font-size: 14px; } .pnav a { padding-inline: 8px; } }
+@media (max-width: 350px) { .top-row .org { display: none; } .pnav a { padding-inline: 7px; } } .logo { flex: none; }
+
+/* Menú de secciones: una fila que acompaña la lectura, igual a las series de la cartilla */
+.ira { display: flex; margin-top: 22px; } .ira a { display: inline-flex; align-items: center; text-decoration: none; }
+.ira.fija { position: sticky; top: 0; z-index: 40; flex-wrap: nowrap; gap: 0; margin-inline: -16px; padding: env(safe-area-inset-top, 0px) 6px 0; background: var(--bg); border-bottom: 1px solid var(--rule-2); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ira.fija::-webkit-scrollbar { display: none; }
+.ira.fija a { flex: none; min-height: 48px; padding: 0 12px; background: none; font-size: 15.5px; color: var(--ink-2); box-shadow: inset 0 0 0 transparent; } .ira.fija a:hover { background: var(--hover); color: var(--ink); }
+.ira.fija a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -5px 0 var(--flame); }
+.ira.fija a:focus-visible { outline-offset: -4px; }
+.ira.fija::after { content: ""; flex: none; position: sticky; right: -6px; width: 40px; margin-left: -40px; background: linear-gradient(90deg, transparent, var(--bg)); pointer-events: none; opacity: 0; } .ira.fija.mas::after { opacity: 1; }
+main .sec, main .lesson, main .ficha, main .g3, main .hta, main .sis-v { scroll-margin-top: calc(var(--ira-h, 0px) + 8px); }
+@media (max-width: 1099px) and (min-height: 600px) { main .g3-view { top: var(--ira-h, 0px); } main .g3-info { top: calc(50vh + var(--ira-h, 0px)); top: calc(50svh + var(--ira-h, 0px)); } }
+@media (min-width: 980px) { .ira.fija.movil { display: none; } }
+@media print { .ira { display: none !important; } }

@@ -196,6 +196,7 @@
     function ask() {
       box.textContent = "";
       if (i === qs.length) {
+        window.CBPMUI.resultado(ok, qs.length);
         box.appendChild(el("div", "Resultado", "st")); box.appendChild(el("div", ok + "/" + qs.length, "sc"));
         box.appendChild(el("p", ok === qs.length ? "Todas correctas." : "Repasa las fichas y vuelve a intentarlo.", "fb"));
         var r = el("button", "Repetir", "btn pri"); r.type = "button"; r.onclick = go; box.appendChild(r); return;
