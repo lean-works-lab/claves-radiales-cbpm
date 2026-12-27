@@ -2,9 +2,10 @@
    npx esbuild js/src/visor3d.mjs --bundle --minify --format=esm --outfile=js/visor3d.js   (requiere three@0.170.0) */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, EquirectangularReflectionMapping, NeutralToneMapping, Mesh, PlaneGeometry, ShadowMaterial,
-  MeshPhysicalMaterial, DirectionalLight, PCFSoftShadowMap, Raycaster, Vector2, Vector3, Color, DoubleSide, Box3, Plane, Points, BufferGeometry, BufferAttribute, ShaderMaterial
+  MeshPhysicalMaterial, DirectionalLight, PCFSoftShadowMap, PCFShadowMap, Raycaster, Vector2, Vector3, Color, DoubleSide, Box3, Plane, Points, BufferGeometry, BufferAttribute, ShaderMaterial
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
 // Un registro por equipo. sep: cuánto se mueve cada pieza; at: a dónde va su centro al desarmar (x derecha, y arriba, z hacia quien mira).
@@ -24,10 +25,10 @@ const CFG = {
   espuma: { n: 12, fit: { h: [9, 33], w: [38, 33], y: [0, .8], x: [15.5, 0] }, yaw: .45, pitch: .18, axis: 1,
     at: { 1: [-11.4, 12], 2: [-5.6, 12], 3: [-.4, 12], 4: [8.6, 12], 5: [-4.4, 5], 8: [10.4, 5], 6: [-8, -1.4], 7: [1.2, -1.4], 12: [9.4, -1.4], 9: [-9.6, -9], 10: [.4, -9], 11: [9.6, -9] },
     big: { 1: 1.35, 2: 1.35, 3: 1.7, 8: 1.4, 7: 1.7, 12: .85, 10: 1.1 }, tag: {} },
-  era: { n: 24, fit: { h: [15, 32], w: [10.4, 27.5], y: [6.9, 8.1], x: [0, 0] }, yaw: .55, pitch: .1,
-    at: { 24: [-10.6, 20.6], 20: [-5, 20.6], 21: [.4, 20.6], 22: [5.4, 20.6], 23: [10.6, 20.6], 16: [-11, 15.6], 17: [-7.4, 15.6], 18: [-4.4, 15.6], 19: [-.7, 15.6], 4: [3, 15.6], 3: [6.2, 15.6], 2: [10.6, 15.6],
-      1: [-10.8, 8], 6: [-5.4, 8], 7: [1, 8], 14: [7, 8], 13: [11.4, 8], 10: [-9.8, -.2], 11: [-5, -.2], 12: [-1, -.2], 15: [2.6, -.2], 8: [6.4, -.2], 5: [10.8, -.2], 9: [0, -5] },
-    big: { 22: 1.5, 16: 1.5, 17: 2.4, 18: 3.4, 19: 1.9, 4: 3.6, 3: 1.8, 2: 1.4, 11: 1.4, 12: 2, 15: 1.8, 8: 1.4, 10: 1.05 }, tag: { 7: [1, 3.4], 6: [1, 3], 9: [1, 0], 14: [1, 3], 13: [1, 3] } },
+  era: { n: 25, v: "?v=2", blanda: true, luz: .012, foco: { 13: [-2.75, 4.1, 3.9, 6], 14: [3.6, 3.6, 4.6, 8], 16: [7, 1.75, 4.7, 4] }, fit: { h: [18.8, 38], w: [16.4, 28.5], y: [5.8, 5.7], x: [1.9, 0], z: 1.6 }, yaw: .42, pitch: .14,
+    at: { 24: [-10.4, 20.6], 20: [-5, 20.6], 21: [.6, 20.6], 22: [6, 20.6], 23: [11, 20.6], 16: [-11, 15.4], 17: [-7.4, 15.4], 18: [-4, 15.4], 19: [-.2, 15.4], 4: [3.4, 15.4], 3: [6.6, 15.4], 2: [11, 15.4],
+      1: [-11.4, 7.6], 6: [-5.7, 7.6], 7: [1.2, 7.8], 14: [7, 8.4], 13: [11.6, 8], 10: [-10.4, -1], 11: [-5.8, -1], 12: [-2, -1], 15: [1.8, -1], 8: [5.4, -1], 5: [10.4, -.6], 9: [-5.4, -6], 25: [6.6, -6] },
+    big: { 22: 1.35, 16: 1.35, 17: 2.2, 18: 1.9, 19: 1.7, 4: 3.4, 3: 1.6, 2: 1.35, 11: 1.35, 12: 1.6, 15: 1.4, 8: 1.3, 14: .62, 13: .82, 23: .95, 25: .8 }, tag: {} },
   puntal: { n: 12, fit: { h: [22.5, 26.5], w: [19.5, 25.5], y: [10.2, 9], x: [4, 0] }, yaw: .5, pitch: .14,
     at: { 2: [-10, 15], 3: [-7, 15], 4: [-3.6, 15], 5: [0, 15], 11: [3.4, 15], 1: [8, 18.4], 6: [8, 12], 7: [-8.6, 5.4], 8: [-1, 5.4], 10: [6, 5.4], 9: [-3.6, 0], 12: [7, 0] },
     big: { 5: 1.2, 7: 1.5, 8: 1.35, 10: 1.8, 12: 1.6, 1: 1.3, 6: 1.2 }, tag: { 2: [1, 0], 3: [1, 0], 4: [1, 0], 11: [1, 0] } },
@@ -79,14 +80,25 @@ function wear(m, k, fibra, tela) {
   };
 }
 
+// Materiales con textura propia. t_ es tela (brillo rasante) y n_ es malla calada
+function delArchivo(g, r) {
+  const q = { color: g.color, roughness: g.roughness, metalness: g.metalness, emissive: g.emissive };
+  if (g.map) { q.map = g.map; g.map.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); }
+  if (g.normalMap) { q.normalMap = g.normalMap; q.normalScale = g.normalScale; g.normalMap.anisotropy = 4; }
+  if (g.clearcoat) { q.clearcoat = g.clearcoat; q.clearcoatRoughness = g.clearcoatRoughness; }
+  if (g.name.startsWith("t_")) Object.assign(q, { sheen: .35, sheenRoughness: .6, sheenColor: new Color("#8C919C") });
+  if (g.name.startsWith("n_")) q.alphaTest = .5;
+  return q;
+}
+
 export async function start(box, names, onPick, id = "grifo") {
   const C = CFG[id], N = C.n, BIG = C.big, TAG = C.tag;
   const canvas = box.querySelector("canvas"), tags = box.querySelector(".g3-tags"), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const r = new WebGLRenderer({ canvas, antialias: true, alpha: true }); r.localClippingEnabled = true;
-  r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+  r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = C.blanda ? PCFShadowMap : PCFSoftShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .5, 200);
   const base = new URL("../modelos/", import.meta.url).href;
-  const [env, gl] = await Promise.all([new RGBELoader().loadAsync(base + "entorno.hdr?v=2"), new GLTFLoader().loadAsync(base + id + ".glb")]);
+  const [env, gl] = await Promise.all([new RGBELoader().loadAsync(base + "entorno.hdr?v=2"), new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + id + ".glb" + (C.v || ""))]);
   env.mapping = EquirectangularReflectionMapping;
   const pm = new PMREMGenerator(r); scene.environment = pm.fromEquirectangular(env).texture; env.dispose(); pm.dispose();
   const sun = new DirectionalLight("#FFF1DC", 2.6); sun.position.set(-7, 22, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 6;
@@ -101,9 +113,9 @@ export async function start(box, names, onPick, id = "grifo") {
     const k = o.scale.x;
     o.traverse((m) => {
       if (!m.isMesh) return;
-      const g = m.material, { fibra, vidrio, ...q } = MAT[g.name.split(".")[0]] || { color: g.color, roughness: g.roughness, metalness: g.metalness, emissive: g.emissive };
+      const g = m.material, { fibra, vidrio, ...q } = MAT[g.name.split(".")[0]] || delArchivo(g, r);
       const d = new MeshPhysicalMaterial({ side: DoubleSide, envMapIntensity: 1.15, ...q }); d.userData.o = vidrio || 1; if (g.emissiveIntensity && g.emissive && g.emissive.getHex()) d.userData.e = g.emissive.clone();
-      wear(d, k, fibra, C.tela); if (fibra || C.tela) d.customProgramCacheKey = () => (fibra ? "fibra" : "") + (C.tela ? "tela" : ""); m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
+      wear(d, k, fibra, C.tela); if (fibra || C.tela) d.customProgramCacheKey = () => (fibra ? "fibra" : "") + (C.tela ? "tela" : ""); d.vertexColors = !!m.geometry.attributes.color; m.material = d; p.mats.push(d); m.castShadow = !vidrio; m.receiveShadow = true; m.userData.v = !!vidrio; m.userData.n = n; meshes.push(m);
     });
     const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => onPick(n); tags.appendChild(b); p.tag = b;
   }
@@ -129,20 +141,20 @@ export async function start(box, names, onPick, id = "grifo") {
     for (let n = 1; n <= N; n++) {
       const p = parts[n], e = C.sep ? ease(s.t) : ease(Math.max(0, Math.min(1, s.t * 1.5 - .5 * p.w))); p.e = e; const g = 1 + ((BIG[n] || 1) - 1) * e; p.o.scale.copy(p.hs).multiplyScalar(g); p.o.position.copy(p.home).sub(p.c).multiplyScalar(g).add(p.c).addScaledVector(p.sep, e); p.g = g;
       const want = s.sel && s.sel !== n ? (s.t > .75 ? 1 : .13) : C.flujo && s.ft && !s.cut ? .24 : 1; if (Math.abs(want - p.a) > .01) { p.a = quiet ? want : p.a + (want - p.a) * Math.min(1, dt * 9); more = true; } else p.a = want;
-      for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
+      for (const m of p.mats) { const o = m.userData.o, tr = p.a * o < .99; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = p.a * o; m.depthWrite = !tr; const lit = m.userData.e && s.sel !== n; m.emissive.copy(lit ? m.userData.e : hot); m.emissiveIntensity = lit ? .9 * p.a : s.sel === n ? C.luz || .16 : 0; const cp = s.cut ? [knife] : null; if (m.clippingPlanes !== cp && !!m.clippingPlanes !== s.cut) { m.clippingPlanes = cp; m.needsUpdate = true; } }
       p.o.traverse((m) => { if (m.isMesh) m.castShadow = p.a > .5 && !s.cut && !m.userData.v; });
     }
     piso.material.opacity = .3 * (1 - e); piso.visible = e < .98 && !s.cut && !s.sel; box.classList.toggle("ex", s.t > .3 || s.cut || !!s.sel);
     const F = C.fit, fl = s.flow * (1 - e), h = mix(F.h[0], F.h[1], e), w = mix(C.ff ? mix(F.w[0], C.ff.w, fl) : F.w[0] * (1 + .75 * fl), F.w[1], e), f = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / f, w / 2 / f / cam.aspect) / s.zoom;
-    if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(C.ff ? mix(mix(F.x[0], C.ff.x, fl), F.x[1], e) : mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), 0);
+    if (C.sep) v.set(mix(0, .75, e) * Math.cos(s.yaw), mix(F.y[0], F.y[1], e), -mix(0, .75, e) * Math.sin(s.yaw)); else v.set(C.ff ? mix(mix(F.x[0], C.ff.x, fl), F.x[1], e) : mix(F.x[0], F.x[1], e) + fl * F.w[0] * .38, mix(F.y[0], F.y[1], e), mix(F.z || 0, 0, e));
     right.set(Math.cos(s.yaw), 0, -Math.sin(s.yaw));
-    if (s.zoom > 1.05 && s.sel) v.lerp(parts[s.sel].c.clone().addScaledVector(parts[s.sel].sep, parts[s.sel].e), Math.min(1, (s.zoom - 1) * 1.2));
+    if (s.zoom > 1.05 && s.sel) v.lerp((C.foco && C.foco[s.sel] && s.t < .5 ? new Vector3(...C.foco[s.sel]) : parts[s.sel].c.clone()).addScaledVector(parts[s.sel].sep, parts[s.sel].e), Math.min(1, (s.zoom - 1) * 1.2));
     cam.position.set(v.x + d * Math.sin(s.yaw) * Math.cos(s.pitch), v.y + d * Math.sin(s.pitch), v.z + d * Math.cos(s.yaw) * Math.cos(s.pitch)); cam.lookAt(v); cam.updateProjectionMatrix();
     r.render(scene, cam);
     const show = !s.plain && s.t > .75;
     for (let n = 1; n <= N; n++) {
       const p = parts[n], on = s.sel ? s.sel === n : show, [side, up] = C.sep ? TAG[n] || [1, 0] : [0, 0]; p.tag.style.display = on ? "" : "none"; p.tag.className = s.sel === n ? "on" : "";
-      if (on) { p.tag.textContent = s.sel === n && !s.plain ? n + ". " + names[n - 1] : n; v.copy(p.c).addScaledVector(p.sep, p.e).addScaledVector(right, side * p.half * p.g * .92); v.y += C.sep ? up : -p.hy * p.g; v.project(cam); const half = p.tag.offsetWidth / 2 + 4; p.tag.style.transform = `translate(-50%,-50%) translate(${Math.max(half, Math.min(W - half, (v.x + 1) / 2 * W + side * (half - 2))).toFixed(1)}px,${Math.min(H - 16, (1 - v.y) / 2 * H + (C.sep ? 0 : 15)).toFixed(1)}px)`; }
+      if (on) { p.tag.textContent = s.sel === n && !s.plain ? n + ". " + names[n - 1] : n; v.copy(p.c).addScaledVector(p.sep, p.e).addScaledVector(right, side * p.half * p.g * .92); v.y += C.sep ? up : -p.hy * p.g - (C.foco && C.foco[n] && s.t < .5 ? .9 : 0); v.project(cam); const half = p.tag.offsetWidth / 2 + 4; p.tag.style.transform = `translate(-50%,-50%) translate(${Math.max(half, Math.min(W - half, (v.x + 1) / 2 * W + side * (half - 2))).toFixed(1)}px,${Math.min(H - 16, (1 - v.y) / 2 * H + (C.sep ? 0 : 15)).toFixed(1)}px)`; }
     }
     dirty = false; if (more) ask();
   }
@@ -164,7 +176,7 @@ export async function start(box, names, onPick, id = "grifo") {
   const ro = new ResizeObserver(size); ro.observe(box); size();
   const api = {
     destroy() { cancelAnimationFrame(raf); raf = -1; ro.disconnect(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.environment.dispose(); r.dispose(); r.forceContextLoss(); },
-    explode(x) { s.tt = x; ask(); }, select(n) { s.sel = n; s.zt = n ? Math.max(1.15, Math.min(3, (C.sep ? 5 : C.fit.w[1] * .42) / (parts[n].len * (s.tt > .5 ? BIG[n] || 1 : 1)))) : 1; ask(); }, spin(b) { s.spin = b; ask(); }, cut(b) { s.cut = b; cut.value = b ? 1 : 0; if (b) { s.yaw = .18; s.pitch = .12; } ask(); }, flow(b) { s.ft = b ? 1 : 0; ask(); }, fog(x) { s.fog = x; const p = parts[C.mov]; if (p) { p.home.x = p.hx - x * C.dx; } ask(); }, plain(b) { s.plain = b; ask(); },
+    explode(x) { s.tt = x; ask(); }, select(n) { s.sel = n; s.zt = n ? Math.max(1.15, Math.min(3, (C.sep ? 5 : C.fit.w[1] * .42) / ((C.foco && C.foco[n] && s.tt < .5 ? C.foco[n][3] : parts[n].len) * (s.tt > .5 ? BIG[n] || 1 : 1)))) : 1; ask(); }, spin(b) { s.spin = b; ask(); }, cut(b) { s.cut = b; cut.value = b ? 1 : 0; if (b) { s.yaw = .18; s.pitch = .12; } ask(); }, flow(b) { s.ft = b ? 1 : 0; ask(); }, fog(x) { s.fog = x; const p = parts[C.mov]; if (p) { p.home.x = p.hx - x * C.dx; } ask(); }, plain(b) { s.plain = b; ask(); },
     zoom(f) { s.zt = Math.max(.8, Math.min(5, s.zt * f)); ask(); }, turn(a, b) { s.yaw += a; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + b)); ask(); }, get state() { return { ...s }; }
   };
   return api;
