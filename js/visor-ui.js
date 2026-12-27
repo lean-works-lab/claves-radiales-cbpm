@@ -51,14 +51,14 @@ $("g3q").onclick = () => {
 let ft = null;
 function foto(on) { box.classList.toggle("foto", on); if (ft) ft.textContent = on ? "Ver en 3D" : "Ver foto real"; }
 if (!/grifo/.test($("g3v").querySelector("img").src)) {
-  ft = document.createElement("button"); ft.type = "button"; ft.className = "btn g3-ft"; $("g3v").append(ft); foto(true);
+  ft = document.createElement("button"); ft.type = "button"; ft.className = "btn g3-ft"; $("g3v").append(ft); foto(box.dataset.ini !== "3d");
   ft.onclick = () => foto(!box.classList.contains("foto"));
   box.addEventListener("pointerdown", (e) => { if (e.target !== ft && !(T.includes(e.target))) foto(false); }); box.addEventListener("click", (e) => { if (e.target !== ft && !T.includes(e.target)) foto(false); }); range.addEventListener("input", () => foto(false));
 }
 list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
 async function load() {
   const t = turno;
-  try { const n = await (await import("./visor3d.js?v=20261226b")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); if (t !== turno) return n.destroy(); v = n; v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
+  try { const n = await (await import("./visor3d.js?v=20261229")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); if (t !== turno) return n.destroy(); v = n; v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
   catch (e) { if (t === turno) $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
 }
 new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);
