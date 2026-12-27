@@ -19,7 +19,7 @@ def txt(s,font,size,col,sk=0,sp=0):
     return im.crop(im.getbbox())
 def logo(h,col):  # signo Scott: dos escuadras trabadas, inclinadas
     k=4;H=h*k;W=int(H*1.35);im=Image.new('RGBA',(W+H,H),col[:3]+(0,));d=ImageDraw.Draw(im);t=.27*H
-    d.polygon([(0,0),(W,0),(W,t),(t,t),(t,H*.72),(0,H*.72)],fill=col); d.polygon([(W,H),(W*.24,H),(W*.24,H-t),(W-t,H-t),(W-t,H*.28+0*t),(W,H*.28)],fill=col)
+    t=.235*H;d.polygon([(0,0),(W,0),(W-t*.3,t),(t,t),(t,H*.64),(0,H*.64)],fill=col); d.polygon([(W*.94,H),(0,H),(t*.3,H-t),(W*.94-t*1.1,H-t),(W*.94-t*1.1,H*.36),(W*.94,H*.36)],fill=col);al=im.getchannel('A').filter(ImageFilter.GaussianBlur(H*.028)).point(lambda v:max(0,min(255,(v-96)*4)));im.putalpha(al)
     im2=Image.new('RGBA',(W+H,H),col[:3]+(0,));im2.paste(im,(0,0));im2=im2.transform(im2.size,Image.AFFINE,(1,.28,-.28*H,0,1,0),Image.BICUBIC)
     im2=im2.crop(im2.getbbox());return im2.resize((im2.width//k,im2.height//k),Image.LANCZOS)
 def scott(h,col,cl=None):
@@ -56,14 +56,21 @@ for k in range(5):
 for k in range(4):
     cx=W*(k+.5)/4;put(im,m3(78,(205,24,32,255)),cx,Y(.297));put(im,scott(38,(28,28,30,255),(205,24,32,255)),cx,Y(.37))
 # etiqueta de datos (texto ilegible a propósito, solo la forma)
-def menudo(im,x,y,w,n,lh,c,al=1):
+FR=("El cilindro y la válvula deben coincidir con la presión de trabajo del respirador. Inspeccione el cilindro antes de cada uso: calor, golpes, grietas, cortes, pelado de las capas externas o abultamiento de la pared. Si un cilindro muestra alguno de estos defectos, retírelo del servicio y vacíelo. Compruebe la última fecha de prueba hidrostática. No use herramientas para abrir o cerrar la válvula del cilindro. Apretar demasiado la válvula puede causar daños y fugas de aire. Compruebe el medidor de presión: si el cilindro no está lleno, reemplácelo con un cilindro completamente cargado. Verifique que las roscas CGA no estén dañadas y que estén libres de suciedad. Se requieren pilas para el funcionamiento de este equipo. Reemplace las pilas al terminar el uso o antes de volver a ingresar a una atmósfera peligrosa. ")
+def menudo(im,x,y,w,n,lh,c,al=1,ini=0):
+    d=ImageDraw.Draw(im);f=F('n.ttf',max(7,int(lh*.82)));W0=(FR*8).split()[ini:];k=0
+    for i in range(n):
+        l=''
+        while f.getlength(l+W0[k]+' ')<w: l+=W0[k]+' ';k+=1
+        d.text((x,y+i*lh),l,font=f,fill=c)
+def menudo_viejo(im,x,y,w,n,lh,c,al=1):
     d=ImageDraw.Draw(im)
     for i in range(n):
         xx=x
         while xx<x+w*(1 if i%6!=5 else .5):
             l=random.randint(int(lh*.8),int(lh*3));d.rectangle([xx,y+i*lh,min(xx+l,x+w),y+i*lh+max(1,lh*.42)],fill=c);xx+=l+lh*.6
 for k in range(2):
-    x=int(W*(.11+k*.5));d.rectangle([x,Y(.565),x+430,Y(.70)],fill=(233,229,212));put(im,txt('5500 PSI','b.ttf',44,(28,28,30,255)),x+130,Y(.587)); menudo(im,x+16,Y(.622),390,9,12,(70,70,70))
+    x=int(W*(.09+k*.5));d.rectangle([x,Y(.56),x+500,Y(.725)],fill=(231,227,210));d.rectangle([x,Y(.56),x+500,Y(.585)],fill=(196,28,36));put(im,txt('5500 PSI','b.ttf',40,(28,28,30,255)),x+140,Y(.607));put(im,txt('CGA','b.ttf',40,(28,28,30,255)),x+430,Y(.607));menudo(im,x+14,Y(.628),474,10,14.5,(52,52,54),ini=k*40)
 save(im,'cil')
 # ---- telas
 n=256;yy,xx=np.mgrid[0:n,0:n];c=8
@@ -74,33 +81,51 @@ def tejido(im,amp=16):
     A=np.asarray(im.convert('RGB')).astype(int);h,w=A.shape[:2];y,x=np.mgrid[0:h,0:w];t=np.where((x//3+y//3)%2==0,1,-1)*amp*.35+rng.normal(0,amp*.45,(h,w));return Image.fromarray(np.clip(A+t[:,:,None],0,255).astype('uint8'))
 cord=tejido(Image.new('RGB',(128,128),(50,50,52)),10);save(cord,'cord')
 save(tejido(Image.new('RGB',(128,128),(44,44,47)),14),'webk')
-# cinta gris azulada con bordes rojos y cadena reflectante al centro
-im=Image.new('RGB',(128,128),(52,57,68));d=ImageDraw.Draw(im)
-for x0,x1,c in[(0,7,(44,47,56)),(14,27,(186,38,44)),(100,113,(186,38,44)),(50,78,(38,41,48))]: d.rectangle([x0,0,x1,128],fill=c)
-im=tejido(im,20);d=ImageDraw.Draw(im)
-for y in range(0,128,16): d.rounded_rectangle([54,y+2,74,y+13],3,fill=(222,224,226)); d.line([(64,y+3),(64,y+12)],fill=(150,152,156),width=2)
-save(im,'webr')
+# cinta gris oscura con hilos rojos y cadena reflectante
+w,h=256,256;im=Image.new('RGB',(w,h),(58,60,66));d=ImageDraw.Draw(im)
+for x0,x1,c in[(0,12,(40,41,46)),(26,56,(168,34,40)),(200,230,(168,34,40)),(98,158,(38,39,44))]: d.rectangle([x0,0,x1,h],fill=c)
+yy,xx=np.mgrid[0:h,0:w];p=8;zig=((yy+np.abs((xx%16)-8)*.9)%p)/p;hh=np.sin(zig*np.pi)*(.55+.45*np.sin((xx%8+.5)/8*np.pi));A=np.asarray(im).astype(float)*(.62+.5*hh[:,:,None])+rng.normal(0,5,(h,w,1));im=Image.fromarray(np.clip(A,0,255).astype('uint8'));d=ImageDraw.Draw(im);HM=Image.new('L',(w,h),0);dh=ImageDraw.Draw(HM)
+for y in range(0,h,32):
+    for x0 in(106,132): d.rounded_rectangle([x0,y+4,x0+20,y+27],6,fill=(206,208,211));dh.rounded_rectangle([x0,y+4,x0+20,y+27],6,fill=255)
+    d.line([(108,y+15),(150,y+15)],fill=(150,152,156),width=1)
+save(im,'webr');save(normal(hh*1.3+np.asarray(HM.filter(ImageFilter.GaussianBlur(1.5)))/255.*2.2,.9),'webr_n')
 # ---- almohadillas: 3M | SCOTT y franja reflectante naranja por el borde interior
 def pad(lado):
     im=tejido(Image.new('RGB',(384,1152),(52,52,54)),12);d=ImageDraw.Draw(im);x0=292 if lado=='i' else 16
-    lay=Image.new('RGB',im.size);ld=ImageDraw.Draw(lay);ld.rectangle([x0,60,x0+76,1100],fill=(236,66,38));m=Image.new('L',im.size,0);ImageDraw.Draw(m).rectangle([x0,60,x0+76,1100],fill=255)
+    lay=Image.new('RGB',im.size);ld=ImageDraw.Draw(lay);ld.rectangle([x0,60,x0+76,1100],fill=(224,68,48));m=Image.new('L',im.size,0);ImageDraw.Draw(m).rectangle([x0,60,x0+76,1100],fill=255)
     im.paste(lay,(0,0),m);d=ImageDraw.Draw(im)
-    for y in range(60,1100,9): d.line([(x0,y),(x0+76,y+4)],fill=(246,92,62),width=1)
+    for y in range(60,1100,9): d.line([(x0,y),(x0+76,y+4)],fill=(236,92,70),width=1)
     d.rectangle([x0-3,57,x0+79,1103],outline=(24,24,27),width=3)
-    cx=150 if lado=='i' else 234;g=(226,227,229,255)
+    cx=150 if lado=='i' else 234;g=(204,206,210,255)
     a=m3(150,g).rotate(-90,expand=1,resample=Image.BICUBIC);put(im,a,cx,250);d.line([(cx-85,440),(cx+85,440)],fill=g,width=4);put(im,scott(66,g).rotate(-90,expand=1,resample=Image.BICUBIC),cx,770)
     for x in(6,377): 
         for y in range(4,1152,14): d.line([(x,y),(x,y+8)],fill=(92,93,98),width=2)
     return im
 save(pad('i'),'pad_i');save(pad('d'),'pad_d')
+def ruido(w,h,cx,cy,sd=0):
+    g=np.random.default_rng(sd).random((cy+1,cx+1));return np.asarray(Image.fromarray((g*255).astype('uint8')).resize((w,h),Image.BICUBIC))/255.
+def padn(lado):
+    w,h=512,1536;yy,xx=np.mgrid[0:h,0:w];c=6;wv=np.where(((xx//c+yy//c)%2==0),np.sin((xx%c+.5)/c*np.pi),np.sin((yy%c+.5)/c*np.pi))*.55
+    f=Image.open(O+'pad_'+lado+'.png').resize((w,h));a=np.asarray(f).astype(float);x0=389 if lado=='i' else 21
+    st=(xx>x0)&(xx<x0+101)&(yy>80)&(yy<1467);wv=np.where(st,np.sin((xx+yy)*np.pi/5)*.16+np.sin((xx-yy)*np.pi/5)*.16+1.2,wv)
+    gris=(a.min(2)>170);wv=np.where(gris,wv*.35+.9,wv)
+    for e in(x0+7,x0+94,14,w-15): wv-=2.2*np.exp(-((xx-e)/2.2)**2)*(1);wv+=2.4*np.exp(-((xx-e)/2.)**2)*((yy%16)<11)
+    pl=ruido(w,h,5,34,3)*.6+ruido(w,h,9,80,5)*.25+ruido(w,h,3,12,8)*.5
+    b=np.asarray(Image.fromarray((np.clip(pl/1.35,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(5)))/255.
+    return normal(wv+b*42,.42)
+save(padn('i'),'padi_n');save(padn('d'),'padd_n')
 # ---- distintivo con la X
 im=tejido(Image.new('RGB',(512,512),(46,46,48)),12);d=ImageDraw.Draw(im)
 def cruz(w,c): 
     for a in((0,0,512,512),(512,0,0,512)): pass
     P=lambda q:d.polygon(q,fill=c)
     P([(20-w,20),(130+w,20),(256+w*.4,190-w),(382-w,20),(492+w,20),(360+w,256),(492+w,492),(382-w,492),(256,322+w),(130+w,492),(20-w,492),(152-w,256)])
-cruz(8,(225,226,228));cruz(-6,(226,52,34));d.ellipse([140,140,372,372],fill=(40,41,45));put(im,logo(120,(226,227,229,255)),256,246)
-put(im,txt('AIR-PAK','w.ttf',44,(235,235,236,255),.15),256,440);save(im.resize((384,384),Image.LANCZOS),'badge')
+def equis(w,c):
+    d.polygon([(30-w,14),(150+w,14),(212+w,138-w),(300-w,138-w),(362-w,14),(482+w,14),(392+w,190),(392+w,322),(482+w,498),(362-w,498),(330,440),(182,440),(150+w,498),(30-w,498),(120-w,322),(120-w,190)],fill=c)
+equis(9,(188,190,194));equis(-4,(208,54,40));put(im,logo(128,(176,179,184,255)),256,246)
+d.polygon([(166,352),(346,352),(330,440),(182,440)],fill=(182,184,188));put(im,txt('AIR-PAK','b.ttf',42,(28,28,30,255),.12),256,396);save(im.resize((384,384),Image.LANCZOS),'badge')
+yy,xx=np.mgrid[0:384,0:384];A=np.asarray(Image.open(O+'badge.png')).astype(float);cl=(abs(A[...,0]-A[...,2])>60)|(A.min(2)>170);c=5;wv=np.where(((xx//c+yy//c)%2==0),np.sin((xx%c+.5)/c*np.pi),np.sin((yy%c+.5)/c*np.pi))*.6;hh=np.where(cl,1.1,wv)
+hh=np.asarray(Image.fromarray((np.clip(hh/1.6,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8)))/255.*1.6+ruido(384,384,5,5,2)*10;save(normal(hh,.8),'badge_n')
 # ---- dial del medidor remoto (se lee desde arriba, por eso va girado en la pieza)
 S=1024;im=Image.new('RGB',(S,S),(18,18,19));d=ImageDraw.Draw(im);cx,cy,R0,R1=512,900,250,830;a0,a1=-124,-56
 d.pieslice([cx-R1,cy-R1,cx+R1,cy+R1],a0,a1,fill=(236,238,226));d.pieslice([cx-R1,cy-R1,cx+R1,cy+R1],a0,a0+68*.33,fill=(214,45,38));d.pieslice([cx-R1,cy-R1,cx+R1,cy+R1],a1-68*.2,a1,fill=(50,150,84));d.pieslice([cx-R1+95,cy-R1+95,cx+R1-95,cy+R1-95],a0,a1,fill=(236,238,226))
@@ -112,20 +137,24 @@ for s,y in(('5500 PSI',520),('AIR SUPPLY',575),('PSI × 100',630)): put(im,txt(s
 a=math.radians(a0+68*.86);p=(cx+(R1-70)*math.cos(a),cy+(R1-70)*math.sin(a));q=(math.sin(a)*13,-math.cos(a)*13);d.polygon([(cx+q[0],cy-150+q[1]),(cx-q[0],cy-150-q[1]),p],fill=(12,12,12))
 im=im.crop((40,60,984,1004-60));print('dial',im.size);save(im.resize((512,480),Image.LANCZOS).rotate(180),'dial')
 # ---- frente del regulador, etiqueta del reductor, etiquetas del bastidor, medidor del cilindro
-im=Image.new('RGB',(256,256),(222,50,30));put(im,logo(78,(240,240,240,255)),128,116);put(im,txt('CBRN','w.ttf',22,(240,240,240,255),0,3),128,200);save(im,'reg')
+im=Image.new('RGB',(256,256),(212,48,34));put(im,logo(84,(226,226,228,255)),128,112);put(im,txt('CBRN','w.ttf',22,(240,240,240,255),0,3),128,200);save(im,'reg')
+im=Image.new('RGB',(512,384),(17,17,18));d=ImageDraw.Draw(im);d.rounded_rectangle([40,30,472,236],46,fill=(196,198,200));d.rectangle([40,150,472,236],fill=(196,198,200))
+for k,l in enumerate(('USER TRAINING','AND INSTRUCTION','REQUIRED PRIOR TO USE')): put(im,txt(l,'w.ttf',25,(24,24,26,255)),256,78+k*54)
+put(im,txt('VIBRALERT','w.ttf',50,(206,207,209,255)),256,312);save(im,'vib')
 im=Image.new('RGB',(512,112),(16,16,17));put(im,scott(38,(238,238,238,255),(214,40,36,255)),176,56);put(im,txt('5.5','b.ttf',72,(238,238,238,255),.12),430,56);save(im,'red')
-im=Image.new('RGB',(512,640),(30,30,32));d=ImageDraw.Draw(im);w=(224,225,226)
-d.rounded_rectangle([20,16,240,92],8,fill=w);put(im,txt('NIOSH','b.ttf',36,(20,20,20,255),.12),130,40);menudo(im,40,66,180,2,10,(80,80,80))
-put(im,txt('PAK-ALERT 30 SEC','w.ttf',18,w+(255,)),132,130);put(im,txt('WARNING','b.ttf',30,w+(255,)),132,166);menudo(im,24,192,216,30,14,(150,151,154))
-d.rectangle([268,16,494,300],outline=(150,150,152),width=2);put(im,txt('NIOSH','b.ttf',30,w+(255,),.12),381,42);menudo(im,280,72,200,16,14,(150,151,154));menudo(im,268,320,226,21,14,(140,141,144));save(im,'niosh')
+im=Image.new('RGB',(1024,1136),(26,26,27));d=ImageDraw.Draw(im);w=(214,215,216)
+d.rounded_rectangle([34,28,480,180],14,fill=w);put(im,txt('NIOSH','b.ttf',70,(20,20,20,255),.12),257,74);menudo(im,60,118,400,3,18,(50,50,50))
+put(im,txt('PAK-ALERT 30 SEC','w.ttf',38,w+(255,)),257,226);put(im,txt('WARNING','b.ttf',56,w+(255,)),257,286);menudo(im,40,330,440,34,23,(168,169,171),ini=14)
+d.rectangle([530,28,990,560],outline=(150,150,152),width=3);put(im,txt('NIOSH','b.ttf',58,w+(255,),.12),760,76);menudo(im,548,124,430,18,23,(168,169,171),ini=60);menudo(im,534,590,450,22,23,(150,151,154),ini=100)
+save(im,'niosh')
 im=Image.new('RGB',(256,96),(232,233,228));d=ImageDraw.Draw(im)
 for k in range(17): d.line([(20+k*13.5,10),(20+k*13.5,40 if k%4==0 else 26)],fill=(20,20,20),width=3)
 d.rectangle([20,46,90,60],fill=(210,45,38));d.rectangle([180,46,236,60],fill=(50,150,84));put(im,txt('PSI × 1000','b.ttf',22,(20,20,20,255)),128,78);d.polygon([(204,6),(212,6),(208,62)],fill=(200,30,30));save(im,'gau')
 # ---- malla del arnés de cabeza (con transparencia)
-S=128;im=Image.new('RGBA',(S*2,S*2),(0,0,0,0));k=32
-A=np.zeros((256,256,4),'uint8');yy,xx=np.mgrid[0:256,0:256];r=((xx+(yy//32%2)*16)%32-15.5)**2/1.0+((yy%32)-15.5)**2;hole=r<98
-A[...,:3]=np.array([206,168,92]);A[...,:3]=np.clip(A[...,:3]+rng.normal(0,14,(256,256,1)),0,255);A[...,3]=np.where(hole,0,255);Image.fromarray(A).save(O+'net.png')
-im=tejido(Image.new('RGB',(64,64),(204,164,86)),22);save(im,'kev')
+n=256;yy,xx=np.mgrid[0:n,0:n].astype(float);c=32;u=((xx+(np.floor(yy/c)%2)*16)%c-15.5)/c;v=((yy%c)-15.5)/c
+r2=np.sqrt(u*u+v*v*1.15);sol=np.clip((r2-.27)/.05,0,1);hil=.72+.28*np.sin((xx+yy)*np.pi/3)*np.sin((xx-yy)*np.pi/5);A=np.zeros((n,n,4),'uint8');base=np.array([188,163,104.])
+A[...,:3]=np.clip(base*(hil*(.72+.5*np.clip((r2-.27)/.25,0,1)))[...,None]+rng.normal(0,9,(n,n,1)),0,255);A[...,3]=sol*255;Image.fromarray(A).save(O+'net.png')
+im=tejido(Image.new('RGB',(64,64),(184,158,98)),20);save(im,'kev')
 im=Image.new('RGB',(192,384),(236,236,234));d=ImageDraw.Draw(im);d.polygon([(0,0),(192,0),(192,70),(96,120),(0,70)],fill=(214,48,36));d.polygon([(0,384),(192,384),(192,330),(96,290),(0,330)],fill=(214,48,36));put(im,txt('DRL','b.ttf',92,(26,26,28,255)).rotate(-90,expand=1),96,205);save(im,'drl')
 s=Image.new('RGB',(1800,1100),(90,120,160));x=0
 for n,w in(('cil',700),('pad_i',150),('pad_d',150),('badge',260),('dial',300),('webr',128)):

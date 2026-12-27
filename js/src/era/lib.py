@@ -70,7 +70,7 @@ def tan(C,closed=False):
     return np.array([nz(C[min(i+1,len(C)-1)]-C[max(i-1,0)]) for i in range(len(C))])
 def tube(p,P,r,m,n=12,seg=10,uvs=1,smooth=True,rib=None,closed=False):
     C=cr(P,n,closed) if smooth else np.asarray(P,float);T=tan(C,closed);u=nz(np.cross(T[0],V(.13,.31,.94)));rs=[]
-    L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))])
+    CL=np.vstack([C,C[:1]]) if closed else C;L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(CL,axis=0),axis=1))])
     for i in range(len(C)):
         u=nz(u-T[i]*u.dot(T[i]));w=np.cross(T[i],u);q=r(i/(len(C)-1)) if callable(r) else r
         rs.append([C[i]+(u*math.cos(a)+w*math.sin(a))*q for a in np.linspace(0,2*math.pi,seg,endpoint=False)])
@@ -78,38 +78,50 @@ def tube(p,P,r,m,n=12,seg=10,uvs=1,smooth=True,rib=None,closed=False):
     return loft(p,rs,m,True,not closed,(1,L[-1]*uvs),L/L[-1],60)
 def resample(C,step):
     C=np.asarray(C);L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]);n=max(2,int(L[-1]/step)+1);s=np.linspace(0,L[-1],n);return np.stack([np.interp(s,L,C[:,k]) for k in range(3)],1),s
-def cinta(p,C,W,w,t,m,vs=None,puff=0,tile=1.0,mface=None,off=0,taper=None,closed=False,quilt=0):
-    """Cinta o almohadilla plana. W: dirección del ancho en cada punto. mface: material de la cara de afuera (0..1 a lo largo)"""
-    C=np.asarray(C,float);T=tan(C,closed);n=len(C);L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]);m0=11 if puff else 5
-    out=[];inn=[]
+RS=np.random.default_rng(7)
+def cinta(p,C,W,w,t,m,vs=None,puff=0,tile=1.0,mface=None,off=0,taper=None,closed=False,quilt=0,ribete=False,arr=1.0):
+    """Cinta o almohadilla. Sección cerrada con cantos redondos; las acolchadas llevan arrugas y ribete cosido."""
+    C=np.asarray(C,float)
+    if puff:
+        C2,_=resample(C,.075);L0=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]);s2=np.linspace(0,L0[-1],len(C2))
+        if np.ndim(W)>1: W=np.stack([np.interp(s2,L0,np.asarray(W)[:,k]) for k in range(3)],1)
+        C=C2
+    T=tan(C,closed);n=len(C);L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]);mt=17 if puff else 9
+    ple=[(RS.uniform(0,L[-1]),RS.uniform(-.35,.35),RS.uniform(.016,.045)*arr,RS.uniform(.07,.16),RS.uniform(-1,1),RS.uniform(.4,1.1)) for _ in range(int(L[-1]*1.5))] if puff else []
+    top=[];bot=[];OR=[]
     for i in range(n):
-        wi=np.asarray(W[i] if np.ndim(W)>1 else W,float);wi=nz(wi-T[i]*wi.dot(T[i]));N=np.cross(T[i],wi);k=i/(n-1);ww=w*(taper(k) if taper else 1);e=1
-        if puff and not closed: e=min(1,math.sqrt(max(0.02,min(k,1-k)*L[-1]/.35))) if min(k,1-k)*L[-1]<.35 else 1
-        a=[];b=[]
-        for j in range(m0):
-            x=j/(m0-1)*2-1; h=t/2+puff*e*(1-abs(x)**3.2)**.6*(1-quilt*(.5+.5*math.cos(L[i]*4.2)))
-            a.append(C[i]+wi*x*ww/2+N*(h+off));b.append(C[i]+wi*x*ww/2-N*(h*.75-off))
-        out.append(a);inn.append(b)
+        wi=np.asarray(W[i] if np.ndim(W)>1 else W,float);wi=nz(wi-T[i]*wi.dot(T[i]));N=np.cross(T[i],wi);k=i/(n-1);ww=w*(taper(k) if taper else 1)
+        if puff: ww*=1+.018*math.sin(L[i]*3.1+w)+.012*math.sin(L[i]*7.3)
+        fin=min(k,1-k)*L[-1];e=math.sqrt(1-(1-min(1,fin/.32))**2) if puff and not closed else 1;a=[];b=[]
+        for j in range(mt):
+            x=math.sin((j/(mt-1)*2-1)*math.pi/2)
+            if puff:
+                h=(t/2+puff*(.12+.88*e))*max(0,1-abs(x)**3.4)**.62;q=0
+                for s0,sl,am,an,xc,ax in ple: q-=am*math.exp(-((L[i]-s0-sl*x)/an)**2-((x-xc)/ax)**2)
+                h+=q*max(0,1-abs(x)**6);hb=t*.4*max(0,1-abs(x)**4)**.6
+            else: h=t/2*(1-abs(x)**8)**.5;hb=h
+            a.append(C[i]+wi*x*ww/2+N*(h+off));b.append(C[i]+wi*x*ww/2-N*(hb-off))
+        top.append(a);bot.append(b);OR.append((C[i]-wi*ww/2+N*off,C[i]+wi*ww/2+N*off,N,wi))
     def cara(S,flip,mm,full):
-        vsx=np.concatenate(S);fs=[];uv=[]
+        vsx=np.concatenate(S);fs=[];uv=[];X=[(math.sin((j/(mt-1)*2-1)*math.pi/2)+1)/2 for j in range(mt)]
         for i in range(n-1):
-            for j in range(m0-1):
-                q=[i*m0+j,i*m0+j+1,(i+1)*m0+j+1,(i+1)*m0+j];l0,l1=(L[i]/L[-1],L[i+1]/L[-1]) if full else (L[i]*tile,L[i+1]*tile);u0,u1=j/(m0-1),(j+1)/(m0-1);t4=[(u0,1-l0),(u1,1-l0),(u1,1-l1),(u0,1-l1)]
+            for j in range(mt-1):
+                q=[i*mt+j,i*mt+j+1,(i+1)*mt+j+1,(i+1)*mt+j];l0,l1=(L[i]/L[-1],L[i+1]/L[-1]) if full else (L[i]*tile,L[i+1]*tile);sx=1 if full or not puff else w*tile
+                t4=[(X[j]*sx,1-l0),(X[j+1]*sx,1-l0),(X[j+1]*sx,1-l1),(X[j]*sx,1-l1)]
                 if not flip:q=q[::-1];t4=t4[::-1]
                 fs.append(tuple(q));uv+=t4
-        return mesh(p,vsx,fs,uv,mm,70)
-    cara(out,True,mface or m,bool(mface));cara(inn,False,m,False)
-    B=[out[i]+inn[i][::-1] for i in range(n)]  # cantos
-    vsx=[];fs=[];uv=[]
-    for a in(0,m0-1):
-        s=len(vsx)
-        for i in range(n): vsx+=[out[i][a],inn[i][a]]
-        for i in range(n-1):
-            q=[s+2*i,s+2*i+1,s+2*i+3,s+2*i+2];q=q if a!=0 else q[::-1];fs.append(tuple(q));uv+=[(0,L[i]),(.06,L[i]),(.06,L[i+1]),(0,L[i+1])]
-    if not closed:
-        for i in(0,n-1):
-            s=len(vsx);vsx+=list(out[i])+list(inn[i])[::-1];q=tuple(range(s,s+2*m0));fs.append(q if i!=0 else q[::-1]);uv+=[(0,0)]*(2*m0)
-    mesh(p,vsx,fs,uv,m,30)
+        return mesh(p,vsx,fs,uv,mm,85)
+    if puff:
+        cara(top,True,mface or m,bool(mface));cara(bot,False,m,False)
+        if ribete:  # cinta de borde cosida por todo el contorno
+            P=[o[0] for o in OR]+[o[1] for o in OR][::-1];tube(p,P[::2],.062,WKM(),2,8,2.2,closed=True)
+        for i in(0,-1):
+            q=list(top[i])+list(bot[i])[-2:0:-1];mesh(p,q,[tuple(range(len(q)))[::(1 if i else -1)]],[(0,0)]*len(q),m)
+    else:
+        cara(top,True,mface or m,bool(mface));cara(bot,False,m,False)
+        for i in(0,-1): # extremos
+            q=list(top[i])+list(bot[i])[::-1];mesh(p,q,[tuple(range(len(q)))[::(1 if i else -1)]],[(0,0)]*len(q),m)
+def WKM(): return MATS['t_webk']
 def place(o,c=(0,0,0),X=(1,0,0),Y=(0,1,0),s=1):
     X=nz(np.asarray(X,float));Y=np.asarray(Y,float);Y=nz(Y-X*X.dot(Y));Z=np.cross(X,Y);M=Matrix([[X[k]*s,Y[k]*s,Z[k]*s,c[k]] for k in range(3)]+[[0,0,0,1]]);o.data.transform(M);return o
 def ext(p,out,t,m,holes=(),bev=.04,c=(0,0,0),X=(1,0,0),Y=(0,1,0),seg=2,s=1,uvbox=None,auto=35):
@@ -139,3 +151,14 @@ def grupo(o0,M):  # aplica una matriz a los objetos creados después de la marca
     for p,L in PZ.items():
         for o in L[o0.get(p,0):]: o.data.transform(M)
 def marca(): return {p:len(L) for p,L in PZ.items()}
+
+def tornillo(p,c,ax,r=.13,m=None,osc=None):
+    lathe(p,[(r*1.25,0),(r*1.25,.03),(r,.035),(r*.98,r*.45),(r*.75,r*.72),(r*.5,r*.78),(r*.46,r*.5),(.001,r*.5)],m,c,ax,24,auto=32)
+def partir(o,mx):
+    """Divide las aristas largas para que la sombra por vértice tenga detalle"""
+    bm=bmesh.new();bm.from_mesh(o.data)
+    for _ in range(5):
+        E=[e for e in bm.edges if e.calc_length()>mx]
+        if not E:break
+        bmesh.ops.subdivide_edges(bm,edges=E,cuts=1,use_grid_fill=False);bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
+    bm.to_mesh(o.data);bm.free()

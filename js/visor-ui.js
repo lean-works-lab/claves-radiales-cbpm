@@ -58,7 +58,7 @@ if (!/grifo/.test($("g3v").querySelector("img").src)) {
 list.forEach((b, i) => b.onclick = () => select(i + 1)); intro();
 async function load() {
   const t = turno;
-  try { const n = await (await import("./visor3d.js?v=20261229")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); if (t !== turno) return n.destroy(); v = n; v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
+  try { const n = await (await import("./visor3d.js?v=20261230")).start($("g3v"), P.map((p) => p[0]), select, box.dataset.id); if (t !== turno) return n.destroy(); v = n; v.onspin = (b) => press($("g3s"), b); box.classList.add("on"); v.explode(range.value / 100); if (sel) v.select(sel); window.visor3d = v; }
   catch (e) { if (t === turno) $("g3m").textContent = "Este equipo no pudo mostrar el modelo 3D. Puedes usar la lista de piezas."; }
 }
 new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "700px" }).observe(box);
