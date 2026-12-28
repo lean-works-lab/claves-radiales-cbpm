@@ -46,8 +46,8 @@ const CFG = {
     flujo: [...[[1.75, 2.4], [1.75, -2.4], [-1.75, 2.4], [-1.75, -2.4]].map(([y, z]) => ({ n: 420, v: .24, p: [[3.75, -4.4, 9.5, .3, 0], [3.75, -4.4, 6, .3, 2], [3.75, -4.3, 1.4, .3, 2], [3.75, -1.6, 0, .3, 2], [3.4, 0, 0, .5, 2], [4.7, 0, 0, .3, 2], [4.9, y * .3, z * .9, .2, 2], [5, y, z, .15, 2], [8.1, y * 1.5, z * 1.3, 2.2, 2, 1.4], [8.8, y * 1.6, z * 1.4, 2.4, 4, 3], [15, y * 1.7, z * 1.5, 3, 4, 5], [23, y * 1.7 - 2.4, z * 1.6, 3.6, 4, 6]] })),
       { n: 260, v: .26, p: [[8.4, -11.2, 8.4, .3, 1], [6, -10, 7.5, .3, 1], [4.4, -7.4, 6.2, .3, 1], [3.75, -5.9, 5.7, .3, 1], [3.75, -4.6, 5.6, .25, 1]] },
       { n: 700, v: .3, p: [[-9, 0, 0, 7.6, 3, 1.4], [0, 0, 0, 6, 3, 1.4], [8, 0, 0, 6, 3, 1.4], [8.8, 0, 0, 6.2, 4, 3], [15, 0, 0, 6.6, 4, 5], [23, -2.4, 0, 7, 4, 6]] }] },
-  casco: { n: 10, fit: { h: [17, 38], w: [20.5, 40], y: [.1, .8], x: [-1, 0] }, yaw: .7, pitch: .12, m: 1.2,
-    at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [10.5, 8], 10: [9.6, 2], 6: [-11.4, -5.4], 7: [1.4, -5.6], 9: [14, -6], 8: [-1, -14.4] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
+  casco: { n: 10, abajo: -1.4, fit: { h: [22.8, 45], w: [25, 43], y: [-2, -.6], x: [.8, 0] }, yaw: .55, pitch: .16, m: 1.2,
+    at: { 1: [-9.5, 14.5], 4: [10.5, 14.5], 3: [-15.6, 3.6], 2: [-6.6, 4.4], 5: [10.5, 8], 10: [9.6, 2], 6: [-11.4, -5.4], 7: [-1, -5.4], 9: [11.6, -9.4], 8: [-4.8, -15.2] }, big: { 3: 1.2, 10: 1.1 }, tag: {} },
   bota: { n: 10, fit: { h: [22, 40], w: [18.5, 37], y: [9.6, 0], x: [7.4, 0] }, yaw: .5, pitch: .22, m: 1.2,
     at: { 1: [-9.6, 9.6], 6: [9.2, 9.8], 7: [-9.4, -9.4], 9: [3.6, -3], 10: [12, -3], 2: [4, -7.4], 4: [12.4, -7.4], 8: [8.6, -10.6], 3: [8.6, -13.4], 5: [8.6, -16.6] }, big: { 2: 1.25, 4: 1.25 }, tag: {} },
   capas: { n: 5, fit: { h: [17.4, 35], w: [18, 37], y: [7.2, .4], x: [0, 0] }, yaw: .4, pitch: .12, m: 1.2,
@@ -63,7 +63,7 @@ const PISO = {
   alta: [46.83, 4.8, 1.48],
   bota: [45.18, 7.34, 0.8],
   capas: [36.97, -0.1, 0.8],
-  casco: [43.59, 0.04, 0.77],
+  casco: [54.9, 1.53, 1.05],
   dosificador: [52.58, -3.9, 0.93],
   eductor: [52.83, 10.99, 0.93],
   espuma: [55.24, 15.6, 0.97],
@@ -72,7 +72,7 @@ const PISO = {
   puntal: [46.68, 5.47, 0.82],
   turbojet: [29.44, 5.72, 0.52],
 };
-const VER = "3";
+const VER = "4";
 const TINTE = [[.16, .5, .82], [.95, .62, .1], [.12, .68, .62], [.93, .45, .12], [1, 1, 1]]; // agua, concentrado, premezcla, aire y espuma
 const MAT = {
   y: { color: "#F3AF00", roughness: .42, clearcoat: .45, clearcoatRoughness: .35 },
@@ -223,7 +223,7 @@ export async function start(box, names, onPick, id = "grifo") {
   canvas.addEventListener("pointermove", (e) => {
     const q = pts.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) s.zoom = s.zt = Math.max(.8, Math.min(5, s.zoom * g / gap)); gap = g; }
-    else { s.yaw -= dx * .009; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + dy * .006)); }
+    else { s.yaw -= dx * .009; s.pitch = Math.max(C.abajo || -.5, Math.min(1.2, s.pitch + dy * .006)); }
     ask();
   });
   const end = (e) => {
@@ -236,7 +236,7 @@ export async function start(box, names, onPick, id = "grifo") {
   const api = {
     destroy() { cancelAnimationFrame(raf); raf = -1; ro.disconnect(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.environment.dispose(); r.dispose(); r.forceContextLoss(); },
     explode(x) { s.tt = x; ask(); }, select(n) { s.sel = n; s.zt = n ? Math.max(1.15, Math.min(3, (C.sep ? 5 : C.fit.w[1] * .42) / ((C.foco && C.foco[n] && s.tt < .5 ? C.foco[n][3] : parts[n].len) * (s.tt > .5 ? BIG[n] || 1 : 1)))) : 1; ask(); }, spin(b) { s.spin = b; ask(); }, cut(b) { s.cut = b; cut.value = b ? 1 : 0; if (b) { s.yaw = .18; s.pitch = .12; } ask(); }, flow(b) { s.ft = b ? 1 : 0; ask(); }, fog(x) { s.fog = x; const p = parts[C.mov]; if (p) { p.home.x = p.hx - x * C.dx; } ask(); }, plain(b) { s.plain = b; ask(); },
-    zoom(f) { s.zt = Math.max(.8, Math.min(5, s.zt * f)); ask(); }, turn(a, b) { s.yaw += a; s.pitch = Math.max(-.5, Math.min(1.2, s.pitch + b)); ask(); }, mira(p) { s.mira = p; ask(); }, get state() { return { ...s }; }
+    zoom(f) { s.zt = Math.max(.8, Math.min(5, s.zt * f)); ask(); }, turn(a, b) { s.yaw += a; s.pitch = Math.max(C.abajo || -.5, Math.min(1.2, s.pitch + b)); ask(); }, mira(p) { s.mira = p; ask(); }, get state() { return { ...s }; }
   };
   return api;
 }
